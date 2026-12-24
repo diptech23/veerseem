@@ -6,7 +6,7 @@
   <title>VeerSeem — BHMS Study Hub · DIP.</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Mukta:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700&family=Mukta:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #042026;
@@ -346,9 +346,9 @@
     footer strong { color: var(--acc); letter-spacing: 0.08em; }
 
     /* Modals */
-    .modal-backdrop { position: fixed; inset: 0; z-index: 80; background: rgba(2, 14, 18, 0.74); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); display: none; align-items: center; justify-content: center; padding: 16px; opacity: 0; transition: opacity 0.28s var(--ease); }
-    .modal-backdrop.open { display: flex; opacity: 1; }
-    .modal-sheet { background: var(--bg-2); color: var(--fg); border: 1px solid var(--line-strong); border-radius: 26px; box-shadow: var(--shadow); width: min(1080px, 100%); max-height: 92vh; display: flex; flex-direction: column; overflow: hidden; transform: translateY(22px) scale(0.96); opacity: 0; transition: transform 0.36s var(--ease-spring), opacity 0.28s var(--ease); }
+    .modal-backdrop { position: fixed; inset: 0; z-index: 80; background: rgba(2, 14, 18, 0.74); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); display: flex; align-items: center; justify-content: center; padding: 16px; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 0.3s var(--ease), visibility 0.3s var(--ease); }
+    .modal-backdrop.open { opacity: 1; visibility: visible; pointer-events: auto; }
+    .modal-sheet { background: var(--bg-2); color: var(--fg); border: 1px solid var(--line-strong); border-radius: 26px; box-shadow: var(--shadow); width: min(1080px, 100%); max-height: 92vh; display: flex; flex-direction: column; overflow: hidden; transform: translateY(20px) scale(0.97); opacity: 0; transition: transform 0.38s var(--ease-spring), opacity 0.28s var(--ease); will-change: transform, opacity; }
     .modal-backdrop.open .modal-sheet { transform: translateY(0) scale(1); opacity: 1; }
     .modal-sheet.narrow { width: min(520px, 100%); }
     .modal-sheet.medium { width: min(820px, 100%); }
@@ -392,6 +392,235 @@
     .viva-pill { background: color-mix(in srgb, var(--bg) 48%, transparent); border: 1px solid var(--line); border-radius: 12px; padding: 10px 13px; font-size: 0.9em; }
     .viva-pill strong { color: var(--acc); display: block; margin-bottom: 2px; font-size: 0.82em; text-transform: uppercase; letter-spacing: 0.04em; }
     
+    
+    
+    .chapter-group {
+      margin-bottom: 10px;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      background: color-mix(in srgb, var(--bg) 42%, var(--panel));
+      overflow: hidden;
+    }
+    .chapter-head {
+      width: 100%;
+      border: none;
+      background: transparent;
+      color: var(--acc);
+      padding: 9px 11px;
+      text-align: left;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .chapter-head:hover { background: var(--acc-soft); }
+    .chapter-head .ch-chev {
+      display: inline-block;
+      transition: transform 0.28s var(--ease);
+      flex-shrink: 0;
+    }
+    .chapter-head.is-collapsed .ch-chev {
+      transform: rotate(-90deg);
+    }
+    .chapter-topics {
+      display: grid;
+      grid-template-rows: 1fr;
+      opacity: 1;
+      transition: grid-template-rows 0.32s var(--ease), opacity 0.24s var(--ease);
+      background: var(--bg-2);
+    }
+    .chapter-topics.collapsed {
+      grid-template-rows: 0fr;
+      opacity: 0;
+    }
+    .chapter-topics-inner {
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 0 6px 8px;
+      transition: padding 0.28s var(--ease);
+    }
+    .chapter-topics.collapsed .chapter-topics-inner {
+      padding-top: 0;
+      padding-bottom: 0;
+    }
+    #readerTabBody.tab-swap {
+      animation: contentSwap 0.28s var(--ease) both;
+    }
+    .subtopic-card {
+      transition: transform 0.24s var(--ease), border-color 0.24s var(--ease), box-shadow 0.24s var(--ease);
+      scroll-margin-top: 18px;
+    }
+    .subtopic-card:hover {
+      transform: translateX(3px);
+      border-color: var(--line-strong);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+    }
+    .subtopic-card.flash-focus {
+      border-color: var(--acc);
+      box-shadow: 0 0 0 3px var(--acc-soft);
+    }
+    .lesson-pane {
+      scroll-behavior: smooth;
+    }
+    .topic-btn {
+      transition: background 0.2s var(--ease), color 0.2s var(--ease), transform 0.2s var(--ease), border-color 0.2s var(--ease);
+    }
+    .topic-btn:hover {
+      transform: translateX(3px);
+    }
+    .sub-pill {
+      transition: border-color 0.2s var(--ease), color 0.2s var(--ease), background 0.2s var(--ease), transform 0.2s var(--ease);
+    }
+    .sub-pill:hover {
+      transform: translateY(-1px);
+      background: var(--acc-soft);
+    }
+    .breadcrumb-bar {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--mut);
+      margin-bottom: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .breadcrumb-bar span.sep { opacity: 0.5; }
+    .breadcrumb-bar strong { color: var(--acc); }
+    .chapter-overview-box {
+      background: linear-gradient(135deg, color-mix(in srgb, var(--acc-soft) 65%, var(--panel)), var(--panel));
+      border: 1px solid rgba(255, 184, 77, 0.28);
+      border-radius: 14px;
+      padding: 13px 16px;
+      margin-bottom: 14px;
+      font-size: 0.92em;
+    }
+    .subtopic-card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-left: 3.5px solid var(--acc);
+      border-radius: 14px;
+      padding: 15px 18px;
+      margin-bottom: 12px;
+      animation: contentSwap 0.3s var(--ease) both;
+    }
+    .subtopic-card h5 {
+      margin: 0 0 6px;
+      font-size: 1.02rem;
+      color: var(--fg);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .subtopic-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #082025;
+      background: var(--acc);
+      padding: 2px 8px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+    body.light .subtopic-badge { color: #fff; }
+    .subtopic-detail {
+      margin: 0 0 6px;
+      font-size: 0.95em;
+      line-height: 1.62;
+    }
+    .subtopic-tip {
+      margin: 6px 0 0;
+      font-size: 0.85em;
+      color: var(--mut);
+    }
+    .subtopic-nav-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .sub-pill {
+      font-size: 0.76rem;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      background: color-mix(in srgb, var(--bg) 50%, transparent);
+      color: var(--mut);
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+    .sub-pill:hover { border-color: var(--acc); color: var(--acc); }
+
+    .topic-figure-box {
+      background: color-mix(in srgb, var(--bg) 52%, var(--panel));
+      border: 1px solid var(--line-strong);
+      border-radius: 16px;
+      padding: 14px;
+      margin: 14px 0;
+      animation: contentSwap 0.35s var(--ease) both;
+    }
+    .topic-figure-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .topic-figure-head h5 {
+      margin: 0;
+      font-size: 0.84rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--acc);
+    }
+    .topic-figure-img-wrap {
+      background: rgba(255, 255, 255, 0.96);
+      border-radius: 12px;
+      padding: 10px;
+      text-align: center;
+      overflow: hidden;
+      border: 1px solid var(--line);
+    }
+    .topic-figure-img-wrap img {
+      max-width: 100%;
+      max-height: 360px;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 8px;
+      display: block;
+      margin: 0 auto;
+    }
+    .topic-figure-caption {
+      font-size: 0.88rem;
+      color: var(--mut);
+      margin-top: 10px;
+      line-height: 1.5;
+    }
+    .topic-figure-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .wiki-extract-inline {
+      background: color-mix(in srgb, var(--panel) 85%, var(--bg));
+      border-left: 3px solid var(--ok);
+      border-radius: 10px;
+      padding: 11px 14px;
+      margin-top: 10px;
+      font-size: 0.93em;
+      line-height: 1.6;
+      color: var(--fg);
+    }
+
     .diagram-card {
       background: color-mix(in srgb, var(--bg) 55%, var(--panel));
       border: 1px solid var(--line-strong);
@@ -506,6 +735,152 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
     }
+  
+    /* International Medical Platform Editorial Polish */
+    body { font-family: 'Inter', 'Mukta', system-ui, -apple-system, sans-serif; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+    .reader-main { position: relative; scroll-behavior: smooth; }
+    .reader-scroll-progress {
+      position: sticky; top: 0; left: 0; right: 0; height: 3px; z-index: 5;
+      background: transparent; margin: -26px -28px 20px; width: calc(100% + 56px); overflow: hidden; border-radius: 0;
+    }
+    .reader-scroll-progress-bar {
+      height: 100%; width: 0%;
+      background: linear-gradient(90deg, var(--acc), var(--ok));
+      transition: width 0.12s linear;
+    }
+    .meta-strip {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+      margin: 6px 0 16px; font-size: 0.78rem; color: var(--mut); font-weight: 500;
+    }
+    .meta-pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 3px 10px; border-radius: 999px;
+      background: var(--panel); border: 1px solid var(--line);
+      color: var(--mut); font-size: 0.75rem; font-weight: 600;
+    }
+    .meta-pill strong { color: var(--fg); font-weight: 600; }
+    .med-section-head {
+      display: flex; align-items: center; gap: 10px;
+      margin: 22px 0 12px; padding-bottom: 8px;
+      border-bottom: 1px solid var(--line);
+    }
+    .med-section-num {
+      font-family: 'Inter', sans-serif; font-size: 0.72rem; font-weight: 700;
+      letter-spacing: 0.06em; color: var(--acc);
+      background: var(--acc-soft); border: 1px solid rgba(255, 184, 77, 0.25);
+      padding: 2px 8px; border-radius: 6px; flex-shrink: 0;
+    }
+    body.light .med-section-num { border-color: rgba(15, 118, 110, 0.25); }
+    .med-section-head h4 {
+      margin: 0; font-family: 'Fraunces', serif; font-size: 1.08rem;
+      font-weight: 600; color: var(--fg); letter-spacing: -0.01em;
+    }
+    .study-block p, .subtopic-detail, .chapter-overview-box {
+      max-width: 74ch; line-height: 1.7;
+    }
+    .subtopic-card {
+      border-left: 3px solid var(--acc);
+      background: var(--panel);
+      padding: 15px 18px;
+      border-radius: 12px;
+      margin-bottom: 11px;
+    }
+    .subtopic-card h5 {
+      font-family: 'Inter', 'Mukta', sans-serif;
+      font-weight: 700; font-size: 0.98rem; letter-spacing: -0.01em;
+    }
+    .card {
+      border-top: 3px solid hsla(var(--h), 82%, 58%, 0.88);
+    }
+    .reader-main .editorial-note {
+      border-left: 3px solid var(--ok);
+      border-radius: 0 10px 10px 0;
+      padding: 11px 15px;
+      font-size: 0.87rem;
+    }
+
+  
+    /* === 3D Transitions & Depth Motion === */
+    @keyframes lessonFlipIn {
+      from { opacity: 0; transform: perspective(1200px) translateY(16px) rotateX(3.5deg) scale(0.985); }
+      to { opacity: 1; transform: perspective(1200px) translateY(0) rotateX(0deg) scale(1); }
+    }
+    @keyframes tab3DSwap {
+      from { opacity: 0; transform: perspective(1000px) translateX(12px) rotateY(-2.5deg); }
+      to { opacity: 1; transform: perspective(1000px) translateX(0) rotateY(0deg); }
+    }
+    .grid, .cat-showcase, .books-grid, .syllabus-grid {
+      perspective: 1200px;
+    }
+    .card {
+      transform-style: preserve-3d;
+      position: relative;
+      overflow: hidden;
+      will-change: transform;
+      transition: transform 0.34s var(--ease), box-shadow 0.34s var(--ease), border-color 0.28s var(--ease);
+    }
+    .card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      border-radius: inherit;
+      opacity: 0;
+      background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 30%), rgba(255, 255, 255, 0.12), transparent 60%);
+      transition: opacity 0.28s var(--ease);
+    }
+    .card:hover::after { opacity: 1; }
+    .card.is-tilting {
+      transition: box-shadow 0.22s var(--ease), border-color 0.22s var(--ease);
+    }
+    .cat-card {
+      transform-style: preserve-3d;
+      transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease), border-color 0.3s var(--ease);
+    }
+    .cat-card:hover {
+      transform: perspective(1100px) translateY(-6px) rotateX(2.5deg) scale(1.012);
+    }
+    .modal-backdrop {
+      perspective: 1400px;
+    }
+    .modal-sheet {
+      transform-origin: center bottom;
+      transform: translateY(32px) rotateX(8deg) scale(0.94);
+      opacity: 0;
+      transition: transform 0.44s var(--ease-spring), opacity 0.3s var(--ease);
+    }
+    .modal-backdrop.open .modal-sheet {
+      transform: translateY(0) rotateX(0deg) scale(1);
+      opacity: 1;
+    }
+    .lesson-anim {
+      animation: lessonFlipIn 0.42s var(--ease) both;
+      transform-origin: center top;
+    }
+    #readerTabBody.tab-swap {
+      animation: tab3DSwap 0.32s var(--ease) both;
+      transform-origin: left center;
+    }
+    .subtopic-card:hover {
+      transform: perspective(900px) translateZ(6px) translateX(3px) translateY(-2px);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.14);
+    }
+    .book-card, .syl-card {
+      transition: transform 0.32s var(--ease), box-shadow 0.32s var(--ease), border-color 0.26s var(--ease);
+    }
+    .book-card:hover, .syl-card:hover {
+      transform: perspective(950px) translateY(-4px) rotateX(2deg);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.18);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .card, .cat-card, .modal-sheet, .lesson-anim, #readerTabBody.tab-swap, .subtopic-card, .book-card, .syl-card {
+        transition: none !important;
+        animation: none !important;
+        transform: none !important;
+      }
+      .card::after { display: none !important; }
+    }
+
   </style>
 </head>
 <body>
@@ -548,7 +923,6 @@
   <main class="wrap">
     <section class="hero">
       <div>
-        <div class="hero-eyebrow" id="heroEyebrow">BHMS Aesthetic Study Edition · By DIP.</div>
         <h1 id="heroTitle">Your future in <span class="accent-text">BHMS learning</span>.</h1>
         <p class="lead" id="heroIntro">Elaborated bilingual study notes across 15 subjects including Homoeopathic Pharmacy, official NCH 1st Year BHMS Syllabus, recommended textbooks with Internet Archive links, and your personal saved Notes &amp; Doubts.</p>
         <div class="pulse-wrap" aria-hidden="true">
@@ -647,11 +1021,6 @@
       </div>
       <div class="books-grid" id="booksGrid"></div>
     </section>
-
-    <aside class="notice" id="disclaimerNotice">
-      <span id="icoNotice" style="color: var(--acc); flex-shrink: 0; margin-top: 2px;"></span>
-      <span id="disclaimerText">Educational content only. Homeopathic treatment claims are not established as effective by reliable scientific evidence. Do not use this site for diagnosis or treatment decisions. Consult a qualified healthcare professional.</span>
-    </aside>
   </main>
 
   <footer>
@@ -803,7 +1172,7 @@
             'Clearly distinguish the philosophical statement (Aphorism §26) from what randomized controlled trials and pharmacology demonstrate today.',
             'सिमिलिया सिद्धांत का अर्थ है "समान ही समान को ठीक करता है"। आधुनिक वैज्ञानिक समीक्षाएँ इसे प्रभावी उपचार के रूप में प्रमाणित नहीं करतीं।',
             'The similia principle is a homeopathic claim; reliable evidence does not establish homeopathy as effective treatment.'],
-          ['Case-taking as a historical method', 'केस-टेकिंग: ऐतिहासिक पद्धति', 'Medical history',
+          ['Case-taking as a historical method', 'केस-टेकिंग: ऐतिहासिक पद्धति', 'History of medicine',
             'Aphorisms §83–§104 describe a structured, unhurried interview emphasizing patient-reported experiences, timelines, aggravating/ameliorating factors, and unbiased observation without leading questions.',
             ['Physician observes quietly, writes down exact patient phrasing, and avoids interrupting initially (§84).', 'Distinguishes common symptoms of a condition from individualizing or unusual features (§153).', 'Modern clinical safety requires combining empathetic listening with physical exam, vital signs, diagnostic testing, and red-flag screening.'],
             'Always highlight the ethical strengths of active listening while emphasizing objective diagnostics and urgent referral for serious illness.',
@@ -832,7 +1201,7 @@
             ['Vegetable kingdom (plants/herbs), Mineral kingdom (salts/metals), and Animal kingdom (e.g., venoms, secretions).', 'Nosodes (historically prepared from diseased tissue/discharges) and Sarcodes (from healthy animal tissue/secretions).', 'Imponderabilia (conceptual sources like sunlight or magnetism without physical mass).'],
             'Important safety fact: low dilutions of toxic raw materials (e.g., arsenic, mercury, aconite, belladonna) can contain measurable toxic levels.',
             'पारंपरिक स्रोतों में वनस्पति, खनिज, प्राणी, नोसोड्स, सार्कोड्स और इम्पॉन्डरेबिलिया शामिल हैं। विषैले कच्चे पदार्थों के कम तनुकरण से सुरक्षा जोखिम हो सकता है।'],
-          ['Comparing historical remedy profiles', 'ऐतिहासिक औषधि प्रोफाइल की तुलना', 'Homeopathic dilutions',
+          ['Comparing historical remedy profiles', 'ऐतिहासिक औषधि प्रोफाइल की तुलना', 'William Boericke',
             'Academic study compares how substances are described across different authors (e.g., Boericke, Allen, Kent) and examines how serial dilution affects actual chemical concentration.',
             ['Decimal (X/D) = 1:10 dilution per step; Centesimal (C) = 1:100 dilution per step.', 'At 12C (dilution of 10⁻²⁴), concentration crosses Avogadro’s number (~6.022 × 10²³ mol⁻¹), meaning statistically zero original molecules remain.', 'Compare preparation standardization under pharmacopoeial rules versus active pharmaceutical ingredient testing.'],
             'Calculation question: 12C = 10⁻²⁴ dilution; 30C = 10⁻⁶⁰ dilution (far beyond Avogadro’s limit).',
@@ -865,7 +1234,7 @@
             ['Uses a 3-grade typography system: Bold (3 marks), Italic (2 marks), Roman (1 mark).', 'Mental and general symptoms receive higher conceptual weight in Kentian indexing.', 'Still widely studied in BHMS curricula alongside historical critiques of its subjective grading.'],
             'Remember: 37 chapters, 3 grades, published 1897, follows deductive order (Generals → Particulars).',
             'जेम्स टायलर केंट ने 1897 में 37 अध्यायों और 3-ग्रेड प्रणाली के साथ अपनी प्रसिद्ध रिपर्टरी प्रकाशित की।'],
-          ['Repertorization concepts', 'रिपर्टराइज़ेशन की अवधारणाएँ', 'Information retrieval',
+          ['Repertorization concepts', 'रिपर्टराइज़ेशन की अवधारणाएँ', 'Matrix (mathematics)',
             'Repertorization is the tabular or software-assisted cross-matching of a list of selected rubrics against indexed remedies to count symptom coverage and grade totals.',
             ['Steps: Record symptoms → Convert to rubrics → Build rubric-remedy matrix → Tally coverage and total score.', 'Prone to confirmation bias and input error if ambiguous rubrics are selected.', 'Does not validate clinical diagnosis, disease severity, or biological plausibility.'],
             'Repertorization is purely an indexing lookup—never a substitute for differential diagnosis.',
@@ -1429,6 +1798,78 @@
         archiveUrl: 'https://archive.org/search?query=Guyton+Hall+Medical+Physiology',
         altLabel: 'Biochem Search',
         altUrl: 'https://archive.org/search?query=Satyanarayana+Biochemistry'
+      },
+      {
+        title: 'Pathology & General Pathology References',
+        author: 'Robbins / Harsh Mohan (Reference Search)',
+        edition: 'General & Systemic Pathology',
+        tag: 'Pathology',
+        desc: 'Search public-domain pathology atlases, lecture notes, and open medical texts on Internet Archive & Open Library.',
+        archiveUrl: 'https://archive.org/search?query=general+pathology+textbook+medical',
+        openLibUrl: 'https://openlibrary.org/search?q=pathology+textbook'
+      },
+      {
+        title: 'Medical Microbiology & Immunology Texts',
+        author: 'Ananthanarayan / Jawetz (Reference Search)',
+        edition: 'Bacteriology, Virology & Immunity',
+        tag: 'Microbiology',
+        desc: 'Browse open-access microbiology textbooks, bacteriology manuals, and immunology primers.',
+        archiveUrl: 'https://archive.org/search?query=medical+microbiology+immunology+textbook',
+        openLibUrl: 'https://openlibrary.org/search?q=medical+microbiology'
+      },
+      {
+        title: 'Forensic Medicine & Toxicology Archives',
+        author: 'Modi / Reddy (Reference Search)',
+        edition: 'Medical Jurisprudence & Ethics',
+        tag: 'Forensic Medicine',
+        desc: 'Explore historical and standard references on medical jurisprudence, toxicology, and ethics.',
+        archiveUrl: 'https://archive.org/search?query=forensic+medicine+toxicology+india',
+        openLibUrl: 'https://openlibrary.org/search?q=forensic+medicine+toxicology'
+      },
+      {
+        title: 'Practice of Medicine & Clinical Diagnosis',
+        author: 'Davidson / Harrison (Reference Search)',
+        edition: 'Internal Medicine & Case Approach',
+        tag: 'Practice of Medicine',
+        desc: 'Open reference searches for clinical examination, internal medicine, and differential diagnosis.',
+        archiveUrl: 'https://archive.org/search?query=clinical+medicine+physical+diagnosis+textbook',
+        openLibUrl: 'https://openlibrary.org/search?q=practice+of+medicine'
+      },
+      {
+        title: 'Surgery, Wound Care & First Aid Manuals',
+        author: 'Bailey & Love / Das (Reference Search)',
+        edition: 'Principles of Surgery & Emergencies',
+        tag: 'Surgery & First Aid',
+        desc: 'Reference searches for surgical principles, wound management, and emergency first-aid guides.',
+        archiveUrl: 'https://archive.org/search?query=principles+of+surgery+first+aid+manual',
+        openLibUrl: 'https://openlibrary.org/search?q=surgery+textbook'
+      },
+      {
+        title: 'Obstetrics, Gynaecology & MCH References',
+        author: 'DC Dutta / Williams (Reference Search)',
+        edition: 'Maternal & Reproductive Health',
+        tag: 'Obstetrics & Gynaecology',
+        desc: 'Browse open obstetrics and gynaecology manuals, maternal care protocols, and historical classics.',
+        archiveUrl: 'https://archive.org/search?query=obstetrics+gynecology+textbook+medical',
+        openLibUrl: 'https://openlibrary.org/search?q=obstetrics+gynecology'
+      },
+      {
+        title: 'Preventive & Community Medicine Texts',
+        author: 'Park (Reference Search)',
+        edition: 'Epidemiology & Public Health',
+        tag: 'Community Medicine',
+        desc: 'Search epidemiology, biostatistics, immunization, and preventive medicine handbooks.',
+        archiveUrl: 'https://archive.org/search?query=preventive+social+medicine+epidemiology',
+        openLibUrl: 'https://openlibrary.org/search?q=community+medicine+epidemiology'
+      },
+      {
+        title: 'Fundamentals of Psychology & Psychiatry',
+        author: 'Morgan & King / ICD Guides (Reference Search)',
+        edition: 'Behavioural Science & Mental Health',
+        tag: 'Psychology & Psychiatry',
+        desc: 'Open references for foundational psychology, mental status examination, and clinical psychiatry.',
+        archiveUrl: 'https://archive.org/search?query=fundamentals+of+psychology+clinical+psychiatry',
+        openLibUrl: 'https://openlibrary.org/search?q=psychology+psychiatry+textbook'
       }
     ];
 
@@ -1755,6 +2196,252 @@
       }
     };
 
+
+
+    // Organize each subject's topics cleanly into structured Chapters (with overview + Topic + Subtopic mapping)
+    const SUBJECT_CHAPTERS = {
+      organon: [
+        { en: 'Origins & Structure of the Organon', hi: 'ऑर्गेनन का उद्भव और संरचना',
+          descEn: 'Traces Samuel Hahnemann’s historical journey and how the 291 aphorisms of the 6th edition are logically arranged.',
+          descHi: 'सैमुअल हैनिमैन की ऐतिहासिक यात्रा और छठे संस्करण की 291 सूक्तियों की क्रमबद्ध संरचना।', indices: [0, 1] },
+        { en: 'Vital Force & Methodological History', hi: 'जीवनी शक्ति और ऐतिहासिक पद्धति',
+          descEn: 'Contrasts 19th-century vitalism with modern homeostasis and examines historical case-taking approaches.',
+          descHi: '19वीं सदी की जीवनी शक्ति का आधुनिक होमियोस्टैसिस से तुलनात्मक अध्ययन और ऐतिहासिक केस-टेकिंग पद्धति।', indices: [2, 3] },
+        { en: 'Evidence, Ethics & Exam Synthesis', hi: 'साक्ष्य, नैतिकता और परीक्षा समन्वय',
+          descEn: 'Connects foundational Organon philosophy to critical scientific appraisal and high-yield viva concepts.',
+          descHi: 'ऑर्गेनन दर्शन को आधुनिक वैज्ञानिक समीक्षा और महत्वपूर्ण वाइवा बिंदुओं से जोड़ता है।', indices: [4] }
+      ],
+      mm: [
+        { en: 'History, Terminology & Remedy Profiles', hi: 'इतिहास, शब्दावली और औषधि प्रोफाइल',
+          descEn: 'Covers the origins of classical Materia Medica texts and the vocabulary used to structure remedy descriptions.',
+          descHi: 'शास्त्रीय मटेरिया मेडिका ग्रंथों का इतिहास और औषधि विवरण में प्रयुक्त मुख्य शब्दावली।', indices: [0, 1] },
+        { en: 'Proving Concepts & Comparative Analysis', hi: 'प्रूविंग सिद्धांत और तुलनात्मक अध्ययन',
+          descEn: 'Explores how traditional proving records are read and how historical remedy profiles are compared systematically.',
+          descHi: 'पारंपरिक प्रूविंग अभिलेखों का पठन और ऐतिहासिक औषधि प्रोफाइल की व्यवस्थित तुलना।', indices: [2, 3] },
+        { en: 'Critical Reading & Clinical Context', hi: 'आलोचनात्मक पठन और क्लिनिकल संदर्भ',
+          descEn: 'Links classic Materia Medica study to objective clinical documentation and exam-ready differentiation.',
+          descHi: 'मटेरिया मेडिका के अध्ययन को वस्तुपरक क्लिनिकल रिकॉर्ड और परीक्षा-उपयोगी अंतर से जोड़ता है।', indices: [4] }
+      ],
+      repertory: [
+        { en: 'Rubrics, Subrubrics & Classic Structure', hi: 'रुब्रिक्स, सब-रुब्रिक्स और शास्त्रीय संरचना',
+          descEn: 'Builds fluency in reading rubrics, hierarchy levels, and the layout of major repertory texts.',
+          descHi: 'रुब्रिक्स, उप-रुब्रिक्स के क्रम और प्रमुख रिपर्टरी ग्रंथों की संरचना की समझ।', indices: [0, 1] },
+        { en: 'Repertorization Workflow & Methods', hi: 'रिपर्टराइज़ेशन प्रक्रिया और प्रमुख पद्धतियाँ',
+          descEn: 'Compares classical approaches to organizing symptoms and translating case records into structured rubrics.',
+          descHi: 'लक्षणों को व्यवस्थित करने और केस रिकॉर्ड को रुब्रिक्स में बदलने की शास्त्रीय पद्धतियों की तुलना।', indices: [2, 3] },
+        { en: 'Modern Tools & Exam Application', hi: 'आधुनिक उपकरण और परीक्षा उपयोग',
+          descEn: 'Reviews computer-assisted repertories, verification limits, and practical viva preparation.',
+          descHi: 'डिजिटल रिपर्टरी उपकरण, सत्यापन की सीमाएँ और व्यावहारिक वाइवा तैयारी।', indices: [4] }
+      ],
+      pharmacy: [
+        { en: 'Drug Sources & Vehicles', hi: 'औषधि स्रोत और माध्यम (व्हीकल्स)',
+          descEn: 'Studies plant, mineral, and animal drug sources alongside standard vehicles like alcohol, lactose, and water.',
+          descHi: 'पादप, खनिज व प्राणी औषधि स्रोत तथा अल्कोहल, लैक्टोज़ और शुद्ध जल जैसे मानक माध्यम।', indices: [0, 1] },
+        { en: 'Potentization Scales & Preparation Methods', hi: 'पोटेंटाइज़ेशन स्केल और निर्माण विधियाँ',
+          descEn: 'Details decimal, centesimal, and 50-millesimal (LM) scales along with trituration, succussion, and mother tinctures.',
+          descHi: 'डेसिमल, सेंटेसिमल और 50-मिलेसिमल (LM) स्केल तथा ट्राइचुरेशन, सक्कशन और मदर टिंचर निर्माण।', indices: [2, 3] },
+        { en: 'Dispensing Standards & Quality Control', hi: 'डिस्पेंसिंग मानक और गुणवत्ता नियंत्रण',
+          descEn: 'Covers prescription formats, labeling, pharmacopoeial standards (HPI), and safe laboratory storage.',
+          descHi: 'प्रिस्क्रिप्शन प्रारूप, लेबलिंग, होम्योपैथिक फार्माकोपिया (HPI) मानक और सुरक्षित भंडारण।', indices: [4] }
+      ],
+      anatomy: [
+        { en: 'Cellular Units & Musculoskeletal System', hi: 'कोशिकीय इकाई और अस्थि-मांसपेशी तंत्र',
+          descEn: 'Builds structural understanding from basic cells and tissues up to bones, joints, and skeletal muscles.',
+          descHi: 'कोशिका और ऊतक से लेकर अस्थियों, जोड़ों और कंकाल मांसपेशियों तक की संरचनात्मक समझ।', indices: [0, 1] },
+        { en: 'Cardiovascular & Respiratory Anatomy', hi: 'हृदय-वाहिका और श्वसन तंत्र संरचना',
+          descEn: 'Maps the heart chambers, major vessels, conducting airways, lungs, and pleural spaces.',
+          descHi: 'हृदय के कक्ष, प्रमुख रक्त वाहिकाएँ, श्वसन मार्ग, फेफड़े और प्लूरल गुहा की संरचना।', indices: [2, 3] },
+        { en: 'Nervous System & Visceral Integration', hi: 'तंत्रिका तंत्र और आंतरांग समन्वय',
+          descEn: 'Connects central and peripheral neuroanatomy with abdominal organ relations for clinical orientation.',
+          descHi: 'केंद्रीय व परिधीय तंत्रिका तंत्र तथा उदरीय अंगों के पारस्परिक संबंधों का क्लिनिकल अध्ययन।', indices: [4] }
+      ],
+      physiology: [
+        { en: 'Homeostasis & Membrane Physiology', hi: 'होमियोस्टैसिस और कोशिका झिल्ली कार्यिकी',
+          descEn: 'Explains feedback loops, internal stability, fluid balance, and transport across biological membranes.',
+          descHi: 'फीडबैक तंत्र, आंतरिक संतुलन, तरल नियमन और कोशिका झिल्ली के आर-पार परिवहन।', indices: [0, 1] },
+        { en: 'Cardiac, Respiratory & Renal Functions', hi: 'हृदय, श्वसन और वृक्क कार्यिकी',
+          descEn: 'Details cardiac output, gas exchange mechanics, acid-base balance, and nephron filtration.',
+          descHi: 'हृदय निकास, गैस विनिमय, अम्ल-क्षार संतुलन और नेफ्रॉन निस्यंदन की कार्यप्रणाली।', indices: [2, 3] },
+        { en: 'Endocrine & Neural Regulation', hi: 'अंतःस्रावी और तंत्रिका नियमन',
+          descEn: 'Integrates hormonal signaling and reflex pathways that coordinate whole-body responses.',
+          descHi: 'हॉर्मोनल संकेतन और प्रतिवर्ती पथों द्वारा संपूर्ण शरीर के समन्वय की समझ।', indices: [4] }
+      ],
+      biochem: [
+        { en: 'Biomolecules & Enzyme Kinetics', hi: 'जैव-अणु और एंजाइम गतिकी',
+          descEn: 'Covers carbohydrates, lipids, proteins, nucleic acids, and how enzymes catalyze reactions.',
+          descHi: 'कार्बोहाइड्रेट, लिपिड, प्रोटीन, न्यूक्लिक अम्ल और एंजाइम उत्प्रेरण के सिद्धांत।', indices: [0, 1] },
+        { en: 'Energy Metabolism & Bioenergetics', hi: 'ऊर्जा चयापचय और जैव-ऊर्जा विज्ञान',
+          descEn: 'Traces glycolysis, the Krebs cycle, oxidative phosphorylation, and ATP production pathways.',
+          descHi: 'ग्लाइकोलाइसिस, क्रेब्स चक्र, ऑक्सीडेटिव फॉस्फोरिलेशन और ATP उत्पादन मार्ग।', indices: [2, 3] },
+        { en: 'Nutrition & Clinical Diagnostics', hi: 'पोषण और क्लिनिकल जैव-रसायन',
+          descEn: 'Links vitamins, minerals, and laboratory biomarkers to everyday clinical interpretation.',
+          descHi: 'विटामिन, खनिज और प्रमुख प्रयोगशाला जांचों (बायोमार्कर्स) का क्लिनिकल महत्व।', indices: [4] }
+      ],
+      pathology: [
+        { en: 'Cell Injury, Adaptation & Inflammation', hi: 'कोशिका क्षति, अनुकूलन और शोथ',
+          descEn: 'Studies reversible vs. irreversible cell injury, necrosis, apoptosis, and acute/chronic inflammatory responses.',
+          descHi: 'प्रत्यावर्ती व अप्रत्यावर्ती कोशिका क्षति, नेक्रोसिस, एपोप्टोसिस तथा तीव्र व जीर्ण शोथ प्रक्रिया।', indices: [0, 1] },
+        { en: 'Repair, Hemodynamics & Neoplasia', hi: 'ऊतक मरम्मत, रक्त-गतिकी और अर्बुद विज्ञान',
+          descEn: 'Examines wound healing, thrombosis, edema, shock, and benign vs. malignant tumor biology.',
+          descHi: 'घाव भरना, थ्रॉम्बोसिस, शोफ, शॉक तथा सौम्य व घातक ट्यूमर का तुलनात्मक अध्ययन।', indices: [2, 3] },
+        { en: 'Systemic Pathology & Diagnostic Reading', hi: 'प्रणालीगत विकृति विज्ञान और जांच अध्ययन',
+          descEn: 'Connects microscopic tissue changes to gross organ pathology and exam case correlations.',
+          descHi: 'सूक्ष्म ऊतक परिवर्तनों का अंग-स्तरीय विकृति और परीक्षा केस प्रश्नों से संबंध।', indices: [4] }
+      ],
+      micro: [
+        { en: 'Bacterial & Viral Biology', hi: 'जीवाणु और विषाणु जीवविज्ञान',
+          descEn: 'Covers morphology, growth curves, staining methods, and replication strategies of major pathogens.',
+          descHi: 'प्रमुख रोगजनकों की आकृति विज्ञान, वृद्धि चक्र, अभिरंजन विधियाँ और प्रतिकृति प्रक्रिया।', indices: [0, 1] },
+        { en: 'Immunity & Host Defense', hi: 'प्रतिरक्षा विज्ञान और शरीर की रक्षा प्रणाली',
+          descEn: 'Explores innate vs. adaptive immunity, antibodies, complement, vaccines, and hypersensitivity.',
+          descHi: 'जन्मजात व उपार्जित प्रतिरक्षा, एंटीबॉडी, टीकाकरण और अतिसंवेदनशीलता प्रतिक्रियाएँ।', indices: [2, 3] },
+        { en: 'Sterilization & Infection Control', hi: 'विसंक्रमण और संक्रमण नियंत्रण',
+          descEn: 'Details autoclaving, disinfectants, hospital biosafety, and antimicrobial stewardship.',
+          descHi: 'ऑटोक्लेविंग, कीटाणुनाशक, बायोसेफ्टी और रोगाणुरोधी प्रतिरोध नियंत्रण।', indices: [4] }
+      ],
+      fmt: [
+        { en: 'Medical Ethics, Consent & Laws', hi: 'चिकित्सा नैतिकता, सहमति और कानून',
+          descEn: 'Reviews informed consent, confidentiality, professional duties, and Indian medico-legal frameworks.',
+          descHi: 'सूचित सहमति, गोपनीयता, चिकित्सकीय कर्तव्य और भारतीय चिकित्सकीय कानून।', indices: [0, 1] },
+        { en: 'Injuries, Identification & Autopsy', hi: 'चोट विवरण, पहचान और शव-परीक्षा',
+          descEn: 'Covers wound classification, age estimation, forensic documentation, and post-mortem principles.',
+          descHi: 'घावों का वर्गीकरण, आयु निर्धारण, फोरेंसिक अभिलेख और पोस्टमार्टम के सिद्धांत।', indices: [2, 3] },
+        { en: 'Toxicology & Emergency Management', hi: 'विष विज्ञान और आपातकालीन प्रबंधन',
+          descEn: 'Summarizes common poisonings, clinical recognition, antidotes, and medico-legal reporting.',
+          descHi: 'प्रमुख विषाक्तता के लक्षण, प्राथमिक उपचार, एंटीडोट और कानूनी रिपोर्टिंग।', indices: [4] }
+      ],
+      practice: [
+        { en: 'Clinical History & Physical Examination', hi: 'रोगी इतिहास और शारीरिक परीक्षण',
+          descEn: 'Structures patient interviewing, vitals, and systematic organ-by-organ bedside examination.',
+          descHi: 'रोगी साक्षात्कार, महत्वपूर्ण संकेत (वाइटल्स) और क्रमबद्ध शारीरिक परीक्षण।', indices: [0, 1] },
+        { en: 'Differential Diagnosis & Investigations', hi: 'विभेदक निदान और आवश्यक जांचें',
+          descEn: 'Guides logical prioritization of common vs. critical diagnoses using lab and imaging clues.',
+          descHi: 'लक्षणों और जांच परिणामों के आधार पर संभावित रोगों की तर्कसंगत प्राथमिकता तय करना।', indices: [2, 3] },
+        { en: 'Evidence-Based Care & Referral', hi: 'साक्ष्य-आधारित उपचार और रेफरल',
+          descEn: 'Integrates guideline-based management, red-flag escalation, and patient counseling.',
+          descHi: 'मानक दिशानिर्देशों के अनुरूप प्रबंधन, गंभीर संकेतों पर रेफरल और रोगी परामर्श।', indices: [4] }
+      ],
+      surgery: [
+        { en: 'Asepsis, Wounds & Healing', hi: 'रोगाणुहीनता, घाव और उपचार',
+          descEn: 'Covers surgical cleanliness, wound types, hemostasis, dressings, and stages of tissue repair.',
+          descHi: 'शल्य स्वच्छता, घावों के प्रकार, रक्त-रोकथाम, ड्रेसिंग और ऊतक मरम्मत के चरण।', indices: [0, 1] },
+        { en: 'Emergencies, Shock & Trauma', hi: 'आपातकाल, शॉक और आघात प्रबंधन',
+          descEn: 'Focuses on rapid ABCDE assessment, burns, fractures, hemorrhage control, and early stabilization.',
+          descHi: 'त्वरित ABCDE मूल्यांकन, जलन, अस्थि-भंग, रक्तस्राव नियंत्रण और प्राथमिक स्थिरीकरण।', indices: [2, 3] },
+        { en: 'Pre/Post-Op Care & First Aid', hi: 'शल्य-पूर्व/पश्चात देखभाल और प्राथमिक चिकित्सा',
+          descEn: 'Summarizes patient safety before and after procedures alongside essential community first aid.',
+          descHi: 'सर्जरी से पूर्व व बाद की रोगी देखभाल और आवश्यक प्राथमिक चिकित्सा कौशल।', indices: [4] }
+      ],
+      obg: [
+        { en: 'Reproductive Anatomy & Antenatal Care', hi: 'प्रजनन संरचना और प्रसव-पूर्व देखभाल',
+          descEn: 'Reviews pelvic anatomy, physiological pregnancy changes, and structured antenatal monitoring.',
+          descHi: 'श्रोणि संरचना, गर्भावस्था में शारीरिक परिवर्तन और प्रसव-पूर्व जांचें।', indices: [0, 1] },
+        { en: 'Labor, Delivery & Postnatal Support', hi: 'प्रसव प्रक्रिया और प्रसवोत्तर देखभाल',
+          descEn: 'Covers normal labor stages, maternal danger signs, breastfeeding, and postpartum recovery.',
+          descHi: 'सामान्य प्रसव के चरण, खतरे के संकेत, स्तनपान और प्रसवोत्तर स्वास्थ्य देखभाल।', indices: [2, 3] },
+        { en: 'Menstrual Health & Gynaecological Basics', hi: 'मासिक धर्म स्वास्थ्य और स्त्री रोग मूल बातें',
+          descEn: 'Explains normal menstrual physiology, common cycle disorders, and screening priorities.',
+          descHi: 'सामान्य मासिक धर्म चक्र, प्रमुख विकार और समय पर जांच का महत्व।', indices: [4] }
+      ],
+      community: [
+        { en: 'Epidemiology & Disease Indicators', hi: 'महामारी विज्ञान और रोग संकेतक',
+          descEn: 'Defines incidence, prevalence, study designs, screening metrics, and outbreak investigation.',
+          descHi: 'इंसीडेंस, प्रिवेलेंस, अध्ययन प्रारूप, स्क्रीनिंग और महामारी जांच के सिद्धांत।', indices: [0, 1] },
+        { en: 'Immunization, Nutrition & Sanitation', hi: 'टीकाकरण, पोषण और स्वच्छता',
+          descEn: 'Covers national vaccine schedules, safe water, waste management, and community nutrition programs.',
+          descHi: 'राष्ट्रीय टीकाकरण कार्यक्रम, सुरक्षित पेयजल, अपशिष्ट प्रबंधन और सामुदायिक पोषण।', indices: [2, 3] },
+        { en: 'Health Systems & Preventive Strategy', hi: 'स्वास्थ्य प्रणाली और निवारक रणनीति',
+          descEn: 'Connects primary healthcare delivery, maternal-child programs, and health education.',
+          descHi: 'प्राथमिक स्वास्थ्य सेवाएं, मातृ-शिशु कार्यक्रम और स्वास्थ्य शिक्षा।', indices: [4] }
+      ],
+      psych: [
+        { en: 'Foundations of Behaviour & Cognition', hi: 'व्यवहार और संज्ञान के मूल सिद्धांत',
+          descEn: 'Introduces perception, memory, emotion, learning, and developmental psychology essentials.',
+          descHi: 'प्रत्यक्ष ज्ञान, स्मृति, भावना, अधिगम और विकासात्मक मनोविज्ञान की मूल बातें।', indices: [0, 1] },
+        { en: 'Mental Status & Common Disorders', hi: 'मानसिक स्थिति परीक्षण और प्रमुख विकार',
+          descEn: 'Covers MSE steps, anxiety, mood disorders, stress responses, and biopsychosocial factors.',
+          descHi: 'मानसिक स्थिति परीक्षण (MSE), चिंता, अवसाद, तनाव और जैव-मनो-सामाजिक कारक।', indices: [2, 3] },
+        { en: 'Communication, Empathy & Safety', hi: 'संवाद, सहानुभूति और मानसिक सुरक्षा',
+          descEn: 'Emphasizes therapeutic listening, stigma reduction, and urgent psychiatric referral signs.',
+          descHi: 'सहानुभूतिपूर्ण संवाद, कलंक निवारण और आवश्यक आपातकालीन रेफरल संकेत।', indices: [4] }
+      ]
+    };
+
+    function getSubjectChapters(subj) {
+      const list = SUBJECT_CHAPTERS[subj.id];
+      if (!list) return [{
+        id: 'ch1', numEn: 'Ch 1', numHi: 'अध्याय 1', en: subj.en, hi: subj.hi,
+        descEn: subj.descEn, descHi: subj.descHi, indices: subj.topics.map((_, i) => i)
+      }];
+      return list.map((c, idx) => ({
+        id: 'ch' + (idx + 1),
+        numEn: 'Ch ' + (idx + 1),
+        numHi: 'अध्याय ' + (idx + 1),
+        en: c.en,
+        hi: c.hi,
+        descEn: c.descEn,
+        descHi: c.descHi,
+        indices: c.indices
+      }));
+    }
+
+    const SUBTOPIC_TITLE_FIXES = [
+      ['Published the 1st edition of', 'Organon Editions Timeline (1810–1921)'],
+      ['Described in Aphorisms §9–§16 as', 'Role of Vital Force (§9–§16)'],
+      ['Distinguishes common symptoms of a', 'Common vs. Individualizing Symptoms'],
+      ['Check for contamination, mislabeling, or', 'Product Quality & Safety Screening'],
+      ['Requires accurate language mapping to', 'Language Mapping & Archaic Terms'],
+      ['Prone to confirmation bias and', 'Bias & Input Error Risks'],
+      ['HPI sets national standards for', 'HPI Quality & Identity Standards'],
+      ['Positive feedback loops amplify a', 'Positive Feedback Mechanism'],
+      ['Produces erythropoietin (stimulates RBCs) and', 'Endocrine Functions of the Kidney'],
+      ['Hypothalamic-pituitary axis acts as the', 'Hypothalamic–Pituitary Axis'],
+      ['Antibiotics target bacterial structures and', 'Antibiotic Target Specificity'],
+      ['Cold chain integrity (2–8°C for', 'Cold Chain Maintenance (2–8°C)'],
+      ['Confidentiality protects patient records, with', 'Patient Confidentiality & Legal Exceptions'],
+      ['Do NOT induce vomiting for', 'Emesis Contraindications in Poisoning'],
+      ['Handle medico-legal cases (MLC)—such as', 'Medico-Legal Case (MLC) Handling'],
+      ['Corpus luteum secretes progesterone to', 'Corpus Luteum & Progesterone Support'],
+      ['Spaced repetition, active recall, and', 'Spaced Repetition & Active Recall'],
+      ['Screen compassionately and directly for', 'Compassionate Mental Health Screening']
+    ];
+
+    function deriveSubtopicTitle(pointText, idx) {
+      for (const [prefix, label] of SUBTOPIC_TITLE_FIXES) {
+        if (pointText.startsWith(prefix)) return label;
+      }
+      if (pointText.includes(':')) {
+        const left = pointText.split(':')[0].trim().replace(/[.;,]+$/, '');
+        if (left.length >= 3 && left.length <= 48) return left;
+      }
+      const stopWords = new Set(['of','in','to','for','with','and','or','the','a','an','by','from','as','on','vs','is','are','be','at','into','such','like','that','which','not','do','acts','its']);
+      const cleaned = pointText.replace(/[()]/g, '').replace(/[.;,]+$/, '');
+      const words = cleaned.split(/\s+/);
+      let slice = words.slice(0, 5);
+      while (slice.length > 2 && stopWords.has(slice[slice.length - 1].toLowerCase().replace(/[.;,:—–-]+$/, ''))) {
+        slice.pop();
+      }
+      return slice.join(' ').replace(/[.;,:—–-]+$/, '') || ('Key Concept ' + (idx + 1));
+    }
+
+    const DIAGRAM_TOPIC_INDEX = {
+      organon: 1,    // Organon structure and aphorisms
+      mm: 1,         // Remedy profile terminology
+      repertory: 0,  // Rubrics and subrubrics
+      pharmacy: 2,   // Potentization & scales
+      anatomy: 2,    // Cardiovascular anatomy
+      physiology: 0, // Homeostasis
+      biochem: 2,    // Energy metabolism
+      pathology: 1,  // Inflammation and healing
+      micro: 2,      // Immune response
+      fmt: 0,        // Medical ethics and consent
+      practice: 4,   // Evidence-based care pathways
+      surgery: 2,    // Recognizing emergencies
+      obg: 4,        // Menstrual health
+      community: 0,  // Epidemiology
+      psych: 3       // Common mental health conditions
+    };
+
     const STORE_KEYS = {
       users: 'veerseem_v2_users',
       session: 'veerseem_v2_session',
@@ -1856,7 +2543,6 @@
       document.getElementById('navSyllabusBtn').textContent = t('1st Yr Syllabus', 'प्रथम वर्ष पाठ्यक्रम');
       document.getElementById('navBooksBtn').textContent = t('Books', 'पुस्तकें');
       document.getElementById('lblHub').textContent = t('Notes & Doubts', 'नोट्स और डाउट्स');
-      document.getElementById('heroEyebrow').textContent = t('BHMS Aesthetic Study Edition · By DIP.', 'BHMS अध्ययन संस्करण · DIP.');
       document.getElementById('heroTitle').innerHTML = t(
         'Your future in <span class="accent-text">BHMS learning</span>.',
         'BHMS अध्ययन का <span class="accent-text">आपका आधुनिक केंद्र</span>।'
@@ -1877,10 +2563,6 @@
       document.getElementById('sylHeading').textContent = t('BHMS 1st Year (First Professional) Syllabus', 'BHMS प्रथम वर्ष पाठ्यक्रम (NCH CBDC)');
       document.getElementById('booksHeading').textContent = t('Recommended Books & Archive Links', 'प्रमुख पुस्तकें और आर्काइव लिंक');
       document.getElementById('searchInput').placeholder = t('Search subjects, concepts, or pharmacy...', 'विषय, अवधारणा या फार्मेसी खोजें...');
-      document.getElementById('disclaimerText').textContent = t(
-        'Educational content only. Homeopathic treatment claims are not established as effective by reliable scientific evidence. Do not use this site for diagnosis or treatment decisions. Consult a qualified healthcare professional.',
-        'केवल शैक्षिक सामग्री। होम्योपैथिक उपचार दावे विश्वसनीय वैज्ञानिक साक्ष्य द्वारा प्रभावी प्रमाणित नहीं हैं। निदान या उपचार निर्णय के लिए इस साइट का उपयोग न करें। योग्य चिकित्सक से परामर्श लें।'
-      );
       updateWorkspaceUI();
       updateLastVisitedHint();
     }
@@ -2112,21 +2794,53 @@
 
     function renderReaderSidebar() {
       const subj = SUBJECTS[state.activeSubjectIdx];
+      const chapters = getSubjectChapters(subj);
       const nav = document.getElementById('topicSidebar');
-      nav.innerHTML = `<div class="topic-sidebar-label">${t('Lessons in this subject', 'इस विषय के पाठ')}</div>` +
-        subj.topics.map((tp, j) => `
-          <button class="topic-btn ${j === state.activeTopicIdx ? 'active' : ''}" data-topic="${j}" type="button">
-            <span class="topic-num">${j + 1}</span>
-            <span>${esc(t(tp[0], tp[1]))}</span>
-          </button>
-        `).join('');
+      nav.innerHTML = `<div class="topic-sidebar-label">${t('Chapters → Topics', 'अध्याय → टॉपिक')}</div>` +
+        chapters.map(ch => {
+          const isCurrentCh = ch.indices.includes(state.activeTopicIdx);
+          const chNum = t(ch.numEn, ch.numHi);
+          return `
+            <div class="chapter-group">
+              <button class="chapter-head ${isCurrentCh ? '' : 'is-collapsed'}" data-ch-toggle="${ch.id}" type="button" aria-expanded="${isCurrentCh}">
+                <span>${esc(chNum)}: ${esc(t(ch.en, ch.hi))}</span>
+                <span class="ch-chev">▾</span>
+              </button>
+              <div class="chapter-topics ${isCurrentCh ? '' : 'collapsed'}" id="chList_${ch.id}">
+                <div class="chapter-topics-inner">
+                  ${ch.indices.filter(j => subj.topics[j]).map(j => {
+                    const tp = subj.topics[j];
+                    return `
+                      <button class="topic-btn ${j === state.activeTopicIdx ? 'active' : ''}" data-topic="${j}" type="button">
+                        <span class="topic-num">${j + 1}</span>
+                        <span>${esc(t(tp[0], tp[1]))}</span>
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+      nav.querySelectorAll('[data-ch-toggle]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const list = nav.querySelector('#chList_' + btn.dataset.chToggle);
+          if (list) {
+            const collapsed = list.classList.toggle('collapsed');
+            btn.classList.toggle('is-collapsed', collapsed);
+            btn.setAttribute('aria-expanded', String(!collapsed));
+          }
+        });
+      });
+
       nav.querySelectorAll('.topic-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           state.activeTopicIdx = Number(btn.dataset.topic);
           renderReaderSidebar();
           renderReaderContent();
           saveLastVisited(state.activeSubjectIdx, state.activeTopicIdx);
-          document.getElementById('lessonPane').scrollTop = 0;
+          document.getElementById('lessonPane').scrollTo({ top: 0, behavior: 'smooth' });
         });
       });
     }
@@ -2140,12 +2854,60 @@
       const topicDoubts = state.doubts.filter(d => d.subjectId === subj.id && d.topicIdx === state.activeTopicIdx);
 
       // Build elaborated concept study points + viva prompts dynamically from the rich lesson data
-      const relatedBooks = RECOMMENDED_BOOKS.filter(b => b.tag.toLowerCase().includes(subj.en.split(' ')[0].toLowerCase()) || (subj.id === 'mm' && b.tag === 'Materia Medica') || (subj.id === 'pharmacy' && b.tag.includes('Pharmacy')) || (subj.id === 'anatomy' && b.tag.includes('Anatomy')) || ((subj.id === 'physiology' || subj.id === 'biochem') && b.tag.includes('Physiology')));
+      const BOOK_TAG_MAP = {
+        organon: 'Organon of Medicine', mm: 'Materia Medica', repertory: 'Repertory',
+        pharmacy: 'Homoeopathic Pharmacy', anatomy: 'Human Anatomy',
+        physiology: 'Physiology & Biochemistry', biochem: 'Physiology & Biochemistry',
+        pathology: 'Pathology', micro: 'Microbiology', fmt: 'Forensic Medicine',
+        practice: 'Practice of Medicine', surgery: 'Surgery & First Aid',
+        obg: 'Obstetrics & Gynaecology', community: 'Community Medicine',
+        psych: 'Psychology & Psychiatry'
+      };
+      const relatedBooks = RECOMMENDED_BOOKS.filter(b => b.tag === BOOK_TAG_MAP[subj.id]);
+
+      const chapters = getSubjectChapters(subj);
+      const currentChapter = chapters.find(c => c.indices.includes(state.activeTopicIdx)) || chapters[0];
+      const chIdxNum = currentChapter.id.replace('ch', '');
+      const subtopicCardsHTML = keyPoints.map((pt, i) => {
+        const stTitle = deriveSubtopicTitle(pt, i);
+        const subId = `subtopic_${subj.id}_${state.activeTopicIdx}_${i}`;
+        const detailText = pt.includes(':') ? pt.slice(pt.indexOf(':') + 1).trim() : pt;
+        return `
+          <div class="subtopic-card" id="${subId}">
+            <h5><span class="subtopic-badge">${chIdxNum}.${state.activeTopicIdx + 1}.${i + 1}</span> ${esc(stTitle)}</h5>
+            <p class="subtopic-detail">${esc(detailText || pt)}</p>
+          </div>
+        `;
+      }).join('');
+      const subtopicJumpPills = keyPoints.map((pt, i) => {
+        const stTitle = deriveSubtopicTitle(pt, i);
+        return `<a class="sub-pill" href="#subtopic_${subj.id}_${state.activeTopicIdx}_${i}">${state.activeTopicIdx + 1}.${i + 1} ${esc(stTitle)}</a>`;
+      }).join('');
 
       pane.innerHTML = `
         <div class="lesson-anim">
+          <div class="breadcrumb-bar">
+            <span>${esc(t(subj.en, subj.hi))}</span>
+            <span class="sep">›</span>
+            <span>${esc(t(currentChapter.numEn, currentChapter.numHi))}: ${esc(t(currentChapter.en, currentChapter.hi))}</span>
+            <span class="sep">›</span>
+            <strong>${esc(t(enTitle, hiTitle))}</strong>
+          </div>
+          <div class="reader-scroll-progress" aria-hidden="true"><div class="reader-scroll-progress-bar" id="readerScrollBar"></div></div>
           <div class="lesson-header-row">
             <h3>${esc(t(enTitle, hiTitle))}</h3>
+          </div>
+          <div class="meta-strip">
+            <span class="meta-pill"><strong>${esc(t(subj.en, subj.hi))}</strong></span>
+            <span class="meta-pill">${esc(t(currentChapter.numEn, currentChapter.numHi))}</span>
+            <span class="meta-pill">${keyPoints.length} ${t('Subtopics', 'उप-विषय')}</span>
+            <span class="meta-pill">~${Math.max(2, Math.round((overview + ' ' + keyPoints.join(' ') + ' ' + examTakeaway).split(/\s+/).length / 65))} ${t('min read', 'मिनट पठन')}</span>
+            <span class="meta-pill">EN / HI</span>
+          </div>
+          <div class="chapter-overview-box">
+            <strong>${esc(t(currentChapter.numEn, currentChapter.numHi))} — ${esc(t(currentChapter.en, currentChapter.hi))}:</strong>
+            ${esc(t(currentChapter.descEn, currentChapter.descHi))}
+            <div class="subtopic-nav-pills">${subtopicJumpPills}</div>
           </div>
           ${editorialNote ? `<div class="editorial-note"><strong>${t('Historical & Evidence Context:', 'ऐतिहासिक व साक्ष्य संदर्भ:')}</strong> ${esc(editorialNote)}</div>` : ''}
           <div class="reader-tabs" role="tablist">
@@ -2157,6 +2919,7 @@
           </div>
           <div id="readerTabBody"></div>
           <div class="lesson-actions">
+            <button class="btn btn-sm" id="prevTopicBtn" type="button">← ${t('Previous', 'पिछला पाठ')}</button>
             <button class="btn btn-primary btn-sm" id="nextTopicBtn" type="button">${t('Next Lesson', 'अगला पाठ')} ${ICONS.arrow}</button>
             <a class="btn btn-sm" href="https://pubmed.ncbi.nlm.nih.gov/?term=${encodeURIComponent(enTitle)}" target="_blank" rel="noopener">PubMed ${ICONS.ext}</a>
             <a class="btn btn-sm" href="https://archive.org/search?query=${encodeURIComponent(enTitle + ' ' + subj.en)}" target="_blank" rel="noopener">Internet Archive ${ICONS.ext}</a>
@@ -2166,43 +2929,99 @@
         </div>
       `;
 
+      pane.querySelector('#prevTopicBtn').addEventListener('click', () => {
+        state.activeTopicIdx = (state.activeTopicIdx - 1 + subj.topics.length) % subj.topics.length;
+        renderReaderSidebar();
+        renderReaderContent();
+        saveLastVisited(state.activeSubjectIdx, state.activeTopicIdx);
+        pane.scrollTo({ top: 0, behavior: 'smooth' });
+      });
       pane.querySelector('#nextTopicBtn').addEventListener('click', () => {
         state.activeTopicIdx = (state.activeTopicIdx + 1) % subj.topics.length;
         renderReaderSidebar();
         renderReaderContent();
         saveLastVisited(state.activeSubjectIdx, state.activeTopicIdx);
-        pane.scrollTop = 0;
+        pane.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+      pane.querySelectorAll('.sub-pill').forEach(pill => {
+        pill.addEventListener('click', (e) => {
+          const targetId = pill.getAttribute('href').slice(1);
+          const target = pane.querySelector('#' + targetId);
+          if (target) {
+            e.preventDefault();
+            if (state.readerTab !== 'study') {
+              state.readerTab = 'study';
+              renderReaderContent();
+              const t2 = pane.querySelector('#' + targetId);
+              if (t2) { t2.scrollIntoView({ behavior: 'smooth', block: 'center' }); t2.classList.add('flash-focus'); setTimeout(() => t2.classList.remove('flash-focus'), 1100); }
+            } else {
+              target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+              target.classList.add('flash-focus');
+              setTimeout(() => target.classList.remove('flash-focus'), 1100);
+            }
+          }
+        });
       });
       pane.querySelectorAll('.reader-tab').forEach(tab => {
-        tab.addEventListener('click', () => { state.readerTab = tab.dataset.rtab; renderReaderContent(); });
+        tab.addEventListener('click', () => {
+          if (state.readerTab === tab.dataset.rtab) return;
+          state.readerTab = tab.dataset.rtab;
+          renderReaderContent();
+          const b = pane.querySelector('#readerTabBody');
+          if (b) { b.classList.remove('tab-swap'); void b.offsetWidth; b.classList.add('tab-swap'); }
+        });
       });
+
+      const scrollBar = pane.querySelector('#readerScrollBar');
+      pane.onscroll = () => {
+        if (!scrollBar) return;
+        const max = pane.scrollHeight - pane.clientHeight;
+        const pct = max > 0 ? Math.min(100, Math.round((pane.scrollTop / max) * 100)) : 0;
+        scrollBar.style.width = pct + '%';
+      };
+      if (scrollBar) scrollBar.style.width = '0%';
 
       const body = pane.querySelector('#readerTabBody');
       if (state.readerTab === 'study') {
-        const diag = DIAGRAMS[subj.id];
+        const diag = (DIAGRAM_TOPIC_INDEX[subj.id] === state.activeTopicIdx) ? DIAGRAMS[subj.id] : null;
         const diagHTML = diag ? `
           <div class="diagram-card">
-            <h5>📊 ${esc(diag.title)}</h5>
+            <h5>🧭 ${esc(diag.title)}</h5>
             ${diag.svg}
             <div class="diagram-caption">${esc(diag.caption)}</div>
           </div>
         ` : '';
+        const figContainerId = 'inlineTopicFigure_' + subj.id + '_' + state.activeTopicIdx;
+        const inlineFigureHTML = `
+          <div class="topic-figure-box" id="${figContainerId}">
+            <div class="topic-figure-head">
+              <h5>🖼️ ${t('Visual Figure & Reference Atlas', 'चित्र और संदर्भ एटलस')} — ${esc(t(enTitle, hiTitle))}</h5>
+              <span style="font-size:0.76rem; color:var(--mut);">${t('Wikipedia / Wikimedia Commons', 'विकिपीडिया / कॉमन्स')}</span>
+            </div>
+            <p style="margin:0; color:var(--mut); font-size:0.9rem;">${t('Loading topic-specific figure and extended explanation from Wikipedia...', 'इस विषय के लिए विशिष्ट चित्र और विस्तृत व्याख्या लोड हो रही है...')}</p>
+          </div>
+        `;
         body.innerHTML = `
           <div class="study-block">
-            <h4>${ICONS.book} ${t('Core Concept & Detailed Overview', 'मुख्य अवधारणा एवं विस्तृत व्याख्या')}</h4>
+            <div class="med-section-head" style="margin-top:0;"><span class="med-section-num">01</span><h4>${t('Executive Overview & Core Concept', 'मुख्य अवधारणा एवं कार्यकारी सारांश')}</h4></div>
             <p>${esc(overview)}</p>
-            <p style="color:var(--mut); font-size:0.93em;">${t(
-              `In ${subj.en}, mastering "${enTitle}" helps build clear exam answers and connects theory directly to safe clinical reasoning and textbook revision.`,
-              `${subj.hi} में "${hiTitle}" की स्पष्ट समझ परीक्षा उत्तरों को मजबूत बनाती है और सैद्धांतिक ज्ञान को सुरक्षित क्लिनिकल समझ से जोड़ती है।`
-            )}</p>
+            <div class="elaborate-box">
+              <strong>${t('How to Study & Write This in Exams:', 'परीक्षा में कैसे लिखें और समझें:')}</strong>
+              <ol>
+                <li>${t(`Start with a clear 2-line definition of "${enTitle}" and identify where it fits inside ${subj.en}.`, `"${hiTitle}" की स्पष्ट परिभाषा लिखें और ${subj.hi} में इसका महत्व बताएँ।`)}</li>
+                <li>${t('Draw or sketch the labeled reference figure shown below and highlight key structures, steps, or ratios.', 'नीचे दिए गए संदर्भ चित्र का स्वच्छ आरेख बनाकर मुख्य भागों या चरणों को लेबल करें।')}</li>
+                <li>${t('Compare clinical/practical significance and support points with standard textbooks and PubMed/PMC journals.', 'प्रमुख बिंदुओं की तुलना मानक पाठ्यपुस्तकों और PubMed/PMC जर्नल संदर्भों से करें।')}</li>
+              </ol>
+            </div>
           </div>
+          ${inlineFigureHTML}
           ${diagHTML}
-          <div class="study-block">
-            <h4>${ICONS.layers} ${t('Elaborated Breakdown & Key Points', 'विस्तृत बिंदुवार अध्ययन')}</h4>
-            <ul>${keyPoints.map((p, i) => `<li><strong>${t('Point', 'बिंदु')} ${i + 1}:</strong> ${esc(p)}</li>`).join('')}</ul>
+          <div style="margin:18px 0 10px;">
+            <div class="med-section-head"><span class="med-section-num">02</span><h4>${t('Structured Subtopics & Detailed Notes', 'क्रमबद्ध उप-विषय एवं विस्तृत व्याख्या')}</h4></div>
+            ${subtopicCardsHTML}
           </div>
           <div class="study-block">
-            <h4>${ICONS.check} ${t('Exam Strategy & Viva Recall', 'परीक्षा रणनीति और वाइवा तैयारी')}</h4>
+            <div class="med-section-head" style="margin-top:0;"><span class="med-section-num">03</span><h4>${t('High-Yield Exam Strategy & Viva Recall', 'परीक्षा रणनीति और वाइवा सारांश')}</h4></div>
             <p><strong>${esc(examTakeaway)}</strong></p>
             <div class="viva-grid">
               <div class="viva-pill">
@@ -2216,18 +3035,20 @@
             </div>
           </div>
           <div class="study-block">
-            <h4>${t('Hindi Quick Revision (हिंदी सारांश)', 'त्वरित पुनरावृत्ति (हिंदी सारांश)')}</h4>
+            <div class="med-section-head" style="margin-top:0;"><span class="med-section-num">04</span><h4>${t('Hindi Quick Revision (हिंदी त्वरित पुनरावृत्ति)', 'हिंदी त्वरित पुनरावृत्ति')}</h4></div>
             <p>${esc(hiSummary)}</p>
           </div>
           ${relatedBooks.length ? `
             <div class="study-block">
-              <h4>${ICONS.book} ${t('Recommended Reading (Internet Archive)', 'सुझाई गई पुस्तकें (Internet Archive)')}</h4>
+              <div class="med-section-head" style="margin-top:0;"><span class="med-section-num">05</span><h4>${t('Recommended Textbooks & Primary Sources', 'मानक पाठ्यपुस्तकें एवं प्राथमिक स्रोत')}</h4></div>
               <div style="display:flex; flex-wrap:wrap; gap:8px;">
                 ${relatedBooks.map(rb => `<a class="btn btn-sm" href="${esc(rb.archiveUrl)}" target="_blank" rel="noopener">${esc(rb.title)} ${ICONS.ext}</a>`).join('')}
               </div>
             </div>
           ` : ''}
         `;
+        const figEl = body.querySelector('#' + figContainerId);
+        if (figEl) loadInlineTopicFigure(wikiTitle, enTitle, subj.en, figEl);
       } else if (state.readerTab === 'notes') {
         body.innerHTML = `
           <div class="study-block">
@@ -2329,6 +3150,64 @@
             <a class="btn btn-primary btn-sm" href="https://pubmed.ncbi.nlm.nih.gov/?term=${encodeURIComponent(query)}" target="_blank" rel="noopener">PubMed Search ${ICONS.ext}</a>
             <a class="btn btn-sm" href="https://europepmc.org/search?query=${encodeURIComponent(query)}" target="_blank" rel="noopener">Europe PMC ${ICONS.ext}</a>
             <a class="btn btn-sm" href="https://scholar.google.com/scholar?q=${encodeURIComponent(query)}" target="_blank" rel="noopener">Google Scholar ${ICONS.ext}</a>
+          </div>
+        `;
+      }
+    }
+
+
+    async function loadInlineTopicFigure(wikiTitle, displayTitle, subjName, container) {
+      const cacheKey = 'fig:' + wikiTitle;
+      let data = state.wikiCache[cacheKey];
+      if (!data) {
+        try {
+          const res = await fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(wikiTitle)}`);
+          if (!res.ok) throw new Error('Wiki unavailable');
+          data = await res.json();
+          state.wikiCache[cacheKey] = data;
+        } catch {
+          data = null;
+        }
+      }
+      const commonsUrl = `https://commons.wikimedia.org/w/index.php?search=${encodeURIComponent(displayTitle + ' diagram anatomy')}&title=Special:MediaSearch&type=image`;
+      const gImgUrl = `https://www.google.com/search?tbm=isch&q=${encodeURIComponent(displayTitle + ' ' + subjName + ' labeled diagram')}`;
+      const wikiUrl = data?.content_urls?.desktop?.page || `https://en.wikipedia.org/wiki/${encodeURIComponent(wikiTitle.replace(/ /g, '_'))}`;
+
+      if (data) {
+        // Prefer larger crisp image if available
+        const imgUrl = (data.originalimage?.source && !data.originalimage.source.toLowerCase().endsWith('.tif'))
+          ? data.originalimage.source
+          : (data.thumbnail?.source || '');
+        const imgHTML = imgUrl
+          ? `<div class="topic-figure-img-wrap"><img src="${esc(imgUrl)}" alt="${esc(data.title || displayTitle)} figure" loading="lazy" onerror="this.parentElement.style.display='none'" /></div>`
+          : `<p style="margin:0 0 6px; color:var(--mut); font-size:0.86rem;">${t('No inline thumbnail available for this specific Wikipedia entry. Open the Atlas / Image buttons below to view labeled plates.', 'इस प्रविष्टि के लिए सीधा चित्र उपलब्ध नहीं है। नीचे दिए गए बटन से लेबल किए गए चित्र देखें।')}</p>`;
+        const extractHTML = data.extract
+          ? `<div class="wiki-extract-inline"><strong>${t('Extended Reference (Wikipedia):', 'विस्तृत संदर्भ (विकिपीडिया):')}</strong> ${esc(data.extract)}</div>`
+          : '';
+        container.innerHTML = `
+          <div class="topic-figure-head">
+            <h5>🖼️ ${esc(data.title || displayTitle)} — ${t('Reference Figure', 'संदर्भ चित्र')}</h5>
+            <span style="font-size:0.76rem; color:var(--mut);">${t('Source: Wikipedia / Wikimedia', 'स्रोत: विकिपीडिया / विकिमीडिया')}</span>
+          </div>
+          ${imgHTML}
+          ${data.description ? `<div class="topic-figure-caption"><strong>${t('Figure context:', 'चित्र विवरण:')}</strong> ${esc(data.description)}</div>` : ''}
+          ${extractHTML}
+          <div class="topic-figure-links">
+            <a class="wiki-source-btn" href="${esc(wikiUrl)}" target="_blank" rel="noopener">Wikipedia Full Article ${ICONS.ext}</a>
+            <a class="wiki-source-btn" href="${esc(commonsUrl)}" target="_blank" rel="noopener">Wikimedia Atlas Plates ${ICONS.ext}</a>
+            <a class="wiki-source-btn" href="${esc(gImgUrl)}" target="_blank" rel="noopener">Google Images Diagrams ${ICONS.ext}</a>
+          </div>
+        `;
+      } else {
+        container.innerHTML = `
+          <div class="topic-figure-head">
+            <h5>🖼️ ${esc(displayTitle)} — ${t('Reference Atlas', 'संदर्भ एटलस')}</h5>
+          </div>
+          <p style="margin:0 0 8px; color:var(--mut); font-size:0.9rem;">${t('Live figure preview could not load right now (offline or blocked by network). Open the labeled diagrams and atlas directly:', 'लाइव चित्र अभी लोड नहीं हो सका। नीचे दिए गए लिंक से सीधे लेबल किए गए चित्र और एटलस खोलें:')}</p>
+          <div class="topic-figure-links">
+            <a class="wiki-source-btn" href="${esc(wikiUrl)}" target="_blank" rel="noopener">Wikipedia Article ${ICONS.ext}</a>
+            <a class="wiki-source-btn" href="${esc(commonsUrl)}" target="_blank" rel="noopener">Wikimedia Atlas Plates ${ICONS.ext}</a>
+            <a class="wiki-source-btn" href="${esc(gImgUrl)}" target="_blank" rel="noopener">Google Images Diagrams ${ICONS.ext}</a>
           </div>
         `;
       }
@@ -2635,7 +3514,6 @@
       document.getElementById('icoHeroNotes').innerHTML = ICONS.note;
       document.getElementById('icoSearch').innerHTML = ICONS.search;
       document.getElementById('searchClear').innerHTML = ICONS.x;
-      document.getElementById('icoNotice').innerHTML = ICONS.alert;
       document.getElementById('icoExtNCH').innerHTML = ICONS.ext;
       document.getElementById('readerClose').innerHTML = ICONS.x;
       document.getElementById('authClose').innerHTML = ICONS.x;
@@ -2709,6 +3587,21 @@
         document.getElementById(id).addEventListener('click', e => { if (e.target.id === id) closeModal(id); });
       });
       document.addEventListener('keydown', e => {
+      const rm = document.getElementById('readerModal');
+      if (rm && rm.classList.contains('open') && !['INPUT', 'TEXTAREA', 'SELECT'].includes((document.activeElement || {}).tagName)) {
+        const subj = SUBJECTS[state.activeSubjectIdx];
+        if (e.key === 'ArrowRight') {
+          state.activeTopicIdx = (state.activeTopicIdx + 1) % subj.topics.length;
+          renderReaderSidebar(); renderReaderContent();
+          saveLastVisited(state.activeSubjectIdx, state.activeTopicIdx);
+          document.getElementById('lessonPane').scrollTo({ top: 0, behavior: 'smooth' });
+        } else if (e.key === 'ArrowLeft') {
+          state.activeTopicIdx = (state.activeTopicIdx - 1 + subj.topics.length) % subj.topics.length;
+          renderReaderSidebar(); renderReaderContent();
+          saveLastVisited(state.activeSubjectIdx, state.activeTopicIdx);
+          document.getElementById('lessonPane').scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      }
         if (e.key === 'Escape') ['readerModal', 'authModal', 'hubModal'].forEach(closeModal);
       });
     }
@@ -2724,6 +3617,33 @@
     renderSyllabus();
     renderBooks();
     bindEvents();
+  
+    // === Subtle 3D Card Tilt & Specular Sheen ===
+    (function setup3DCardTilt() {
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      if (window.matchMedia && !window.matchMedia('(pointer: fine)').matches) return;
+      document.addEventListener('mousemove', (e) => {
+        const card = e.target.closest && e.target.closest('.card');
+        if (!card) return;
+        const rect = card.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width;
+        const y = (e.clientY - rect.top) / rect.height;
+        const rotY = (x - 0.5) * 9;   // max +/- 4.5 deg
+        const rotX = (0.5 - y) * 8;   // max +/- 4 deg
+        card.classList.add('is-tilting');
+        card.style.setProperty('--mx', (x * 100).toFixed(1) + '%');
+        card.style.setProperty('--my', (y * 100).toFixed(1) + '%');
+        card.style.transform = `perspective(1100px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) translateY(-6px) scale(1.015)`;
+      }, { passive: true });
+      document.addEventListener('mouseout', (e) => {
+        const card = e.target.closest && e.target.closest('.card');
+        if (!card) return;
+        if (e.relatedTarget && card.contains(e.relatedTarget)) return;
+        card.classList.remove('is-tilting');
+        card.style.transform = '';
+      });
+    })();
+
   </script>
 </body>
 </html>
