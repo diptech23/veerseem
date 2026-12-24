@@ -1,0 +1,3411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeerSeem — BHMS Study Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Mukta:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #05262c;
+      --bg-2: #07333b;
+      --panel: #0c3b43;
+      --panel-hover: #114952;
+      --panel-elev: #0f444d;
+      --fg: #f2faf7;
+      --mut: #a3c9c3;
+      --acc: #ffb547;
+      --acc-strong: #ff9f1c;
+      --acc-soft: rgba(255, 181, 71, 0.14);
+      --line: rgba(255, 255, 255, 0.12);
+      --line-strong: rgba(255, 255, 255, 0.22);
+      --danger: #ff7a7a;
+      --danger-soft: rgba(255, 122, 122, 0.14);
+      --ok: #5be4b5;
+      --ok-soft: rgba(91, 228, 181, 0.14);
+      --ai: #8cb4ff;
+      --ai-2: #c58cff;
+      --ai-soft: rgba(140, 180, 255, 0.14);
+      --shadow: 0 18px 42px rgba(2, 16, 19, 0.42);
+      --shadow-sm: 0 8px 20px rgba(2, 16, 19, 0.24);
+      --radius: 18px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    body.light {
+      --bg: #edf7f3;
+      --bg-2: #e0f1eb;
+      --panel: #ffffff;
+      --panel-hover: #f7fcfa;
+      --panel-elev: #f4faf8;
+      --fg: #0b3238;
+      --mut: #46696c;
+      --acc: #b36200;
+      --acc-strong: #935000;
+      --acc-soft: rgba(179, 98, 0, 0.1);
+      --line: rgba(11, 50, 56, 0.12);
+      --line-strong: rgba(11, 50, 56, 0.22);
+      --danger: #c62828;
+      --danger-soft: rgba(198, 40, 40, 0.09);
+      --ok: #0a7a56;
+      --ok-soft: rgba(10, 122, 86, 0.1);
+      --ai: #1a56db;
+      --ai-2: #6d28d9;
+      --ai-soft: rgba(26, 86, 219, 0.08);
+      --shadow: 0 18px 42px rgba(11, 50, 56, 0.14);
+      --shadow-sm: 0 8px 20px rgba(11, 50, 56, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Mukta', system-ui, -apple-system, sans-serif;
+      font-size: 16px;
+      line-height: 1.62;
+      color: var(--fg);
+      background:
+        radial-gradient(900px 480px at 8% -6%, rgba(255, 181, 71, 0.12), transparent 60%),
+        radial-gradient(760px 460px at 95% 4%, rgba(77, 230, 191, 0.1), transparent 58%),
+        radial-gradient(700px 500px at 50% 100%, rgba(140, 180, 255, 0.07), transparent 62%),
+        var(--bg);
+      min-height: 100vh;
+      transition: background-color 0.38s var(--ease), color 0.38s var(--ease);
+      overflow-x: hidden;
+    }
+
+    body.light {
+      background:
+        radial-gradient(900px 480px at 8% -6%, rgba(255, 181, 71, 0.18), transparent 60%),
+        radial-gradient(760px 460px at 95% 4%, rgba(16, 185, 129, 0.12), transparent 58%),
+        var(--bg);
+    }
+
+    h1, h2, h3, .serif {
+      font-family: 'Fraunces', Georgia, serif;
+      letter-spacing: -0.015em;
+      margin: 0;
+      line-height: 1.22;
+    }
+
+    a { color: inherit; }
+    button, input, textarea, select {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    .wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Ambient floating orbs */
+    .ambient-orbs {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+      overflow: hidden;
+    }
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(70px);
+      opacity: 0.22;
+      animation: drift 18s ease-in-out infinite alternate;
+    }
+    .orb-1 { width: 340px; height: 340px; background: #ffb547; top: -80px; left: -60px; }
+    .orb-2 { width: 380px; height: 380px; background: #38bdf8; bottom: -120px; right: -80px; animation-duration: 24s; animation-direction: alternate-reverse; }
+    @keyframes drift {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(36px, 28px) scale(1.1); }
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: color-mix(in srgb, var(--bg) 82%, transparent);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+      transition: background 0.3s var(--ease), box-shadow 0.3s var(--ease);
+    }
+    header.scrolled { box-shadow: var(--shadow-sm); }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 68px;
+      padding: 8px 0;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      user-select: none;
+      text-decoration: none;
+    }
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--acc), #ff7b54);
+      color: #0b2429;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 20px;
+      box-shadow: 0 6px 16px rgba(255, 181, 71, 0.3);
+      transition: transform 0.35s var(--ease-spring);
+    }
+    .brand:hover .brand-mark { transform: rotate(-6deg) scale(1.06); }
+    .brand-title {
+      font-family: 'Fraunces', Georgia, serif;
+      font-weight: 700;
+      font-size: 1.32rem;
+      line-height: 1.05;
+    }
+    .brand-sub {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--mut);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: nowrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      border: 1px solid var(--line-strong);
+      background: var(--panel);
+      color: var(--fg);
+      padding: 8px 14px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: transform 0.22s var(--ease), background 0.22s var(--ease), border-color 0.22s var(--ease), box-shadow 0.22s var(--ease);
+    }
+    .btn:hover {
+      background: var(--panel-hover);
+      border-color: var(--acc);
+      transform: translateY(-1px);
+    }
+    .btn:active { transform: translateY(0) scale(0.98); }
+    .btn-primary {
+      background: var(--acc);
+      color: #082328;
+      border-color: transparent;
+      box-shadow: 0 6px 16px rgba(255, 181, 71, 0.25);
+    }
+    body.light .btn-primary { color: #fff; }
+    .btn-primary:hover {
+      background: var(--acc-strong);
+      border-color: transparent;
+      box-shadow: 0 10px 22px rgba(255, 181, 71, 0.34);
+    }
+    .btn-ai {
+      background: linear-gradient(135deg, var(--ai-soft), rgba(197, 140, 255, 0.16));
+      border-color: rgba(140, 180, 255, 0.42);
+      color: var(--fg);
+    }
+    .btn-ai:hover {
+      background: linear-gradient(135deg, rgba(140, 180, 255, 0.24), rgba(197, 140, 255, 0.26));
+      border-color: var(--ai);
+    }
+    .btn-ghost {
+      background: transparent;
+      border-color: var(--line);
+    }
+    .btn-danger {
+      background: var(--danger-soft);
+      border-color: rgba(255, 122, 122, 0.35);
+      color: var(--danger);
+    }
+    .btn-icon {
+      padding: 8px;
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+    }
+    .btn-sm {
+      padding: 6px 11px;
+      font-size: 0.84rem;
+      border-radius: 10px;
+    }
+
+    .user-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 12px 4px 5px;
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      background: var(--panel);
+      cursor: pointer;
+      transition: all 0.22s var(--ease);
+    }
+    .user-pill:hover { border-color: var(--acc); transform: translateY(-1px); }
+    .avatar {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 0.82rem;
+      color: #072227;
+      flex-shrink: 0;
+    }
+    .user-name-label {
+      max-width: 110px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .badge-count {
+      display: inline-grid;
+      place-items: center;
+      min-width: 20px;
+      height: 20px;
+      padding: 0 5px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: var(--acc-soft);
+      color: var(--acc);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 38px 0 24px;
+      display: grid;
+      grid-template-columns: 1.28fr 0.72fr;
+      gap: 28px;
+      align-items: center;
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--acc-soft);
+      border: 1px solid rgba(255, 181, 71, 0.3);
+      color: var(--acc);
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      animation: fadeSlideUp 0.6s var(--ease) both;
+    }
+    .hero h1 {
+      font-size: clamp(2.1rem, 4.2vw, 3.25rem);
+      font-weight: 700;
+      margin-bottom: 12px;
+      animation: fadeSlideUp 0.65s var(--ease) 0.08s both;
+    }
+    .hero h1 span.accent-text {
+      color: var(--acc);
+    }
+    .hero p.lead {
+      color: var(--mut);
+      font-size: 1.08rem;
+      margin: 0 0 18px;
+      max-width: 58ch;
+      animation: fadeSlideUp 0.7s var(--ease) 0.14s both;
+    }
+    .pulse-wrap {
+      max-width: 340px;
+      height: 44px;
+      margin-bottom: 18px;
+      animation: fadeSlideUp 0.75s var(--ease) 0.2s both;
+    }
+    .pulse-path {
+      fill: none;
+      stroke: var(--acc);
+      stroke-width: 2.6;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 420;
+      stroke-dashoffset: 420;
+      animation: pulseDraw 2.8s ease-in-out infinite;
+    }
+    @keyframes pulseDraw {
+      0% { stroke-dashoffset: 420; opacity: 0.25; }
+      45% { stroke-dashoffset: 0; opacity: 1; }
+      80% { stroke-dashoffset: 0; opacity: 0.9; }
+      100% { stroke-dashoffset: -420; opacity: 0.2; }
+    }
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      animation: fadeSlideUp 0.75s var(--ease) 0.24s both;
+    }
+
+    /* Personal Workspace Hub Card (replaces removed Topics Covered ring) */
+    .hub-card {
+      background: linear-gradient(155deg, var(--panel-elev), var(--panel));
+      border: 1px solid var(--line-strong);
+      border-radius: 24px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+      animation: fadeSlideScale 0.75s var(--ease) 0.15s both;
+    }
+    .hub-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--acc), var(--ai), var(--ok));
+    }
+    .hub-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .hub-user {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .hub-user-meta { min-width: 0; }
+    .hub-user-meta strong {
+      display: block;
+      font-size: 1.02rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .hub-user-meta span {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--mut);
+    }
+    .hub-stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .stat-tile {
+      background: color-mix(in srgb, var(--bg) 52%, transparent);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px 14px;
+      cursor: pointer;
+      text-align: left;
+      transition: transform 0.22s var(--ease), border-color 0.22s var(--ease);
+    }
+    .stat-tile:hover {
+      border-color: var(--acc);
+      transform: translateY(-2px);
+    }
+    .stat-num {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--acc);
+    }
+    .stat-label {
+      font-size: 0.82rem;
+      color: var(--mut);
+      margin-top: 2px;
+      display: block;
+    }
+    .hub-note {
+      font-size: 0.84rem;
+      color: var(--mut);
+      margin: 0 0 12px;
+      line-height: 1.45;
+    }
+    .hub-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    /* Tools / Search / Chips */
+    .tools {
+      margin: 18px 0 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      animation: fadeSlideUp 0.7s var(--ease) 0.28s both;
+    }
+    .tools-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .search-box {
+      position: relative;
+      flex: 1 1 280px;
+      max-width: 480px;
+    }
+    .search-box svg {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--mut);
+      pointer-events: none;
+    }
+    .search-box input {
+      width: 100%;
+      padding: 11px 38px 11px 42px;
+      border-radius: 14px;
+      border: 1px solid var(--line-strong);
+      background: var(--panel);
+      outline: none;
+      transition: border-color 0.22s var(--ease), box-shadow 0.22s var(--ease);
+    }
+    .search-box input:focus {
+      border-color: var(--acc);
+      box-shadow: 0 0 0 3px var(--acc-soft);
+    }
+    .search-clear {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: transparent;
+      color: var(--mut);
+      cursor: pointer;
+      padding: 4px;
+      border-radius: 8px;
+      display: none;
+    }
+    .search-clear.visible { display: grid; place-items: center; }
+    .search-clear:hover { color: var(--fg); background: var(--line); }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .chip {
+      border: 1px solid var(--line-strong);
+      background: var(--panel);
+      color: var(--mut);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.24s var(--ease);
+    }
+    .chip:hover { color: var(--fg); border-color: var(--acc); transform: translateY(-1px); }
+    .chip.active {
+      background: var(--acc);
+      color: #082328;
+      border-color: transparent;
+      box-shadow: 0 6px 16px rgba(255, 181, 71, 0.25);
+    }
+    body.light .chip.active { color: #fff; }
+    .chip-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+
+    /* Subject Grid */
+    .section-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      color: var(--mut);
+      font-size: 0.9rem;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+    .card {
+      --h: 38;
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-top: 5px solid hsl(var(--h) 78% 60%);
+      border-radius: var(--radius);
+      padding: 20px 20px 18px;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      opacity: 0;
+      transform: translateY(16px);
+      animation: cardIn 0.52s var(--ease) forwards;
+      transition: transform 0.28s var(--ease), border-color 0.28s var(--ease), box-shadow 0.28s var(--ease), background 0.28s var(--ease);
+    }
+    .card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 0%), hsla(var(--h), 80%, 65%, 0.12), transparent 65%);
+      opacity: 0;
+      transition: opacity 0.3s var(--ease);
+      pointer-events: none;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+      background: var(--panel-hover);
+      border-color: hsla(var(--h), 78%, 60%, 0.55);
+      box-shadow: 0 20px 38px rgba(2, 16, 19, 0.32);
+    }
+    body.light .card:hover { box-shadow: 0 18px 34px rgba(11, 50, 56, 0.14); }
+    .card:hover::after { opacity: 1; }
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .card-ico {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: hsla(var(--h), 78%, 60%, 0.14);
+      border: 1px solid hsla(var(--h), 78%, 60%, 0.3);
+      display: grid;
+      place-items: center;
+      font-size: 1.45rem;
+      transition: transform 0.3s var(--ease-spring);
+    }
+    .card:hover .card-ico { transform: scale(1.08) rotate(-4deg); }
+    .card-cat {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: hsl(var(--h) 78% 68%);
+      background: hsla(var(--h), 78%, 60%, 0.12);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    body.light .card-cat { color: hsl(var(--h) 75% 32%); }
+    .card h3 {
+      font-size: 1.24rem;
+      margin-bottom: 6px;
+    }
+    .card p {
+      margin: 0 0 14px;
+      color: var(--mut);
+      font-size: 0.94rem;
+      line-height: 1.5;
+    }
+    .card-topics-preview {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+    .mini-pill {
+      font-size: 0.76rem;
+      color: var(--mut);
+      background: color-mix(in srgb, var(--bg) 50%, transparent);
+      border: 1px solid var(--line);
+      padding: 2px 8px;
+      border-radius: 8px;
+    }
+    .card-foot {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--acc);
+    }
+    .card-meta-badges {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--mut);
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    .card-arrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: transform 0.25s var(--ease);
+    }
+    .card:hover .card-arrow { transform: translateX(4px); }
+
+    @keyframes cardIn {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeSlideScale {
+      from { opacity: 0; transform: translateY(14px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes contentSwap {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 46px 20px;
+      background: var(--panel);
+      border: 1px dashed var(--line-strong);
+      border-radius: 20px;
+      color: var(--mut);
+    }
+
+    /* Notice & Footer */
+    .notice {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--acc);
+      border-radius: 14px;
+      padding: 14px 18px;
+      color: var(--mut);
+      font-size: 0.92rem;
+      margin: 10px 0 24px;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+    footer {
+      text-align: center;
+      color: var(--mut);
+      font-size: 0.88rem;
+      padding: 20px 0 40px;
+      border-top: 1px solid var(--line);
+    }
+
+    /* Modals & Drawers */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(3, 17, 20, 0.72);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      opacity: 0;
+      transition: opacity 0.25s var(--ease);
+    }
+    .modal-backdrop.open {
+      display: flex;
+      opacity: 1;
+    }
+    .modal-sheet {
+      background: var(--bg-2);
+      color: var(--fg);
+      border: 1px solid var(--line-strong);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      width: min(1040px, 100%);
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transform: translateY(18px) scale(0.97);
+      opacity: 0;
+      transition: transform 0.32s var(--ease), opacity 0.26s var(--ease);
+    }
+    .modal-backdrop.open .modal-sheet {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+    }
+    .modal-sheet.narrow { width: min(520px, 100%); }
+    .modal-sheet.medium { width: min(780px, 100%); }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--line);
+      background: var(--panel);
+    }
+    .modal-head-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .modal-head-title h2 {
+      font-size: 1.32rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .modal-close {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      border: 1px solid var(--line-strong);
+      background: var(--bg-2);
+      color: var(--fg);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: all 0.2s var(--ease);
+    }
+    .modal-close:hover {
+      border-color: var(--acc);
+      color: var(--acc);
+      transform: rotate(90deg);
+    }
+
+    /* Topic Reader Body */
+    .reader-body {
+      display: grid;
+      grid-template-columns: 270px 1fr;
+      flex: 1;
+      min-height: 0;
+      overflow: hidden;
+    }
+    .topic-sidebar {
+      border-right: 1px solid var(--line);
+      background: color-mix(in srgb, var(--panel) 70%, var(--bg));
+      padding: 14px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .topic-sidebar-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--mut);
+      padding: 4px 8px;
+    }
+    .topic-btn {
+      width: 100%;
+      text-align: left;
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--mut);
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      line-height: 1.35;
+      font-weight: 600;
+      font-size: 0.92rem;
+      transition: all 0.22s var(--ease);
+    }
+    .topic-btn:hover {
+      background: var(--panel);
+      color: var(--fg);
+    }
+    .topic-btn.active {
+      background: var(--acc-soft);
+      border-color: rgba(255, 181, 71, 0.45);
+      color: var(--fg);
+    }
+    .topic-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 8px;
+      background: var(--line);
+      color: var(--fg);
+      font-size: 0.78rem;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      font-weight: 700;
+    }
+    .topic-btn.active .topic-num {
+      background: var(--acc);
+      color: #082328;
+    }
+    body.light .topic-btn.active .topic-num { color: #fff; }
+
+    .reader-main {
+      padding: 22px 24px 28px;
+      overflow-y: auto;
+    }
+    .lesson-anim { animation: contentSwap 0.32s var(--ease) both; }
+    .lesson-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .lesson-header-row h3 {
+      font-size: 1.62rem;
+      flex: 1 1 280px;
+    }
+    .editorial-note {
+      background: var(--acc-soft);
+      border: 1px solid rgba(255, 181, 71, 0.32);
+      border-left: 4px solid var(--acc);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.92rem;
+      margin-bottom: 16px;
+    }
+
+    .reader-tabs {
+      display: inline-flex;
+      gap: 6px;
+      padding: 4px;
+      border-radius: 12px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+    .reader-tab {
+      border: none;
+      background: transparent;
+      color: var(--mut);
+      padding: 6px 13px;
+      border-radius: 9px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s var(--ease);
+    }
+    .reader-tab:hover { color: var(--fg); }
+    .reader-tab.active {
+      background: var(--acc);
+      color: #082328;
+    }
+    body.light .reader-tab.active { color: #fff; }
+
+    .study-block {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+    }
+    .study-block h4 {
+      margin: 0 0 8px;
+      font-size: 0.92rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--acc);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .study-block p { margin: 0 0 8px; }
+    .study-block p:last-child { margin-bottom: 0; }
+    .study-block ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+    .study-block li { margin-bottom: 5px; }
+    .study-block li:last-child { margin-bottom: 0; }
+
+    .wiki-card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+    .wiki-thumb {
+      width: 112px;
+      max-height: 120px;
+      object-fit: cover;
+      border-radius: 12px;
+      flex-shrink: 0;
+      border: 1px solid var(--line);
+    }
+    .wiki-source-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 8px;
+      padding: 6px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--line-strong);
+      background: var(--bg-2);
+      font-size: 0.84rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s var(--ease);
+    }
+    .wiki-source-btn:hover { border-color: var(--acc); color: var(--acc); }
+
+    .lesson-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+    }
+
+    /* Forms & Lists inside Notes / Doubts / Auth / AI */
+    .form-field { margin-bottom: 14px; }
+    .form-field label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 5px;
+      color: var(--mut);
+    }
+    .form-field input,
+    .form-field textarea,
+    .form-field select {
+      width: 100%;
+      padding: 10px 13px;
+      border-radius: 12px;
+      border: 1px solid var(--line-strong);
+      background: var(--panel);
+      outline: none;
+      transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
+    }
+    .form-field input:focus,
+    .form-field textarea:focus,
+    .form-field select:focus {
+      border-color: var(--acc);
+      box-shadow: 0 0 0 3px var(--acc-soft);
+    }
+    .form-field textarea { resize: vertical; min-height: 92px; }
+
+    .saved-item {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+      animation: contentSwap 0.28s var(--ease) both;
+    }
+    .saved-item-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+    .saved-item-title {
+      font-weight: 700;
+      font-size: 0.98rem;
+    }
+    .saved-item-meta {
+      font-size: 0.78rem;
+      color: var(--mut);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+    .status-open { background: var(--acc-soft); color: var(--acc); }
+    .status-resolved { background: var(--ok-soft); color: var(--ok); }
+
+    .saved-item-body {
+      font-size: 0.94rem;
+      white-space: pre-wrap;
+      margin: 0 0 8px;
+    }
+    .doubt-answer {
+      background: color-mix(in srgb, var(--ok-soft) 70%, var(--bg));
+      border-left: 3px solid var(--ok);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 0.9rem;
+      margin-top: 8px;
+      white-space: pre-wrap;
+    }
+
+    /* Slide-over Google AI Panel */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(3, 17, 20, 0.56);
+      backdrop-filter: blur(4px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s var(--ease);
+    }
+    .drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .ai-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 95;
+      width: min(460px, 100vw);
+      background: var(--bg-2);
+      border-left: 1px solid var(--line-strong);
+      box-shadow: -18px 0 42px rgba(2, 16, 19, 0.45);
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform 0.36s var(--ease);
+    }
+    .ai-drawer.open { transform: translateX(0); }
+    .ai-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .ai-msg {
+      padding: 12px 14px;
+      border-radius: 15px;
+      font-size: 0.94rem;
+      line-height: 1.55;
+      animation: contentSwap 0.26s var(--ease) both;
+      white-space: pre-wrap;
+    }
+    .ai-msg.user {
+      align-self: flex-end;
+      background: var(--acc);
+      color: #082328;
+      border-bottom-right-radius: 4px;
+      max-width: 86%;
+      font-weight: 600;
+    }
+    body.light .ai-msg.user { color: #fff; }
+    .ai-msg.bot {
+      align-self: flex-start;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-bottom-left-radius: 4px;
+      max-width: 94%;
+    }
+    .ai-msg.bot strong { color: var(--acc); }
+    .ai-msg-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .ai-prompts {
+      display: flex;
+      gap: 6px;
+      padding: 8px 14px;
+      overflow-x: auto;
+      border-top: 1px solid var(--line);
+    }
+    .ai-chip {
+      border: 1px solid var(--line-strong);
+      background: var(--panel);
+      color: var(--fg);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s var(--ease);
+    }
+    .ai-chip:hover { border-color: var(--ai); color: var(--ai); }
+    .ai-composer {
+      padding: 12px 14px 14px;
+      border-top: 1px solid var(--line);
+      background: var(--panel);
+      display: flex;
+      gap: 8px;
+      align-items: flex-end;
+    }
+    .ai-composer textarea {
+      flex: 1;
+      border-radius: 12px;
+      border: 1px solid var(--line-strong);
+      background: var(--bg-2);
+      padding: 9px 12px;
+      resize: none;
+      max-height: 110px;
+      min-height: 42px;
+      outline: none;
+    }
+    .ai-composer textarea:focus { border-color: var(--ai); }
+    .ai-config-bar {
+      padding: 9px 14px;
+      background: color-mix(in srgb, var(--ai-soft) 70%, var(--panel));
+      border-bottom: 1px solid var(--line);
+      font-size: 0.8rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .ai-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--ok);
+      display: inline-block;
+      margin-right: 6px;
+    }
+    .ai-dot.offline { background: var(--acc); }
+
+    /* Modal Padding helper */
+    .modal-pad {
+      padding: 20px;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    /* Toast */
+    .toast-wrap {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 120;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+    .toast {
+      background: var(--panel-elev);
+      color: var(--fg);
+      border: 1px solid var(--acc);
+      box-shadow: var(--shadow);
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      animation: toastIn 0.3s var(--ease) both;
+      white-space: nowrap;
+    }
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(14px) scale(0.95); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .typing-dots span {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--ai);
+      margin-right: 4px;
+      animation: blink 1.1s infinite ease-in-out;
+    }
+    .typing-dots span:nth-child(2) { animation-delay: 0.2s; }
+    .typing-dots span:nth-child(3) { animation-delay: 0.4s; }
+    @keyframes blink {
+      0%, 80%, 100% { opacity: 0.25; transform: scale(0.85); }
+      40% { opacity: 1; transform: scale(1.1); }
+    }
+
+    .tab-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 10px;
+    }
+    .account-list-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: var(--panel);
+      margin-bottom: 8px;
+    }
+
+    /* Responsive */
+    @media (max-width: 860px) {
+      .hero { grid-template-columns: 1fr; padding-top: 24px; }
+      .reader-body { grid-template-columns: 1fr; }
+      .topic-sidebar {
+        border-right: none;
+        border-bottom: 1px solid var(--line);
+        max-height: 190px;
+        flex-direction: row;
+        overflow-x: auto;
+        overflow-y: hidden;
+      }
+      .topic-sidebar-label { display: none; }
+      .topic-btn { min-width: 210px; }
+    }
+    @media (max-width: 620px) {
+      .nav-actions .hide-sm { display: none; }
+      .user-name-label { max-width: 72px; }
+      .wiki-card { flex-direction: column; }
+      .wiki-thumb { width: 100%; max-height: 180px; }
+      .modal-backdrop { padding: 8px; }
+      .modal-sheet { border-radius: 18px; max-height: 95vh; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-orbs" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+  </div>
+
+  <header id="siteHeader">
+    <div class="wrap nav">
+      <div class="brand" id="brandHome" role="button" tabindex="0" aria-label="VeerSeem Home">
+        <div class="brand-mark">✚</div>
+        <div>
+          <span class="brand-title">VeerSeem</span>
+          <span class="brand-sub" id="brandSub">BHMS Study Hub</span>
+        </div>
+      </div>
+
+      <div class="nav-actions">
+        <button class="btn btn-ai btn-sm" id="btnOpenAI" type="button">
+          <span id="icoSparkHeader"></span>
+          <span class="hide-sm" id="lblAI">Google AI</span>
+        </button>
+        <button class="btn btn-sm" id="btnOpenHub" type="button">
+          <span id="icoNotesHeader"></span>
+          <span class="hide-sm" id="lblHub">Notes &amp; Doubts</span>
+          <span class="badge-count" id="navTotalBadge">0</span>
+        </button>
+        <button class="btn btn-sm" id="langBtn" type="button">हिंदी</button>
+        <button class="btn btn-icon" id="themeBtn" type="button" aria-label="Toggle theme"></button>
+        <button class="user-pill" id="accountBtn" type="button" aria-label="Visitor sign in">
+          <span class="avatar" id="navAvatar" style="background: var(--acc);">?</span>
+          <span class="user-name-label" id="navUserName">Sign in</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <div class="hero-eyebrow" id="heroEyebrow">14 BHMS Subjects · 70 Detailed Topics</div>
+        <h1 id="heroTitle">Your future in <span class="accent-text">BHMS learning</span>.</h1>
+        <p class="lead" id="heroIntro">Deep explanations, Hindi &amp; English study notes, live Google AI help, and your own personal saved notes and doubts whenever you return.</p>
+        <div class="pulse-wrap" aria-hidden="true">
+          <svg viewBox="0 0 340 44" width="100%" height="44">
+            <path class="pulse-path" d="M2 22 L95 22 L112 22 L124 8 L138 38 L152 4 L166 34 L178 22 L225 22 L238 14 L250 22 L338 22" />
+          </svg>
+        </div>
+        <div class="hero-cta-row">
+          <button class="btn btn-primary" id="heroStartAI" type="button">
+            <span id="icoHeroAI"></span>
+            <span id="lblHeroAI">Ask Google AI Tutor</span>
+          </button>
+          <button class="btn" id="heroOpenNotes" type="button">
+            <span id="icoHeroNotes"></span>
+            <span id="lblHeroNotes">Open My Notes &amp; Doubts</span>
+          </button>
+        </div>
+      </div>
+
+      <aside class="hub-card" id="personalHubCard">
+        <div class="hub-head">
+          <div class="hub-user">
+            <span class="avatar" id="hubAvatar" style="background: var(--acc); width: 38px; height: 38px; font-size: 1rem;">G</span>
+            <div class="hub-user-meta">
+              <strong id="hubUserName">Guest Visitor</strong>
+              <span id="hubUserSub">Sign in to save personal notes &amp; doubts</span>
+            </div>
+          </div>
+          <button class="btn btn-sm" id="hubAuthBtn" type="button">Sign in</button>
+        </div>
+        <div class="hub-stats">
+          <button class="stat-tile" id="statNotesBtn" type="button">
+            <span class="stat-num" id="statNotesCount">0</span>
+            <span class="stat-label" id="lblStatNotes">Saved Notes</span>
+          </button>
+          <button class="stat-tile" id="statDoubtsBtn" type="button">
+            <span class="stat-num" id="statDoubtsCount">0</span>
+            <span class="stat-label" id="lblStatDoubts">Saved Doubts</span>
+          </button>
+        </div>
+        <p class="hub-note" id="hubPrivacyHint">Every visitor gets a separate saved space stored in this browser so your notes and doubts stay ready when you come back.</p>
+        <div class="hub-actions">
+          <button class="btn btn-sm" id="hubNewNoteBtn" type="button">+ New Note</button>
+          <button class="btn btn-sm" id="hubNewDoubtBtn" type="button">+ Add Doubt</button>
+        </div>
+      </aside>
+    </section>
+
+    <section class="tools" aria-label="Search and filter subjects">
+      <div class="tools-top">
+        <div class="search-box">
+          <span id="icoSearch"></span>
+          <input type="search" id="searchInput" placeholder="Search 14 subjects or 70 topics..." autocomplete="off" />
+          <button class="search-clear" id="searchClear" type="button" aria-label="Clear search"></button>
+        </div>
+        <div class="chips" id="chipBar"></div>
+      </div>
+    </section>
+
+    <div class="section-meta">
+      <span id="resultsCount">Showing 14 subjects · 70 topics</span>
+      <span id="lastVisitedHint"></span>
+    </div>
+
+    <section class="grid" id="subjectGrid" aria-live="polite"></section>
+
+    <aside class="notice" id="disclaimerNotice">
+      <span id="icoNotice" style="color: var(--acc); flex-shrink: 0; margin-top: 2px;"></span>
+      <span id="disclaimerText">Educational content only. Homeopathic treatment claims are not established as effective by reliable scientific evidence. Do not use this site for diagnosis or treatment decisions. Consult a qualified healthcare professional.</span>
+    </aside>
+  </main>
+
+  <footer>
+    <div class="wrap">© VeerSeem · BHMS Study Hub · Enhanced Study Notes, Google AI Tutor &amp; Personal Visitor Storage</div>
+  </footer>
+
+  <!-- TOPIC READER MODAL -->
+  <div class="modal-backdrop" id="readerModal" role="dialog" aria-modal="true" aria-labelledby="readerTitle">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <div class="modal-head-title">
+          <span id="readerIcon" style="font-size: 1.5rem;"></span>
+          <h2 id="readerTitle">Subject</h2>
+        </div>
+        <button class="modal-close" id="readerClose" type="button" aria-label="Close topic reader"></button>
+      </div>
+      <div class="reader-body">
+        <nav class="topic-sidebar" id="topicSidebar" aria-label="Subject topics"></nav>
+        <article class="reader-main" id="lessonPane"></article>
+      </div>
+    </div>
+  </div>
+
+  <!-- VISITOR SIGN IN / ACCOUNT MODAL -->
+  <div class="modal-backdrop" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+    <div class="modal-sheet narrow">
+      <div class="modal-head">
+        <div class="modal-head-title">
+          <span id="icoAuthHead"></span>
+          <h2 id="authTitle">Visitor Sign In</h2>
+        </div>
+        <button class="modal-close" id="authClose" type="button" aria-label="Close sign in"></button>
+      </div>
+      <div class="modal-pad" id="authContent"></div>
+    </div>
+  </div>
+
+  <!-- NOTES & DOUBTS HUB MODAL -->
+  <div class="modal-backdrop" id="hubModal" role="dialog" aria-modal="true" aria-labelledby="hubModalTitle">
+    <div class="modal-sheet medium">
+      <div class="modal-head">
+        <div class="modal-head-title">
+          <span id="icoHubHead"></span>
+          <h2 id="hubModalTitle">My Notes &amp; Doubts</h2>
+        </div>
+        <button class="modal-close" id="hubClose" type="button" aria-label="Close notes and doubts"></button>
+      </div>
+      <div class="modal-pad" id="hubModalContent"></div>
+    </div>
+  </div>
+
+  <!-- GOOGLE AI API SETTINGS MODAL -->
+  <div class="modal-backdrop" id="aiSettingsModal" role="dialog" aria-modal="true" aria-labelledby="aiSettingsTitle">
+    <div class="modal-sheet narrow">
+      <div class="modal-head">
+        <div class="modal-head-title">
+          <span id="icoKeyHead"></span>
+          <h2 id="aiSettingsTitle">Google AI (Gemini) Settings</h2>
+        </div>
+        <button class="modal-close" id="aiSettingsClose" type="button" aria-label="Close AI settings"></button>
+      </div>
+      <div class="modal-pad">
+        <p style="margin-top:0; color:var(--mut); font-size:0.93rem;">
+          By default, the built-in <strong>Smart Study Tutor</strong> answers instantly using all 70 detailed VeerSeem lessons. To enable live <strong>Google Gemini AI</strong> responses for any custom BHMS question, paste your Google AI Studio API key below. It is saved only in your local browser storage.
+        </p>
+        <div class="form-field">
+          <label for="geminiKeyInput">Gemini API Key (optional)</label>
+          <input type="password" id="geminiKeyInput" placeholder="AIza..." autocomplete="off" />
+        </div>
+        <div class="form-field">
+          <label for="geminiModelSelect">Model</label>
+          <select id="geminiModelSelect">
+            <option value="gemini-2.0-flash">gemini-2.0-flash (Fast &amp; recommended)</option>
+            <option value="gemini-1.5-flash">gemini-1.5-flash (Fallback)</option>
+          </select>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-primary" id="saveGeminiKeyBtn" type="button">Save Settings</button>
+          <button class="btn btn-danger" id="clearGeminiKeyBtn" type="button">Remove Key</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GOOGLE AI DRAWER -->
+  <div class="drawer-backdrop" id="aiDrawerBackdrop"></div>
+  <aside class="ai-drawer" id="aiDrawer" aria-label="Google AI Study Assistant">
+    <div class="modal-head">
+      <div class="modal-head-title">
+        <span id="icoAIDrawerHead" style="color:var(--ai);"></span>
+        <div>
+          <h2 style="font-size:1.18rem;">Google AI Tutor</h2>
+          <div style="font-size:0.78rem; color:var(--mut);" id="aiContextLabel">Ready for any BHMS topic</div>
+        </div>
+      </div>
+      <div style="display:flex; gap:6px;">
+        <button class="btn btn-icon btn-sm" id="aiOpenSettingsBtn" type="button" title="Gemini API settings" aria-label="Gemini API settings"></button>
+        <button class="btn btn-icon btn-sm" id="aiClearChatBtn" type="button" title="Clear chat" aria-label="Clear chat"></button>
+        <button class="modal-close" id="aiDrawerClose" type="button" aria-label="Close AI tutor" style="width:34px;height:34px;"></button>
+      </div>
+    </div>
+    <div class="ai-config-bar">
+      <span id="aiModeStatus"><span class="ai-dot offline"></span>Built-in Smart Tutor (add Gemini key for live AI)</span>
+      <button class="btn btn-ghost btn-sm" id="aiQuickKeyBtn" type="button" style="padding:3px 9px; font-size:0.76rem;">API Key</button>
+    </div>
+    <div class="ai-messages" id="aiMessages"></div>
+    <div class="ai-prompts" id="aiQuickPrompts">
+      <button class="ai-chip" data-prompt="Explain this topic in simple words">Explain simply</button>
+      <button class="ai-chip" data-prompt="Give me 5 exam-ready key points">Exam key points</button>
+      <button class="ai-chip" data-prompt="Create an easy mnemonic to remember this">Make mnemonic</button>
+      <button class="ai-chip" data-prompt="Give me a 3-question practice quiz with answers">Quiz me (3 MCQs)</button>
+      <button class="ai-chip" data-prompt="Summarize this topic in Hindi">Hindi summary</button>
+    </div>
+    <form class="ai-composer" id="aiForm">
+      <textarea id="aiInput" rows="1" placeholder="Ask Google AI about any BHMS topic or doubt..."></textarea>
+      <button class="btn btn-primary btn-icon" type="submit" aria-label="Send message" id="aiSendBtn"></button>
+    </form>
+  </aside>
+
+  <div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
+
+  <script>
+    // =========================================================================
+    // INLINE SVG ICONS (never missing glyph boxes)
+    // =========================================================================
+    const ICONS = {
+      x: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>`,
+      search: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>`,
+      sun: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2m-7.07-14.93 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2m-14.93 7.07 1.41-1.41M17.66 6.34l1.41-1.41"/></svg>`,
+      moon: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>`,
+      sparkles: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z"/><path d="M5 3v4M3 5h4M19 17v4M17 19h4"/></svg>`,
+      note: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>`,
+      help: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 5 0c0 1.8-2.5 2-2.5 4M12 17h.01"/></svg>`,
+      book: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"/></svg>`,
+      user: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.8-3.8 5-5 8-5s6.2 1.2 8 5"/></svg>`,
+      send: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>`,
+      key: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="7.5" cy="15.5" r="4.5"/><path d="m10.8 12.2 9.2-9.2M17 6l3 3M14 9l2 2"/></svg>`,
+      trash: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg>`,
+      arrow: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>`,
+      ext: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M14 4h6v6M20 4l-9 9M10 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-5"/></svg>`,
+      alert: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>`,
+      refresh: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12a9 9 0 0 1 15-6.7L21 8M21 3v5h-5M21 12a9 9 0 0 1-15 6.7L3 16M3 21v-5h5"/></svg>`,
+      check: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>`,
+      download: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>`
+    };
+
+    // =========================================================================
+    // SAFE STORAGE HELPERS (try/catch for sandboxed iframes)
+    // =========================================================================
+    const memFallback = {};
+    function safeGet(key, fallback = null) {
+      try {
+        const v = localStorage.getItem(key);
+        return v === null ? fallback : v;
+      } catch {
+        return Object.prototype.hasOwnProperty.call(memFallback, key) ? memFallback[key] : fallback;
+      }
+    }
+    function safeSet(key, val) {
+      try {
+        localStorage.setItem(key, val);
+      } catch {
+        memFallback[key] = val;
+      }
+    }
+    function safeJSON(key, fallback) {
+      try {
+        const raw = safeGet(key, null);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch {
+        return fallback;
+      }
+    }
+
+    // Simple non-cryptographic local password hash (for local profile separation)
+    function simpleHash(str) {
+      let h = 2166136261;
+      for (let i = 0; i < str.length; i++) {
+        h ^= str.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return 'v1_' + (h >>> 0).toString(16);
+    }
+
+    function esc(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function formatDate(ts) {
+      try {
+        return new Date(ts).toLocaleString(state.lang === 'hi' ? 'hi-IN' : 'en-IN', {
+          day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit'
+        });
+      } catch {
+        return new Date(ts).toDateString();
+      }
+    }
+
+    const AVATAR_COLORS = ['#ffb547', '#5be4b5', '#8cb4ff', '#ff9aa2', '#c58cff', '#fcd34d', '#67e8f9'];
+
+    // =========================================================================
+    // FULL CURRICULUM DATA: 4 CATEGORIES, 14 SUBJECTS, 70 DETAILED TOPICS
+    // (All 70 topics have EN & HI titles + deep structured explanations)
+    // =========================================================================
+    const CATEGORIES = [
+      { id: 'all', en: 'All', hi: 'सभी', hue: 38 },
+      { id: '0', en: 'Homoeopathy', hi: 'होम्योपैथी', hue: 38 },
+      { id: '1', en: 'Body basics', hi: 'शरीर विज्ञान', hue: 165 },
+      { id: '2', en: 'Disease & law', hi: 'रोग और कानून', hue: 350 },
+      { id: '3', en: 'Clinical & community', hi: 'क्लिनिकल और समुदाय', hue: 205 }
+    ];
+
+    // Compact tuple format for rich topic data:
+    // [enTitle, hiTitle, wikiTitle, overview, [keyPoints...], examTakeaway, hiSummary, optionalNote]
+    const SUBJECTS = [
+      {
+        id: 'organon', cat: 0, hue: 38, icon: '📜',
+        en: 'Organon of Medicine', hi: 'ऑर्गेनन ऑफ मेडिसिन',
+        descEn: 'Foundations, history and critical study of homeopathic philosophy.',
+        descHi: 'होम्योपैथिक दर्शन के मूल सिद्धांत, इतिहास और आलोचनात्मक अध्ययन।',
+        topics: [
+          ['History and Samuel Hahnemann', 'इतिहास और सैमुअल हैनिमैन', 'Samuel Hahnemann',
+            'Christian Friedrich Samuel Hahnemann (1755–1843) was a German physician, chemist, and translator who formulated homeopathy in the late 18th century while translating William Cullen’s Materia Medica.',
+            ['Born in Meissen, Germany; graduated MD from Erlangen in 1779.', 'Dissatisfied with harsh 18th-century practices like bloodletting and heavy purging.', 'Conducted the famous Cinchona (Peruvian bark) experiment in 1790, inspiring his "like cures like" hypothesis.', 'Published the 1st edition of the Organon in 1810 and the 6th edition (published posthumously in 1921).'],
+            'Timeline to remember: 1790 (Cinchona test) → 1796 (Essay on a New Principle) → 1810 (1st Organon) → 1828 (Chronic Diseases).',
+            'सैमुअल हैनिमैन (1755–1843) एक जर्मन चिकित्सक थे जिन्होंने 1790 के सिंकोना प्रयोग के बाद 1810 में ऑर्गेनन ऑफ मेडिसिन का पहला संस्करण प्रकाशित किया।',
+            'The Organon is a historical text by Samuel Hahnemann. Compare its claims with contemporary scientific evidence.'],
+          ['Organon structure and aphorisms', 'ऑर्गेनन की संरचना और सूक्तियाँ', 'The Organon of the Healing Art',
+            'The Organon is arranged into numbered paragraphs called aphorisms (291 aphorisms in the 6th edition), progressing systematically from the physician’s mission to disease theory, remedy selection, and pharmacy.',
+            ['Aphorisms §1–§2: Mission of the physician and the ideal of gentle, rapid, permanent cure.', 'Aphorisms §3–§4: Prerequisites of knowledge (disease, medicines, and obstacles to cure).', 'Aphorisms §71–§104: Classification of diseases and detailed historical case-taking instructions.', 'Aphorisms §245–§291: Posology (dose/potency), diet, regimen, and auxiliary methods.'],
+            'Exam favorite: Compare the 5th edition (centesimal potencies, 294 aphorisms) with the 6th edition (50-millesimal / LM potencies, 291 aphorisms).',
+            'ऑर्गेनन को क्रमांकित सूक्तियों (अफोरिज़्म) में बाँटा गया है—छठे संस्करण में 291 सूक्तियाँ हैं जो चिकित्सक के कर्तव्य से लेकर केस-टेकिंग और औषधि वितरण तक जाती हैं।',
+            'Aphorisms are numbered statements organizing the text. Read them in historical context.'],
+          ['Vital force: historical concept', 'जीवनी शक्ति: ऐतिहासिक अवधारणा', 'Vitalism',
+            'Vitalism proposed that living organisms are governed by a non-physical "vital force" (renamed "vital principle" in the 6th Organon). In historical homeopathic philosophy, disease was viewed as a dynamic derangement of this force.',
+            ['Described in Aphorisms §9–§16 as immaterial, instinctual, and automatic in maintaining balance.', 'Contrasts with modern cell biology, biochemistry, and systems physiology which explain life via measurable physical and chemical mechanisms.', 'Historical parallel: shares conceptual roots with other 18th–19th-century vitalist theories in Europe before modern molecular biology.'],
+            'Be able to contrast 19th-century vitalism with modern measurable homeostasis (nervous, endocrine, and immune regulation).',
+            'जीवनी शक्ति (Vital Force) 19वीं सदी की एक ऐतिहासिक अवधारणा थी। आधुनिक विज्ञान शरीर के संतुलन को होमियोस्टैसिस और जैव-रासायनिक प्रक्रियाओं से समझाता है।',
+            'Vital force is a historical explanatory idea, not an established measurable physiological mechanism.'],
+          ['Similia principle: claims and evidence', 'सिमिलिया सिद्धांत: दावे और साक्ष्य', 'Similia similibus curentur',
+            '"Similia similibus curentur" ("let likes be cured by likes") is the central hypothesis of homeopathy—proposing that a substance causing symptoms in a healthy person can treat similar symptoms when heavily diluted.',
+            ['Derived by Hahnemann after noting similarities between Cinchona bark effects and malaria-like symptoms.', 'Aphorism §26 states a weaker dynamic affection is extinguished by a stronger similar one.', 'Modern evidence review: large systematic reviews and clinical trials have not established efficacy beyond placebo for homeopathic preparations.'],
+            'Clearly distinguish the philosophical statement (Aphorism §26) from what randomized controlled trials and pharmacology demonstrate today.',
+            'सिमिलिया सिद्धांत का अर्थ है "समान ही समान को ठीक करता है"। आधुनिक वैज्ञानिक समीक्षाएँ इसे प्रभावी उपचार के रूप में प्रमाणित नहीं करतीं।',
+            'The similia principle is a homeopathic claim; reliable evidence does not establish homeopathy as effective treatment.'],
+          ['Case-taking as a historical method', 'केस-टेकिंग: ऐतिहासिक पद्धति', 'Medical history',
+            'Aphorisms §83–§104 describe a structured, unhurried interview emphasizing patient-reported experiences, timelines, aggravating/ameliorating factors, and unbiased observation without leading questions.',
+            ['Physician observes quietly, writes down exact patient phrasing, and avoids interrupting initially (§84).', 'Distinguishes common symptoms of a condition from individualizing or unusual features (§153).', 'Modern clinical safety requires combining empathetic listening with physical exam, vital signs, diagnostic testing, and red-flag screening.'],
+            'Always highlight the ethical strengths of active listening while emphasizing objective diagnostics and urgent referral for serious illness.',
+            'सूक्ति §83–§104 में रोगी की बात ध्यान से सुनकर लक्षण लिखने की प्रक्रिया बताई गई है। आज इसे आधुनिक जांच, वाइटल साइन्स और रेड-फ्लैग स्क्रीनिंग के साथ पढ़ा जाता है।',
+            'Study historical case-taking alongside modern patient history and safety standards.']
+        ]
+      },
+      {
+        id: 'mm', cat: 0, hue: 38, icon: '🌿',
+        en: 'Homoeopathic Materia Medica', hi: 'होम्योपैथिक मटेरिया मेडिका',
+        descEn: 'Study historical remedy profiles with evidence and safety context.',
+        descHi: 'साक्ष्य और सुरक्षा संदर्भ के साथ ऐतिहासिक औषधि प्रोफाइल का अध्ययन।',
+        topics: [
+          ['Materia medica introduction', 'मटेरिया मेडिका परिचय', 'Materia medica',
+            'The term "materia medica" (Latin: medical material) refers historically to compiled reference texts documenting the origin, preparation, and recorded symptom descriptions of medicinal substances.',
+            ['Classical homeopathic texts include Hahnemann’s Materia Medica Pura and Kent’s Lectures.', 'Organized either anatomically (head-to-toe schema) or alphabetically by substance name.', 'Differs from modern evidence-based pharmacology, which specifies pharmacokinetics, pharmacodynamics, dosing windows, and adverse-event profiles.'],
+            'Know the difference between Materia Medica Pura (provings schema) and Chronic Diseases (theoretical miasmatic framework).',
+            'मटेरिया मेडिका उन ऐतिहासिक ग्रंथों का समूह है जो पदार्थों के स्रोतों और दर्ज लक्षणों का विवरण रखते हैं। आधुनिक फार्माकोलॉजी में औषधि प्रभाव और खुराक वैज्ञानिक परीक्षण पर आधारित होते हैं।'],
+          ['Remedy profile terminology', 'औषधि प्रोफाइल शब्दावली', 'Homeopathic proving',
+            'Understanding remedy descriptions requires mastering specialized vocabulary used in classical literature to classify symptoms, timings, and triggers.',
+            ['Keynote: a striking or characteristic symptom emphasized in classical reference books.', 'Modalities: conditions reported to worsen (< aggravation) or improve (> amelioration) a symptom (time, temperature, motion).', 'Concomitant: an unrelated-seeming symptom recorded as occurring simultaneously with the chief complaint.', 'Proving (pathogenetic trial): historical observational record of symptoms reported by volunteers taking a test substance.'],
+            'Common viva terms: Constitution, Diathesis, Aggravation (<), Amelioration (>), Guiding symptom, and General vs. Particular.',
+            'की-नोट, मोडैलिटीज़ (वृद्धि/राहत), कॉन्कोमिटेंट और प्रूविंग मटेरिया मेडिका को समझने की मुख्य शब्दावली हैं।'],
+          ['Sources of remedy descriptions', 'औषधि विवरण के स्रोत', 'Homeopathy',
+            'Historical homeopathic preparations derive from six traditional source groups cataloged in reference pharmacopoeias.',
+            ['Vegetable kingdom (plants/herbs), Mineral kingdom (salts/metals), and Animal kingdom (e.g., venoms, secretions).', 'Nosodes (historically prepared from diseased tissue/discharges) and Sarcodes (from healthy animal tissue/secretions).', 'Imponderabilia (conceptual sources like sunlight or magnetism without physical mass).'],
+            'Important safety fact: low dilutions of toxic raw materials (e.g., arsenic, mercury, aconite, belladonna) can contain measurable toxic levels.',
+            'पारंपरिक स्रोतों में वनस्पति, खनिज, प्राणी, नोसोड्स, सार्कोड्स और इम्पॉन्डरेबिलिया शामिल हैं। विषैले कच्चे पदार्थों के कम तनुकरण से सुरक्षा जोखिम हो सकता है।'],
+          ['Comparing historical remedy profiles', 'ऐतिहासिक औषधि प्रोफाइल की तुलना', 'Homeopathic dilutions',
+            'Academic study compares how substances are described across different authors (e.g., Boericke, Allen, Kent) and examines how serial dilution affects actual chemical concentration.',
+            ['Decimal (X/D) = 1:10 dilution per step; Centesimal (C) = 1:100 dilution per step.', 'At 12C (dilution of 10⁻²⁴), concentration crosses Avogadro’s number (~6.022 × 10²³ mol⁻¹), meaning statistically zero original molecules remain.', 'Compare preparation standardization under pharmacopoeial rules versus active pharmaceutical ingredient testing.'],
+            'Calculation question: 12C = 10⁻²⁴ dilution; 30C = 10⁻⁶⁰ dilution (far beyond Avogadro’s limit).',
+            'दशमलव (X = 1:10) और शतमक (C = 1:100) तनुकरण की गणना सीखें। 12C से ऊपर मूल अणु शेष रहने की संभावना सांख्यिकीय रूप से लगभग शून्य होती है।'],
+          ['Evidence limitations and patient safety', 'साक्ष्य की सीमाएँ और रोगी सुरक्षा', 'Patient safety',
+            'Patient safety requires recognizing where historical alternative practices cannot substitute for established medical diagnostics, emergency interventions, or proven therapies.',
+            ['Delaying proven care for infections, cancer, asthma, diabetes, or cardiac emergencies can cause serious harm or death.', 'Check for contamination, mislabeling, or undeclared active ingredients in unregulated products.', 'Always prioritize informed consent, transparent communication, and timely referral to appropriate clinical care.'],
+            'Core clinical rule: Never replace evidence-based acute/emergency treatment (e.g., antibiotics for sepsis, insulin for DKA, epinephrine for anaphylaxis) with unverified alternatives.',
+            'रोगी की सुरक्षा सर्वोपरि है—गंभीर रोगों और आपात स्थितियों में प्रमाणित आधुनिक चिकित्सा में देरी गंभीर नुकसान पहुँचा सकती है।']
+        ]
+      },
+      {
+        id: 'repertory', cat: 0, hue: 38, icon: '📑',
+        en: 'Repertory', hi: 'रिपर्टरी',
+        descEn: 'Understand repertory language, indexes and limitations.',
+        descHi: 'रिपर्टरी की भाषा, अनुक्रमणिका और सीमाओं को समझें।',
+        topics: [
+          ['Rubrics and subrubrics', 'रुब्रिक्स और सब-रुब्रिक्स', 'Homeopathic repertory',
+            'A rubric is a concise indexed heading describing a recorded symptom in a repertory. Subrubrics refine it hierarchically by location, sensation, modality, time, or extension.',
+            ['Structure follows a tree: Chapter → Main Rubric → Subrubric → Grade/Typography.', 'Typographic grades (e.g., bold, italic, roman) indicate how often or strongly authors reported an association in historical sources.', 'Requires accurate language mapping to avoid misinterpreting archaic 19th-century phrasing.'],
+            'Example hierarchy: Head → Pain → Forehead → Morning → Better by cold application.',
+            'रुब्रिक किसी लक्षण का अनुक्रमित शीर्षक होता है, और सब-रुब्रिक उसे स्थान, समय या स्थिति के आधार पर और सटीक बनाता है।'],
+          ['Repertory structure', 'रिपर्टरी की संरचना', 'Index (publishing)',
+            'Repertories function as large cross-referenced symptom indexes—historically organized either by general-to-particular philosophy (Kent) or by strict location-sensation-modality (Boenninghausen).',
+            ['Kentian style: General chapters (Mind, Generalities) prioritized over localized particulars.', 'Boenninghausen style: Complete symptom built from Location, Sensation, Modality, and Concomitant.', 'Modern digital indexes enable rapid keyword filtering across multiple historical books.'],
+            'Compare the three classical philosophies: Boenninghausen (grand generalization), Boger (pathological generals), and Kent (generals to particulars).',
+            'रिपर्टरी एक विशाल लक्षण-अनुक्रमणिका (इंडेक्स) है जो अलग-अलग दर्शन (केंट या बोनिनहॉसन) के क्रम में अध्यायों को व्यवस्थित करती है।'],
+          ['Kent repertory overview', 'केंट रिपर्टरी का अवलोकन', 'James Tyler Kent',
+            'James Tyler Kent (1849–1916) published the Repertory of the Homoeopathic Materia Medica in 1897, organizing 37 chapters from Mind and Vertigo down to Skin and Generalities.',
+            ['Uses a 3-grade typography system: Bold (3 marks), Italic (2 marks), Roman (1 mark).', 'Mental and general symptoms receive higher conceptual weight in Kentian indexing.', 'Still widely studied in BHMS curricula alongside historical critiques of its subjective grading.'],
+            'Remember: 37 chapters, 3 grades, published 1897, follows deductive order (Generals → Particulars).',
+            'जेम्स टायलर केंट ने 1897 में 37 अध्यायों और 3-ग्रेड प्रणाली के साथ अपनी प्रसिद्ध रिपर्टरी प्रकाशित की।'],
+          ['Repertorization concepts', 'रिपर्टराइज़ेशन की अवधारणाएँ', 'Information retrieval',
+            'Repertorization is the tabular or software-assisted cross-matching of a list of selected rubrics against indexed remedies to count symptom coverage and grade totals.',
+            ['Steps: Record symptoms → Convert to rubrics → Build rubric-remedy matrix → Tally coverage and total score.', 'Prone to confirmation bias and input error if ambiguous rubrics are selected.', 'Does not validate clinical diagnosis, disease severity, or biological plausibility.'],
+            'Repertorization is purely an indexing lookup—never a substitute for differential diagnosis.',
+            'रिपर्टराइज़ेशन चुने गए रुब्रिक्स का सारणीबद्ध मिलान है; यह नैदानिक निदान (differential diagnosis) का विकल्प नहीं है।'],
+          ['Limits of repertory-based decisions', 'रिपर्टरी-आधारित निर्णयों की सीमाएँ', 'Clinical decision support system',
+            'Modern clinical decision support systems rely on validated diagnostic criteria, laboratory evidence, and clinical trials—highlighting key limitations of static historical symptom indexes.',
+            ['Static historical rubrics do not reflect modern pathology, imaging, microbiology, or pharmacology.', 'Over-reliance on symptom matching can mask life-threatening red flags (e.g., myocardial infarction, meningitis, sepsis).', 'Clinical reasoning always requires structured triage, evidence-based guidelines, and safety netting.'],
+            'Always contrast historical indexing tools with modern evidence-based Clinical Decision Support Systems (CDSS).',
+            'ऐतिहासिक रिपर्टरी आधुनिक पैथोलॉजी, जांच रिपोर्ट या आपातकालीन रेड-फ्लैग को नहीं पहचानती; इसलिए क्लिनिकल निर्णय वैज्ञानिक दिशानिर्देशों पर आधारित होने चाहिए।']
+        ]
+      },
+      {
+        id: 'anatomy', cat: 1, hue: 165, icon: '🦴',
+        en: 'Human Anatomy', hi: 'मानव शरीर रचना',
+        descEn: 'Learn structures of the human body from cells to organ systems.',
+        descHi: 'कोशिकाओं से लेकर अंग तंत्रों तक मानव शरीर की संरचना समझें।',
+        topics: [
+          ['Cells and tissues', 'कोशिकाएँ और ऊतक', 'Tissue (biology)',
+            'The human body is organized hierarchically: cells → tissues → organs → organ systems. Four primary tissue types build every organ and structure.',
+            ['Epithelial tissue: covers surfaces, lines cavities, forms glands (squamous, cuboidal, columnar).', 'Connective tissue: binds, supports, and protects (bone, cartilage, blood, adipose, loose connective).', 'Muscle tissue: generates force and movement (skeletal, smooth, cardiac).', 'Nervous tissue: conducts electrical impulses via neurons and supporting neuroglia.'],
+            'High-yield distinction: Skeletal (striated, voluntary), Cardiac (striated, branched, involuntary, intercalated discs), Smooth (non-striated, involuntary).',
+            'मानव शरीर चार प्राथमिक ऊतकों—उपकला (epithelial), संयोजी (connective), पेशीय (muscle) और तंत्रिका (nervous)—से बना होता है।'],
+          ['Skeletal and muscular systems', 'कंकाल और पेशीय तंत्र', 'Musculoskeletal system',
+            'The adult human skeleton contains 206 bones divided into axial (skull, vertebral column, thoracic cage) and appendicular (limbs and girdles) divisions, driven by over 600 skeletal muscles.',
+            ['Joint types: fibrous (sutures), cartilaginous (intervertebral discs), and synovial (hinge, ball-and-socket, pivot).', 'Long bone anatomy: diaphysis (shaft), epiphysis (ends), metaphysis (growth plate), periosteum.', 'Muscles attach via tendons; bones connect to bones via ligaments.'],
+            'Know the axial (80 bones) vs. appendicular (126 bones) split and synovial joint subclasses with examples.',
+            'वयस्क कंकाल में 206 हड्डियाँ होती हैं (अक्षीय: 80, उपांगीय: 126) जो टेंडन और लिगामेंट के माध्यम से गति व सहारा देती हैं।'],
+          ['Cardiovascular anatomy', 'हृदय और परिसंचरण रचना', 'Circulatory system',
+            'The heart is a four-chambered muscular pump in the mediastinum driving two continuous circuits: pulmonary circulation (lungs) and systemic circulation (entire body).',
+            ['Four chambers: right/left atria (receiving) and right/left ventricles (pumping; LV wall is thickest).', 'Valves: Tricuspid (RA→RV), Pulmonary (RV→pulmonary trunk), Mitral/Bicuspid (LA→LV), Aortic (LV→aorta).', 'Coronary arteries (right and left) branch from the ascending aorta to supply myocardium.', 'Major layers: endocardium, myocardium, epicardium/pericardium.'],
+            'Trace blood flow: SVC/IVC → RA → Tricuspid → RV → Pulmonary valve → Lungs → Pulmonary veins → LA → Mitral → LV → Aortic valve → Aorta.',
+            'हृदय के चार कक्ष (दो अलिंद, दो निलय) और चार वाल्व फेफड़ों व पूरे शरीर में रक्त का निरंतर प्रवाह सुनिश्चित करते हैं।'],
+          ['Nervous system anatomy', 'तंत्रिका तंत्र की संरचना', 'Nervous system',
+            'The nervous system coordinates rapid sensing, integration, and response via the Central Nervous System (CNS: brain and spinal cord) and Peripheral Nervous System (PNS: cranial and spinal nerves).',
+            ['Brain divisions: cerebrum (lobes: frontal, parietal, temporal, occipital), cerebellum (coordination), brainstem (midbrain, pons, medulla).', '12 pairs of cranial nerves (e.g., CN I Olfactory, CN II Optic, CN X Vagus) and 31 pairs of spinal nerves.', 'Autonomic NS balances sympathetic ("fight or flight") and parasympathetic ("rest and digest") functions.'],
+            'Must-know clinical correlation: Cerebrum lesions cause contralateral deficits; Cerebellar lesions cause ipsilateral ataxia.',
+            'तंत्रिका तंत्र केंद्रीय (मस्तिष्क और मेरुरज्जु) और परिधीय (12 जोड़ी कपाल और 31 जोड़ी मेरु तंत्रिकाएँ) भागों में बँटा होता है।'],
+          ['Digestive and respiratory anatomy', 'पाचन और श्वसन रचना', 'Human digestive system',
+            'The digestive tract processes nutrients from ingestion to excretion, while the respiratory tract delivers oxygen to alveoli and clears carbon dioxide.',
+            ['GI tract: mouth → pharynx → esophagus → stomach → small intestine (duodenum, jejunum, ileum) → large intestine → rectum.', 'Accessory organs: liver (produces bile), gallbladder (stores bile), pancreas (enzymes + insulin/glucagon).', 'Airway: nasal cavity → pharynx → larynx → trachea → bronchi → bronchioles → alveoli (right lung has 3 lobes, left has 2).'],
+            'Exam fact: The right main bronchus is wider, shorter, and more vertical than the left—making aspiration more common on the right side.',
+            'पाचन तंत्र पोषक तत्वों का अवशोषण करता है (यकृत, पित्ताशय व अग्न्याशय सहायक अंग हैं), जबकि श्वसन तंत्र एल्वियोली के ज़रिए गैस विनिमय करता है।']
+        ]
+      },
+      {
+        id: 'physiology', cat: 1, hue: 165, icon: '💓',
+        en: 'Physiology', hi: 'शरीर क्रिया विज्ञान',
+        descEn: 'Understand how body systems regulate and function dynamically.',
+        descHi: 'जानें कि शरीर के विभिन्न तंत्र कैसे काम करते हैं और संतुलन बनाए रखते हैं।',
+        topics: [
+          ['Homeostasis', 'होमियोस्टैसिस (आंतरिक संतुलन)', 'Homeostasis',
+            'Homeostasis is the active regulation of internal stability—such as body temperature, blood pH (7.35–7.45), glucose, and osmolarity—despite changing external environments.',
+            ['Negative feedback loops oppose deviation from a set point (e.g., insulin/glucagon, shivering/sweating, baroreceptors).', 'Positive feedback loops amplify a response until completion (e.g., oxytocin during labor, blood clotting cascade).', 'Each loop has a sensor (receptor), control center (brain/endocrine gland), and effector (muscle/gland).'],
+            'Memorize 3 normal constants: Core Temp ~37°C, Arterial pH 7.35–7.45, Fasting glucose ~70–99 mg/dL.',
+            'होमियोस्टैसिस नकारात्मक और सकारात्मक फीडबैक तंत्र द्वारा तापमान, रक्त pH और ग्लूकोज़ को स्थिर रखने की प्रक्रिया है।'],
+          ['Cardiac cycle', 'हृदय चक्र (कार्डियक साइकिल)', 'Cardiac cycle',
+            'The cardiac cycle encompasses all mechanical and electrical events of one heartbeat (~0.8 seconds at 75 bpm), alternating between systole (contraction) and diastole (relaxation).',
+            ['Atrial systole (~0.1 s) tops off ventricular filling.', 'Ventricular systole (~0.3 s): isovolumetric contraction closes AV valves (S1 "lub"), then ejection opens semilunar valves.', 'Ventricular diastole (~0.5 s): semilunar valves close (S2 "dub"), followed by passive filling.', 'Cardiac Output (CO) = Heart Rate (HR) × Stroke Volume (SV) ≈ 5 L/min at rest.'],
+            'Correlate ECG waves: P = atrial depolarization, QRS = ventricular depolarization, T = ventricular repolarization.',
+            '75 धड़कन/मिनट पर एक हृदय चक्र ~0.8 सेकंड का होता है। S1 ("लब") AV वाल्व बंद होने से और S2 ("डब") सेमील्यूनर वाल्व बंद होने से बनता है।'],
+          ['Respiration and gas exchange', 'श्वसन और गैस विनिमय', 'Gas exchange',
+            'Gas exchange occurs by passive diffusion down partial-pressure gradients across the thin alveolar-capillary membrane, pairing ventilation with capillary perfusion.',
+            ['Oxygen moves from alveolar air (PO₂ ~100 mmHg) into blood (PO₂ ~40 mmHg) and binds hemoglobin (4 O₂ per molecule).', 'Carbon dioxide is transported primarily as bicarbonate ions (HCO₃⁻ ~70%), carbamino compounds (~23%), and dissolved CO₂ (~7%).', 'Inspiration is active (diaphragm + external intercostals contract); quiet expiration is passive (elastic recoil).'],
+            'Bohr effect: lower pH, higher CO₂, and higher temperature shift the Hb-O₂ curve right to unload more O₂ to active tissues.',
+            'ऑक्सीजन और CO₂ का आदान-प्रदान आंशिक दाब के अंतर (diffusion) से होता है। रक्त में अधिकांश CO₂ बाइकार्बोनेट (HCO₃⁻) के रूप में ले जाया जाता है।'],
+          ['Renal function', 'वृक्क (किडनी) के कार्य', 'Kidney',
+            'Each kidney houses ~1 million nephrons that filter plasma, reabsorb vital solutes, secrete wastes, and regulate fluid balance, blood pressure, and red blood cell production.',
+            ['Three processes: Glomerular filtration (GFR ~125 mL/min), Tubular reabsorption (glucose, water, Na⁺), Tubular secretion (H⁺, K⁺, drugs).', 'RAAS pathway (Renin–Angiotensin–Aldosterone) defends blood pressure and sodium balance.', 'Produces erythropoietin (stimulates RBCs) and activates vitamin D (calcitriol).'],
+            'Classic viva fact: 100% of filtered glucose is normally reabsorbed in the Proximal Convoluted Tubule (PCT) up to the renal threshold (~180 mg/dL).',
+            'किडनी के ~10 लाख नेफ्रॉन रक्त छानने (GFR ~125 mL/min), जल-लवण संतुलन, RAAS द्वारा रक्तचाप नियंत्रण और एरिथ्रोपोइटिन निर्माण का कार्य करते हैं।'],
+          ['Endocrine regulation', 'अंतःस्रावी (हार्मोनल) नियंत्रण', 'Endocrine system',
+            'Endocrine glands release chemical messengers (hormones) directly into the bloodstream to coordinate slower, longer-lasting processes like growth, metabolism, stress response, and reproduction.',
+            ['Hypothalamic-pituitary axis acts as the central regulator (anterior pituitary: TSH, ACTH, FSH, LH, GH, Prolactin; posterior: ADH, Oxytocin).', 'Thyroid (T3/T4) drives basal metabolic rate; Adrenal cortex (cortisol, aldosterone) manages stress and electrolytes.', 'Pancreas regulates glucose via insulin (lowers) and glucagon (raises).'],
+            'Steroid hormones (cortisol, estrogen) act on intracellular receptors; peptide hormones (insulin, glucagon) act on cell-surface receptors.',
+            'हार्मोन रक्त में स्रावित होकर चयापचय, वृद्धि, तनाव प्रतिक्रिया और प्रजनन को नियंत्रित करते हैं; पीयूष ग्रंथि (pituitary) मुख्य नियामक है।']
+        ]
+      },
+      {
+        id: 'biochem', cat: 1, hue: 165, icon: '🧪',
+        en: 'Biochemistry', hi: 'जैव रसायन',
+        descEn: 'Explore biomolecules, enzymes, metabolism and acid-base balance.',
+        descHi: 'जैव अणु, एंजाइम, चयापचय और अम्ल-क्षार संतुलन का अध्ययन।',
+        topics: [
+          ['Carbohydrates and proteins', 'कार्बोहाइड्रेट और प्रोटीन', 'Protein',
+            'Carbohydrates supply rapid metabolic fuel (4 kcal/g), while proteins—polymers of 20 standard amino acids—build tissues, enzymes, antibodies, and signaling receptors.',
+            ['Carbohydrates: monosaccharides (glucose, fructose), disaccharides (sucrose, lactose), polysaccharides (glycogen, starch).', 'Protein structure levels: primary (sequence), secondary (α-helix/β-sheet), tertiary (3D fold), quaternary (multi-subunit).', '9 essential amino acids must come from diet (e.g., leucine, lysine, tryptophan, valine).'],
+            'Know the difference between starch (plant storage) and glycogen (human liver/muscle storage).',
+            'कार्बोहाइड्रेट ऊर्जा का मुख्य स्रोत हैं (4 kcal/g), जबकि अमीनो अम्लों से बने प्रोटीन शरीर की संरचना, एंजाइम और एंटीबॉडी बनाते हैं।'],
+          ['Enzymes', 'एंजाइम', 'Enzyme',
+            'Enzymes are biological catalysts (mostly proteins) that accelerate chemical reactions by lowering activation energy without being consumed in the reaction.',
+            ['Substrate binds the active site (induced-fit model).', 'Activity depends on temperature, pH, substrate concentration, and cofactors/coenzymes (often derived from B-vitamins).', 'Inhibition: competitive (increases Km, Vmax unchanged) vs. non-competitive (decreases Vmax, Km unchanged).'],
+            'Lineweaver-Burk / Michaelis-Menten concept: Low Km = high affinity between enzyme and substrate.',
+            'एंजाइम जैव-उत्प्रेरक हैं जो सक्रियण ऊर्जा घटाकर प्रतिक्रिया की गति बढ़ाते हैं। ये तापमान, pH और कोएंजाइम (विटामिन) पर निर्भर करते हैं।'],
+          ['Energy metabolism', 'ऊर्जा चयापचय (मेटाबॉलिज्म)', 'Metabolism',
+            'Cells extract usable chemical energy (ATP) from glucose, fatty acids, and amino acids through coordinated catabolic pathways.',
+            ['Glycolysis (cytosol): 1 glucose → 2 pyruvate + 2 net ATP + 2 NADH (works with or without O₂).', 'Krebs / Citric Acid Cycle (mitochondrial matrix): generates NADH and FADH₂ electron carriers.', 'Oxidative phosphorylation (inner mitochondrial membrane): generates the bulk (~26–28) ATP using oxygen as final electron acceptor.'],
+            'Remember total aerobic ATP yield per glucose molecule is roughly 30–32 ATP; anaerobic glycolysis yields only 2 ATP + lactate.',
+            'ग्लाइकोलाइसिस, क्रेब्स चक्र और ऑक्सीडेटिव फॉस्फोराइलेशन मिलकर ग्लूकोज़ से ~30–32 ATP ऊर्जा उत्पन्न करते हैं।'],
+          ['Vitamins and minerals', 'विटामिन और खनिज', 'Vitamin',
+            'Micronutrients do not supply calories directly, yet are essential coenzymes, antioxidants, hormones, and structural ions for physiological health.',
+            ['Fat-soluble vitamins (A, D, E, K): stored in liver/adipose tissue; excess can cause toxicity.', 'Water-soluble vitamins (B-complex, C): excreted in urine; need regular dietary intake.', 'Key deficiency pairs: Vit A (night blindness), B1 (beriberi), B12 (megaloblastic anemia), C (scurvy), D (rickets/osteomalacia), Iron (microcytic anemia).'],
+            'High-yield acronym: Fat-soluble = "KEDA" (K, E, D, A).',
+            'विटामिन A, D, E, K वसा में घुलनशील हैं और B-कॉम्प्लेक्स व C जल में घुलनशील। इनकी कमी से रतौंधी, स्कर्वी, रिकेट्स व एनीमिया जैसे रोग होते हैं।'],
+          ['Acid-base balance', 'अम्ल-क्षार संतुलन', 'Acid–base homeostasis',
+            'Enzymes and excitable membranes function reliably only within a tight arterial blood pH range of 7.35–7.45, defended by chemical buffers, lungs, and kidneys.',
+            ['Primary buffer system: bicarbonate / carbonic acid (HCO₃⁻ / H₂CO₃) described by Henderson-Hasselbalch equation.', 'Respiratory compensation (minutes): faster breathing blows off CO₂ to raise pH.', 'Renal compensation (hours–days): adjusts H⁺ excretion and HCO₃⁻ reabsorption.'],
+            'Acidemia (<7.35): low HCO₃⁻ = metabolic acidosis; high PaCO₂ = respiratory acidosis.',
+            'रक्त का सामान्य pH 7.35–7.45 होता है। इसे बाइकार्बोनेट बफर, फेफड़े (CO₂ निष्कासन) और किडनी (H⁺/HCO₃⁻ संतुलन) नियंत्रित रखते हैं।']
+        ]
+      },
+      {
+        id: 'pathology', cat: 2, hue: 350, icon: '🔬',
+        en: 'Pathology', hi: 'रोग विज्ञान',
+        descEn: 'Understand disease mechanisms, inflammation and tissue changes.',
+        descHi: 'रोगों के कारण, सूजन (inflammation) और ऊतक परिवर्तनों का अध्ययन।',
+        topics: [
+          ['Cell injury and adaptation', 'कोशिका क्षति और अनुकूलन', 'Cell damage',
+            'Cells adapt structurally to stress; when stress exceeds adaptive capacity, reversible injury can progress to irreversible cell death.',
+            ['Adaptations: Hypertrophy (larger cells), Hyperplasia (more cells), Atrophy (shrinkage), Metaplasia (cell type replacement).', 'Two main cell death modes: Necrosis (accidental, chaotic, causes inflammation) vs. Apoptosis (programmed, tidy, no inflammation).', 'Common causes: hypoxia/ischemia, toxins, infections, immunologic injury, genetic defects.'],
+            'Classic example of metaplasia: esophageal squamous epithelium changing to columnar (Barrett esophagus) in chronic acid reflux.',
+            'तनाव में कोशिकाएँ हाइपरट्रॉफी, हाइपरप्लासिया, एट्रोफी या मेटाप्लासिया करती हैं। अत्यधिक क्षति से नेक्रोसिस या एपोप्टोसिस होता है।'],
+          ['Inflammation and healing', 'सूजन और घाव भरना', 'Inflammation',
+            'Inflammation is a protective vascular and cellular response designed to eliminate injurious agents and clear necrotic debris so tissue repair can begin.',
+            ['Five cardinal signs: Rubor (redness), Calor (heat), Tumor (swelling), Dolor (pain), Functio laesa (loss of function).', 'Acute inflammation: rapid, neutrophil-predominant. Chronic inflammation: prolonged, macrophages/lymphocytes, fibrosis.', 'Repair occurs via regeneration (labile/stable tissues) or scar formation/fibrosis (permanent tissues like myocardium).'],
+            'Learn the 5 cardinal signs in both Latin and English—guaranteed short-answer question!',
+            'सूजन के 5 प्रमुख चिह्न: लालिमा, गर्मी, सूजन, दर्द और कार्य की हानि। तीव्र सूजन में न्यूट्रोफिल और पुरानी में मैक्रोफेज/लिम्फोसाइट मुख्य होते हैं।'],
+          ['Neoplasia fundamentals', 'नियोप्लासिया के मूल सिद्धांत', 'Neoplasm',
+            'Neoplasia ("new growth") results from uncontrolled, clonal cellular proliferation driven by accumulated genetic and epigenetic mutations.',
+            ['Benign tumors: slow-growing, well-differentiated, encapsulated, do not metastasize.', 'Malignant tumors (cancers): rapid growth, poor differentiation, local invasion, and metastasis via lymphatics/blood.', 'Hallmarks include sustained proliferative signaling, evading growth suppressors, resisting apoptosis, and angiogenesis.'],
+            'TNM staging system: T = primary Tumor size/extent, N = regional lymph Nodes, M = distant Metastasis.',
+            'सौम्य (benign) ट्यूमर धीरे बढ़ते हैं और फैलते नहीं, जबकि घातक (malignant/cancer) ट्यूमर आक्रमण व मेटास्टैसिस करते हैं।'],
+          ['Anemia overview', 'एनीमिया का अवलोकन', 'Anemia',
+            'Anemia is defined as a reduced hemoglobin concentration or red blood cell mass, lowering blood oxygen-carrying capacity and causing fatigue, pallor, and dyspnea.',
+            ['Microcytic (MCV < 80 fL): Iron deficiency, Thalassemia, Anemia of chronic disease.', 'Normocytic (MCV 80–100 fL): Acute blood loss, Hemolysis, Chronic kidney disease.', 'Macrocytic (MCV > 100 fL): Vitamin B12 or Folate deficiency (megaloblastic).'],
+            'Always classify anemia by MCV first—it immediately narrows the diagnostic workup.',
+            'एनीमिया को MCV के आधार पर माइक्रोसाइटिक (आयरन कमी), नॉर्मोसाइटिक (रक्तस्राव) और मैक्रोसाइटिक (B12/फोलेट कमी) में बाँटा जाता है।'],
+          ['Infectious disease pathology', 'संक्रामक रोग विकृति', 'Infection',
+            'Infectious pathology examines how pathogens invade hosts, evade immunity, produce toxins, and generate characteristic patterns of tissue damage.',
+            ['Mechanisms: direct viral cell lysis, bacterial exotoxins/endotoxins, immune-mediated hypersensitivity.', 'Classic tissue patterns: granulomatous inflammation (TB), suppurative/abscess (Staphylococcus), interstitial pneumonia (viruses).', 'Outcome depends on host immunity, pathogen virulence, inoculum size, and timely targeted treatment.'],
+            'Caseating granuloma with Langhans giant cells = classic pathology board hallmark of Tuberculosis.',
+            'रोगाणु प्रत्यक्ष कोशिका क्षति, टॉक्सिन और प्रतिरक्षा प्रतिक्रिया के माध्यम से ऊतक क्षति करते हैं।']
+        ]
+      },
+      {
+        id: 'micro', cat: 2, hue: 350, icon: '🦠',
+        en: 'Microbiology', hi: 'सूक्ष्मजीव विज्ञान',
+        descEn: 'Explore microorganisms, immunity and infection prevention.',
+        descHi: 'सूक्ष्मजीवों, प्रतिरक्षा प्रणाली और संक्रमण नियंत्रण का अध्ययन।',
+        topics: [
+          ['Bacteria and viruses', 'बैक्टीरिया और वायरस', 'Bacteria',
+            'Bacteria are self-replicating single-celled prokaryotes, whereas viruses are acellular obligate intracellular parasites requiring host machinery to replicate.',
+            ['Gram-positive bacteria (thick peptidoglycan, purple) vs. Gram-negative (thin peptidoglycan + outer LPS membrane, pink).', 'Viruses contain DNA OR RNA inside a protein capsid (some have a lipid envelope).', 'Antibiotics target bacterial structures and do NOT treat viral infections.'],
+            'Always distinguish shapes: cocci (round), bacilli (rod), spirochetes (spiral), plus Gram stain colors.',
+            'बैक्टीरिया एककोशिकीय प्रोकैरियोट हैं (एंटीबायोटिक इन पर काम करती हैं); वायरस जीवित कोशिका के बिना प्रजनन नहीं कर सकते।'],
+          ['Fungi and parasites', 'कवक और परजीवी', 'Fungus',
+            'Fungi are eukaryotic organisms (yeasts and molds) with chitin cell walls; parasites include single-celled protozoa and multicellular helminths.',
+            ['Superficial mycoses: dermatophytes (ringworm/tinea). Systemic/opportunistic: Candida, Aspergillus, Cryptococcus.', 'Protozoa examples: Plasmodium (malaria), Entamoeba histolytica (amoebiasis), Giardia.', 'Helminths: roundworms (Ascaris), tapeworms, flukes.'],
+            'Malaria vector & parasite: Female Anopheles mosquito transmits Plasmodium species (P. falciparum causes most severe disease).',
+            'कवक (फंगस) में काइटिन की कोशिका भित्ति होती है; परजीवियों में प्रोटोजोआ (जैसे मलेरिया का प्लाज्मोडियम) और कृमि (हेल्मिंथ) शामिल हैं।'],
+          ['Immune response', 'प्रतिरक्षा प्रतिक्रिया', 'Immune response',
+            'Host defense integrates fast, nonspecific innate immunity with slower, highly specific adaptive immunity featuring long-lived immunological memory.',
+            ['Innate: skin/mucosa barriers, phagocytes (neutrophils, macrophages), NK cells, complement cascade, fever.', 'Adaptive: Humoral (B cells → plasma cells → antibodies IgG, IgA, IgM, IgE, IgD) and Cell-mediated (CD4+ helper & CD8+ cytotoxic T cells).', 'First-line antibody in acute infection = IgM; most abundant & crosses placenta = IgG; mucosal = IgA.'],
+            'Mnemonic "GAMED" for the five immunoglobulin classes: IgG, IgA, IgM, IgE, IgD.',
+            'जन्मजात (innate) प्रतिरक्षा तुरंत प्रतिक्रिया देती है, जबकि अर्जित (adaptive) प्रतिरक्षा B और T कोशिकाओं द्वारा विशिष्ट स्मृति (memory) बनाती है।'],
+          ['Sterilization and disinfection', 'नसबंदी और कीटाणुशोधन', 'Sterilization (microbiology)',
+            'Preventing healthcare-associated infections requires selecting the right level of microbial removal for instruments, surfaces, and skin.',
+            ['Sterilization: destroys ALL microbes including bacterial spores (e.g., autoclave: 121°C, 15 psi, 15–20 min).', 'Disinfection: eliminates most vegetative pathogens on inanimate surfaces, not always spores (e.g., sodium hypochlorite).', 'Antisepsis: reduces microbes on living skin/tissues (e.g., 70% isopropyl alcohol, povidone-iodine).'],
+            'Exam favorite: Moist heat (autoclave) is far more effective than dry heat because steam penetrates and denatures proteins faster.',
+            'स्टेरिलाइज़ेशन (ऑटोक्लेव 121°C) बीजाणुओं सहित सभी सूक्ष्मजीव नष्ट करता है; डिसइन्फेक्शन निर्जीव सतहों और एंटीसेप्सिस जीवित त्वचा के लिए है।'],
+          ['Vaccines and prevention', 'टीके और रोकथाम', 'Vaccine',
+            'Vaccines safely train adaptive immunity to recognize specific antigens before natural exposure, dramatically lowering morbidity, mortality, and community transmission.',
+            ['Major types: Live attenuated (MMR, BCG), Inactivated (IPV, Hep A), Subunit/toxoid (Hepatitis B, Tetanus), mRNA/viral vector.', 'Herd immunity protects vulnerable individuals when high population coverage interrupts transmission chains.', 'Cold chain integrity (2–8°C for most vaccines) is essential to preserve potency.'],
+            'Know the difference between active immunity (long-lasting, memory generated) and passive immunity (ready-made antibodies, e.g., rabies Ig, maternal IgG).',
+            'टीके बिना गंभीर रोग हुए प्रतिरक्षा स्मृति तैयार करते हैं। अधिकांश टीकों की प्रभावशीलता के लिए 2–8°C की कोल्ड चेन आवश्यक है।']
+        ]
+      },
+      {
+        id: 'fmt', cat: 2, hue: 350, icon: '⚖️',
+        en: 'Forensic Medicine & Toxicology', hi: 'फॉरेंसिक मेडिसिन और विष विज्ञान',
+        descEn: 'Learn introductory forensic ethics, consent and toxicology concepts.',
+        descHi: 'चिकित्सा नैतिकता, सहमति और विष विज्ञान की मूल अवधारणाएँ।',
+        topics: [
+          ['Medical ethics and consent', 'चिकित्सा नैतिकता और सहमति', 'Medical ethics',
+            'Four core bioethical principles guide clinical practice: Autonomy (respecting patient choice), Beneficence (acting for patient good), Non-maleficence (do no harm), and Justice (fair care).',
+            ['Informed consent requires: decision-making capacity, adequate disclosure (risks/benefits/alternatives), comprehension, and voluntary agreement.', 'Confidentiality protects patient records, with narrow legal exceptions (imminent severe harm, court order, notifiable diseases).', 'Emergency exception allows life-saving treatment when an incapacitated patient cannot consent and no surrogate is available.'],
+            'Always remember the four pillars: Autonomy, Beneficence, Non-maleficence, Justice.',
+            'चिकित्सा नैतिकता के 4 स्तंभ हैं: स्वायत्तता, हितकारिता, अहिंसा (नुकसान न पहुँचाना) और न्याय। सूचित सहमति हर प्रक्रिया से पहले आवश्यक है।'],
+          ['Documentation principles', 'दस्तावेज़ीकरण के सिद्धांत', 'Medical record',
+            'Clear, contemporaneous medical records safeguard continuity of care and serve as authoritative legal evidence in clinical or judicial reviews.',
+            ['Entries must be legible, dated, timed, signed, objective, and written at the time of encounter.', 'Never erase, obliterate, or alter prior notes—draw a single line through errors, initial, and date.', 'SOAP format: Subjective, Objective, Assessment, Plan.'],
+            'Medico-legal motto: "If it was not documented, it was not done."',
+            'चिकित्सा रिकॉर्ड स्पष्ट, दिनांकित, हस्ताक्षरित और वस्तुनिष्ठ होने चाहिए। गलती होने पर कभी मिटाएँ नहीं—एक सीधी रेखा से काटकर तिथि व हस्ताक्षर करें।'],
+          ['Introduction to toxicology', 'विष विज्ञान का परिचय', 'Toxicology',
+            'Toxicology studies the adverse effects of chemical, physical, or biological agents on living systems and the principles of exposure, dose-response, and antidotes.',
+            ['Paracelsus principle: "The dose makes the poison."', 'Routes of exposure: ingestion, inhalation, dermal contact, injection.', 'Common classes: corrosives, irritants, neurotoxins, heavy metals (lead, mercury, arsenic), organophosphates, sedatives.'],
+            'Key terms: LD50 (median lethal dose), acute vs. chronic toxicity, bioaccumulation, and specific vs. universal antidotes.',
+            'विष विज्ञान बताता है कि किसी पदार्थ का हानिकारक प्रभाव उसकी खुराक, संपर्क मार्ग और समय पर निर्भर करता है।'],
+          ['Poisoning: recognition and urgent referral', 'विषाक्तता: पहचान और त्वरित रेफरल', 'Poisoning',
+            'Suspected poisoning is a time-critical medical emergency requiring rapid stabilization and hospital referral—never delayed by home observation.',
+            ['Immediate priority: ABCDE (Airway, Breathing, Circulation, Disability, Exposure) and emergency transport.', 'Do NOT induce vomiting for corrosives, petroleum products, or unconscious patients.', 'Preserve suspected container, vomit sample, or medication strip to help emergency clinicians identify the toxin and antidote.'],
+            'Golden rule: "Treat the patient, not just the poison"—secure airway and vitals first, and refer immediately.',
+            'विषाक्तता एक आपात स्थिति है: तुरंत ABCDE स्थिरता और अस्पताल रेफरल दें। संदिग्ध रसायन/दवा का डिब्बा साथ ले जाएँ; जंग लगाने वाले पदार्थों में उल्टी न कराएँ।'],
+          ['Medico-legal responsibilities', 'मेडिको-लीगल जिम्मेदारियाँ', 'Medical jurisprudence',
+            'Clinicians have statutory duties regarding injury reporting, death certification, mandatory notifiable diseases, and impartial testimony when assisting courts.',
+            ['Handle medico-legal cases (MLC)—such as assaults, road trauma, burns, suspected poisoning—with immediate police intimation per local law.', 'Accurate, impartial wording distinguishes objective findings (size, shape, age of injury) from speculation.', 'Maintain proper chain of custody for any forensic specimen.'],
+            'Know the difference between dying declaration (statement of cause of death) and standard witness testimony.',
+            'मेडिको-लीगल मामलों (चोट, जलना, विषाक्तता) में सटीक दस्तावेज़ बनाना, साक्ष्य सुरक्षित रखना और स्थानीय कानून के अनुसार सूचना देना अनिवार्य है।']
+        ]
+      },
+      {
+        id: 'practice', cat: 3, hue: 205, icon: '🩺',
+        en: 'Practice of Medicine', hi: 'चिकित्सा अभ्यास',
+        descEn: 'Study clinical reasoning, vital signs and patient safety fundamentals.',
+        descHi: 'क्लिनिकल तर्क, वाइटल साइन्स और रोगी सुरक्षा के मूल सिद्धांत।',
+        topics: [
+          ['History taking', 'रोगी इतिहास (हिस्ट्री टेकिंग)', 'Medical history',
+            'A well-structured medical history generates the majority of diagnostic hypotheses before a single lab test is ordered.',
+            ['Core sequence: Chief Complaint (CC) → History of Present Illness (HPI) → Past Medical/Surgical → Medications & Allergies → Family & Social History → Review of Systems.', 'SOCRATES pain tool: Site, Onset, Character, Radiation, Associated symptoms, Time course, Exacerbating/relieving factors, Severity.', 'Screen for pregnancy, travel, occupation, and red-flag symptoms.'],
+            'Practice the SOCRATES mnemonic until it is automatic for every pain complaint.',
+            'एक व्यवस्थित हिस्ट्री टेकिंग (CC, HPI, दवाएँ, एलर्जी, पारिवारिक इतिहास) अधिकांश निदान का सही दिशा-निर्देश देती है।'],
+          ['Vital signs and examination', 'वाइटल साइन्स और परीक्षण', 'Vital signs',
+            'Vital signs provide rapid objective measurements of core physiological stability and immediately flag deteriorating patients.',
+            ['Adult normal reference ranges: HR 60–100 bpm, RR 12–20 breaths/min, BP <120/80 mmHg, Temp 36.1–37.2°C, SpO₂ ≥95%.', 'Four cardinal exam steps: Inspection, Palpation, Percussion, Auscultation (IPPA).', 'Note: in abdominal exam, perform Auscultation BEFORE Palpation so bowel sounds are not altered.'],
+            'Serial trends matter even more than a single reading—rising HR + falling BP signals early shock.',
+            'सामान्य वयस्क वाइटल: हृदय गति 60–100/मिनट, श्वसन 12–20/मिनट, BP <120/80 mmHg, SpO₂ ≥95%।'],
+          ['Common symptom patterns', 'सामान्य लक्षण पैटर्न', 'Symptom',
+            'Recognizing symptom clusters—onset speed, duration, localization, and systemic accompaniments—guides structured differential diagnosis.',
+            ['Chest pain: cardiac ischemia vs. PE vs. pneumothorax vs. GERD vs. musculoskeletal.', 'Acute fever: viral respiratory, malaria, dengue, typhoid, UTI, sepsis.', 'Headache: tension/migraine vs. dangerous secondary causes (meningitis, subarachnoid hemorrhage, stroke).'],
+            'Always prioritize ruling out the "must-not-miss" life-threatening diagnoses before settling on benign causes.',
+            'सामान्य लक्षणों (सीने में दर्द, बुखार, सिरदर्द) का आकलन करते समय पहले गंभीर और जानलेवा कारणों को खारिज करना आवश्यक है।'],
+          ['Red flags and urgent referral', 'रेड फ्लैग्स और त्वरित रेफरल', 'Triage',
+            'Red-flag symptoms indicate potential life- or limb-threatening emergencies requiring immediate triage and urgent escalation to emergency care.',
+            ['Chest pain with sweating/dyspnea, sudden severe "thunderclap" headache, facial droop/arm weakness/slurred speech (FAST for stroke).', 'High fever with stiff neck, confusion, petechial rash, or persistent hypotension.', 'Severe dyspnea, stridor, cyanosis, uncontrolled bleeding, or acute abdomen with rigidity.'],
+            'FAST stroke check: Face drooping, Arm weakness, Speech difficulty, Time to call emergency services.',
+            'सीने में दर्द, अचानक तेज सिरदर्द, लकवे के लक्षण (FAST), सांस फूलना या गर्दन अकड़ना तुरंत आपातकालीन रेफरल के संकेत हैं।'],
+          ['Evidence-based care pathways', 'साक्ष्य-आधारित उपचार मार्ग', 'Evidence-based medicine',
+            'Evidence-based medicine (EBM) integrates three pillars: best available clinical research evidence, clinician expertise, and individual patient values/preferences.',
+            ['Hierarchy of evidence (highest → lowest): Systematic reviews/meta-analyses → RCTs → Cohort/case-control studies → Case reports/expert opinion.', 'Use validated guidelines for screening, prevention, chronic disease management, and antibiotic stewardship.', 'Reassess outcomes objectively and update the plan when response fails to match expectations.'],
+            'Classic EBM triad: Best research evidence + Clinical expertise + Patient values.',
+            'साक्ष्य-आधारित चिकित्सा (EBM) तीन स्तंभों को जोड़ती है: सर्वोत्तम वैज्ञानिक प्रमाण, क्लिनिकल अनुभव और रोगी की प्राथमिकताएँ।']
+        ]
+      },
+      {
+        id: 'surgery', cat: 3, hue: 205, icon: '🩹',
+        en: 'Surgery & First Aid', hi: 'शल्य चिकित्सा और प्राथमिक उपचार',
+        descEn: 'Explore surgical principles, wound care and safe referral.',
+        descHi: 'शल्य चिकित्सा के सिद्धांत, घाव देखभाल और प्राथमिक उपचार।',
+        topics: [
+          ['Asepsis basics', 'एसेप्सिस के मूल सिद्धांत', 'Asepsis',
+            'Asepsis prevents contamination of wounds, surgical fields, and sterile instruments by pathogenic microorganisms.',
+            ['Medical asepsis ("clean technique"): hand hygiene, gloves, reducing overall microbial load.', 'Surgical asepsis ("sterile technique"): complete elimination of microbes in operative fields and invasive procedures.', 'Hand hygiene (WHO 5 moments) is the single most effective step to prevent nosocomial infection.'],
+            'Remember: clean = reduce organisms; sterile = completely free of organisms.',
+            'मेडिकल एसेप्सिस (स्वच्छ तकनीक) रोगाणु घटाती है, जबकि सर्जिकल एसेप्सिस (स्टेराइल तकनीक) उन्हें पूरी तरह समाप्त रखती है।'],
+          ['Wound healing', 'घाव भरने की प्रक्रिया', 'Wound healing',
+            'Wound healing progresses through four overlapping biological phases to restore skin integrity and tensile strength.',
+            ['Hemostasis (minutes): vasoconstriction + platelet plug + fibrin clot.', 'Inflammation (days 1–4): neutrophils then macrophages clear debris.', 'Proliferation (days 4–21): granulation tissue, angiogenesis, collagen type III, epithelialization.', 'Remodeling (weeks–months): collagen type III replaced by stronger type I (reaches ~80% original strength).'],
+            'Key distinction: Primary intention (clean sutured edges) vs. Secondary intention (open wound healing by granulation).',
+            'घाव भरने के 4 चरण: रक्तस्राव रोकना (hemostasis), सूजन, प्रोलिफरेशन और रिमॉडलिंग।'],
+          ['Recognizing emergencies', 'आपात स्थितियों की पहचान', 'Medical emergency',
+            'Rapid structured assessment using the ABCDE framework keeps unstable patients alive while emergency teams mobilize.',
+            ['A — Airway (check obstruction, maintain cervical spine if trauma).', 'B — Breathing (respiratory rate, chest rise, oxygen saturation).', 'C — Circulation (pulse, capillary refill, blood pressure, external bleeding control).', 'D — Disability (AVPU/GCS consciousness, pupils, blood glucose).', 'E — Exposure (full inspection while preventing hypothermia).'],
+            'Always treat life-threatening issues found at each letter BEFORE moving to the next.',
+            'आपात स्थिति में ABCDE क्रम (वायुमार्ग, श्वसन, परिसंचरण, चेतना, पूर्ण जांच) का पालन करके तुरंत सहायता बुलाएँ।'],
+          ['First aid principles', 'प्राथमिक उपचार के सिद्धांत', 'First aid',
+            'First aid aims to preserve life, prevent worsening, and promote recovery until definitive professional care arrives.',
+            ['Severe bleeding: apply firm, direct pressure with a clean dressing and call emergency help.', 'Minor burns: cool under cool running water for 20 minutes—never apply ice, butter, or toothpaste.', 'Suspected fractures: immobilize in the position found without attempting forceful realignment.', 'Unresponsive, not breathing normally: start hands-only/full CPR immediately and apply an AED if available.'],
+            'Burns rule: 20 minutes of cool running water reduces tissue depth and pain significantly.',
+            'गंभीर रक्तस्राव पर सीधा दबाव डालें; जलने पर 20 मिनट ठंडा बहता पानी डालें; साँस न होने पर तुरंत CPR शुरू करें।'],
+          ['Surgical referral indications', 'शल्य चिकित्सा रेफरल के संकेत', 'Surgery',
+            'Prompt recognition of conditions requiring surgical consultation prevents perforation, necrosis, sepsis, and permanent disability.',
+            ['Acute abdomen with guarding/rigidity (possible appendicitis, perforation, bowel obstruction).', 'Deep/contaminated wounds, arterial bleeding, suspected tendon/nerve injury, or compartment syndrome (5 Ps).', 'Rapidly spreading cellulitis, fluctuant abscesses needing drainage, or strangulated hernias.'],
+            'Compartment syndrome warning: Pain out of proportion to exam is the earliest classic sign.',
+            'कठोर पेट (acute abdomen), गहरे/संक्रमित घाव, तेज रक्तस्राव या हर्नियेशन के लक्षणों में तुरंत सर्जिकल रेफरल आवश्यक है।']
+        ]
+      },
+      {
+        id: 'obg', cat: 3, hue: 205, icon: '🤰',
+        en: 'Obstetrics & Gynaecology', hi: 'प्रसूति और स्त्री रोग',
+        descEn: 'Learn reproductive health, pregnancy care and danger signs.',
+        descHi: 'प्रजनन स्वास्थ्य, गर्भावस्था देखभाल और मातृ खतरे के संकेत।',
+        topics: [
+          ['Reproductive anatomy', 'प्रजनन तंत्र की रचना', 'Human reproductive system',
+            'Understanding female pelvic anatomy and neuroendocrine control underpins obstetrics, contraception, and gynecologic care.',
+            ['Internal organs: ovaries (gametogenesis + estrogen/progesterone), fallopian tubes (site of fertilization in ampulla), uterus (endometrium, myometrium, perimetrium), cervix, vagina.', 'Uterine support: pelvic floor muscles plus cardinal, uterosacral, and round ligaments.', 'Male anatomy overview: testes (spermatogenesis + testosterone), epididymis, vas deferens, prostate, urethra.'],
+            'Fertilization normally takes place in the ampulla of the fallopian tube.',
+            'अंडाशय, फैलोपियन ट्यूब (जहाँ निषेचन होता है), गर्भाशय और गर्भाशय ग्रीवा महिला प्रजनन तंत्र के मुख्य अंग हैं।'],
+          ['Pregnancy physiology', 'गर्भावस्था का शरीर क्रिया विज्ञान', 'Pregnancy',
+            'Normal pregnancy lasts ~40 weeks (~280 days from LMP) and drives coordinated cardiovascular, hematologic, respiratory, and endocrine adaptations to support both mother and fetus.',
+            ['Cardiac output increases ~30–50%; plasma volume expands more than RBC mass causing mild physiologic anemia.', 'hCG maintains the corpus luteum in early pregnancy; later the placenta produces estrogen, progesterone, and hPL.', 'Naegele’s Rule for EDD: LMP + 9 months + 7 days (assuming regular 28-day cycle).'],
+            'Exam calculation: Estimate EDD with Naegele’s Rule and memorize the 3 trimesters (1–12, 13–26, 27–40 weeks).',
+            'सामान्य गर्भावस्था ~40 सप्ताह की होती है। नेगेली के नियम (LMP + 9 माह + 7 दिन) से संभावित प्रसव तिथि निकाली जाती है।'],
+          ['Antenatal care concepts', 'प्रसवपूर्व देखभाल (ANC)', 'Prenatal care',
+            'Structured antenatal visits monitor maternal and fetal wellbeing, prevent complications, and prepare safely for institutional delivery.',
+            ['Routine checks: blood pressure, weight, fundal height, fetal heart rate, hemoglobin, blood group/Rh, glucose screening, urine protein.', 'Key supplements: folic acid (prevents neural tube defects), iron, and calcium per guidelines.', 'Immunization: Td/Tdap as scheduled; counseling on nutrition, warning signs, and birth preparedness.'],
+            'Start folic acid before conception (ideally 400 mcg/day) to sharply cut neural tube defect risk.',
+            'प्रसवपूर्व देखभाल में BP, हीमोग्लोबिन, शुगर, भ्रूण की धड़कन की नियमित जांच और फोलिक एसिड/आयरन/कैल्शियम सप्लीमेंट शामिल हैं।'],
+          ['Maternal danger signs', 'मातृ खतरे के संकेत', 'Complications of pregnancy',
+            'Recognizing obstetric danger signs immediately triggers urgent hospital transfer to prevent maternal and neonatal mortality.',
+            ['Vaginal bleeding at any stage (ectopic, placenta previa, placental abruption, postpartum hemorrhage).', 'Severe headache, blurred vision, epigastric pain, or convulsions (preeclampsia/eclampsia).', 'High fever, foul-smelling discharge, absent/reduced fetal movements, premature rupture of membranes, or severe abdominal pain.'],
+            'Remember: Postpartum hemorrhage (PPH) is the leading preventable cause of maternal mortality worldwide.',
+            'योनि से रक्तस्राव, तेज सिरदर्द/धुँधला दिखना, दौरे (एक्लेम्पसिया), तेज बुखार या भ्रूण की हलचल कम होने पर तुरंत अस्पताल रेफर करें।'],
+          ['Menstrual health', 'मासिक धर्म स्वास्थ्य', 'Menstrual cycle',
+            'The typical menstrual cycle lasts 21–35 days (average 28 days), orchestrated by the hypothalamic-pituitary-ovarian (HPO) axis across follicular, ovulatory, and luteal phases.',
+            ['FSH drives follicular maturation; rising estrogen triggers the LH surge causing ovulation (~day 14).', 'Corpus luteum secretes progesterone to maintain the secretory endometrium for potential implantation.', 'Common abnormal patterns: dysmenorrhea, heavy menstrual bleeding, amenorrhea, PCOS—evaluate for iron deficiency and endocrine causes.'],
+            'Key exam fact: The luteal phase is relatively fixed at ~14 days; cycle-length variation usually occurs in the follicular phase.',
+            'सामान्य मासिक धर्म चक्र 21–35 दिनों का होता है और FSH, एस्ट्रोजन, LH तथा प्रोजेस्टेरोन के संतुलन से चलता है।']
+        ]
+      },
+      {
+        id: 'community', cat: 3, hue: 205, icon: '🌍',
+        en: 'Community Medicine', hi: 'सामुदायिक चिकित्सा',
+        descEn: 'Learn epidemiology, public health surveillance and prevention.',
+        descHi: 'महामारी विज्ञान, जन-स्वास्थ्य निगरानी और रोकथाम।',
+        topics: [
+          ['Epidemiology', 'महामारी विज्ञान (एपिडेमियोलॉजी)', 'Epidemiology',
+            'Epidemiology studies the distribution and determinants of health-related states in populations to guide disease control and policy.',
+            ['Epidemiological triad: Agent, Host, Environment.', 'Incidence = new cases over a time period; Prevalence = total existing cases (new + old) at a point/period.', 'Study designs: cross-sectional, case-control (Odds Ratio), cohort (Relative Risk), randomized controlled trial.'],
+            'Quick formula: Prevalence ≈ Incidence × Mean Duration (in steady state).',
+            'इंसिडेंस नए मामलों की दर है, जबकि प्रीवलेंस किसी समय पर मौजूद कुल (नए + पुराने) मामलों का अनुपात है।'],
+          ['Public health surveillance', 'जन-स्वास्थ्य निगरानी', 'Public health surveillance',
+            'Surveillance is the ongoing, systematic collection, analysis, interpretation, and dissemination of health data for timely public health action.',
+            ['Passive surveillance (routine clinic reporting), Active surveillance (proactive field visits), Sentinel surveillance (targeted representative sites).', 'Enables early outbreak detection, tracking immunization coverage, and evaluating intervention impact.', 'Core principle: "Data for action."'],
+            'Recognize India’s IDSP (Integrated Disease Surveillance Programme) as a practical national example.',
+            'सक्रिय, निष्क्रिय और सेंटिनल निगरानी के माध्यम से प्रकोपों की जल्दी पहचान और समय पर रोकथाम की जाती है।'],
+          ['Vaccination', 'टीकाकरण कार्यक्रम', 'Vaccination',
+            'Mass immunization is one of the highest-impact public health interventions, eradicating smallpox and drastically reducing polio, measles, tetanus, and hepatitis B.',
+            ['India’s Universal Immunization Programme (UIP) covers major childhood vaccine-preventable diseases free of cost.', 'Levels of prevention: Primordial, Primary (vaccination), Secondary (early screening), Tertiary (rehabilitation).', 'Track Adverse Events Following Immunization (AEFI) transparently to maintain public trust.'],
+            'Vaccination is classic Primary Prevention (specific protection).',
+            'टीकाकरण प्राथमिक रोकथाम (Primary Prevention) का सबसे प्रभावी उपाय है जो शिशु मृत्यु दर और संक्रामक रोगों को घटाता है।'],
+          ['Nutrition and sanitation', 'पोषण और स्वच्छता', 'Sanitation',
+            'Safe drinking water, proper waste disposal, and balanced nutrition prevent a massive burden of diarrheal disease, stunting, and vector-borne illness.',
+            ['WASH pillars: Water safety, Sanitation, and Hygiene (handwashing with soap).', 'Balanced diet addresses protein-energy malnutrition (kwashiorkor vs. marasmus) and micronutrient deficiencies.', 'Vector control: eliminate stagnant water, use insecticide-treated nets, and improve solid-waste management.'],
+            'Contrast Kwashiorkor (protein deficiency, edema present) vs. Marasmus (total calorie deficiency, severe wasting, no edema).',
+            'स्वच्छ पेयजल, शौचालय, साबुन से हाथ धोना (WASH) और संतुलित पोषण दस्त व कुपोषण को रोकने की नींव हैं।'],
+          ['Health education', 'स्वास्थ्य शिक्षा', 'Health education',
+            'Health education empowers individuals and communities with accurate, culturally respectful knowledge to adopt protective behaviors and seek timely care.',
+            ['Principles: credibility, interest, participation, motivation, comprehension, reinforcement.', 'Uses interpersonal counseling, group sessions, schools, and mass/digital media.', 'Avoid fear-mongering; focus on clear, actionable steps that respect local language and context.'],
+            'Effective health communication combines information + motivation + skill-building.',
+            'स्वास्थ्य शिक्षा सरल भाषा और सामुदायिक भागीदारी के साथ लोगों को सही स्वास्थ्य आदतें अपनाने के लिए सक्षम बनाती है।']
+        ]
+      },
+      {
+        id: 'psych', cat: 3, hue: 205, icon: '🧠',
+        en: 'Psychology & Psychiatry', hi: 'मनोविज्ञान और मनोचिकित्सा',
+        descEn: 'Explore behavior, stress coping and mental health awareness.',
+        descHi: 'व्यवहार, तनाव प्रबंधन और मानसिक स्वास्थ्य जागरूकता।',
+        topics: [
+          ['Learning and memory', 'सीखना और स्मृति', 'Learning',
+            'Learning creates lasting changes in behavior or knowledge through experience, while memory encodes, stores, and retrieves that information across distinct time scales.',
+            ['Conditioning: Classical (Pavlov — stimulus association) vs. Operant (Skinner — rewards and consequences).', 'Memory stages: Sensory → Working/Short-term → Long-term (explicit/declarative vs. implicit/procedural).', 'Spaced repetition, active recall, and adequate sleep strongly enhance long-term retention.'],
+            'Study hack: Active recall + spaced repetition beats passive rereading every time.',
+            'सीखना अनुभव से व्यवहार में परिवर्तन है। सक्रिय स्मरण (active recall) और अच्छी नींद दीर्घकालिक स्मृति को मजबूत करते हैं।'],
+          ['Stress and coping', 'तनाव और सामना करना (कोपिंग)', 'Coping',
+            'Stress activates the sympathetic nervous system and HPA axis (cortisol); chronic unmanaged stress impairs sleep, mood, immunity, and cardiovascular health.',
+            ['Problem-focused coping (addressing the stressor directly) vs. Emotion-focused coping (regulating emotional response).', 'Healthy strategies: physical activity, structured sleep, breathing/mindfulness, social support, time boundaries.', 'Maladaptive coping: avoidance, substance misuse, social withdrawal.'],
+            'Yerkes-Dodson Law: moderate arousal optimizes performance, while too little or overwhelming stress lowers it.',
+            'समस्या-केंद्रित और भावना-केंद्रित कोपिंग, नियमित नींद और सामाजिक सहयोग दीर्घकालिक तनाव के प्रभाव को घटाते हैं।'],
+          ['Mental health assessment basics', 'मानसिक स्वास्थ्य मूल्यांकन', 'Mental status examination',
+            'The Mental Status Examination (MSE) is the structured psychiatric equivalent of the physical exam, documenting current mental functioning objectively.',
+            ['Key domains: Appearance & Behavior, Speech, Mood (patient-reported) vs. Affect (observed), Thought process & content, Perception, Cognition, Insight & Judgment.', 'Screen compassionately and directly for safety risks, sleep, appetite, and functional impairment.', 'Separate non-judgmental observation from interpretation.'],
+            'High-yield distinction: Mood = "weather reported by the patient"; Affect = "observed emotional expression during the interview".',
+            'MSE में दिखावट, वाणी, मूड, अफेक्ट, विचार प्रक्रिया, अनुभूति और अंतर्दृष्टि (insight) का व्यवस्थित मूल्यांकन किया जाता है।'],
+          ['Common mental health conditions', 'सामान्य मानसिक स्वास्थ्य स्थितियाँ', 'Mental disorder',
+            'Mental health conditions are real, treatable medical conditions involving biological, psychological, and social factors.',
+            ['Major Depressive Disorder: ≥2 weeks of depressed mood or anhedonia plus sleep/appetite/energy/concentration changes.', 'Anxiety Disorders (GAD, panic, phobias): excessive persistent worry accompanied by autonomic symptoms.', 'Severe disorders (bipolar, schizophrenia): require specialized psychiatric assessment and structured long-term care.'],
+            'Use the biopsychosocial model (biological + psychological + social) to understand mental illness holistically.',
+            'अवसाद, चिंता विकार और गंभीर मानसिक स्थितियाँ उपचार योग्य हैं—इन्हें जैव-मनो-सामाजिक दृष्टिकोण से समझा जाता है।'],
+          ['Support and professional referral', 'सहयोग और विशेषज्ञ रेफरल', 'Mental health professional',
+            'Supporting someone in distress starts with empathetic listening, reducing stigma, and connecting them with qualified mental health professionals (psychiatrists, clinical psychologists).',
+            ['Urgent escalation signs: expressed suicidal thoughts/plans, severe psychosis, inability to care for basic needs, acute agitation.', 'Effective evidence-based care includes structured psychotherapies (e.g., CBT) and, when indicated, prescribed medication.', 'In India, Tele-MANAS (14416 / 1-800-891-4416) offers 24×7 free mental health support and referral.'],
+            'Never promise to keep safety risks (such as active suicidal intent) a secret—connect urgently with trusted support and crisis care.',
+            'मानसिक संकट में सहानुभूतिपूर्वक सुनें, कलंक (stigma) घटाएँ और आवश्यकता पड़ने पर मनोचिकित्सक या हेल्पलाइन (Tele-MANAS: 14416) से जोड़ें।']
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // STATE MANAGEMENT (Per-Visitor Accounts + Notes + Doubts + UI prefs)
+    // =========================================================================
+    const STORE_KEYS = {
+      users: 'veerseem_v2_users',
+      session: 'veerseem_v2_session',
+      notesPrefix: 'veerseem_v2_notes_',
+      doubtsPrefix: 'veerseem_v2_doubts_',
+      lastTopicPrefix: 'veerseem_v2_last_',
+      theme: 'veerseem_v2_theme',
+      lang: 'veerseem_v2_lang',
+      aiKey: 'veerseem_v2_gemini_key',
+      aiModel: 'veerseem_v2_gemini_model'
+    };
+
+    const state = {
+      lang: safeGet(STORE_KEYS.lang, 'en'),
+      theme: safeGet(STORE_KEYS.theme, 'dark'),
+      category: 'all',
+      query: '',
+      currentUser: null,
+      notes: [],
+      doubts: [],
+      activeSubjectIdx: null,
+      activeTopicIdx: 0,
+      readerTab: 'study', // study | notes | doubts | wiki
+      hubTab: 'notes',    // notes | doubts | backup
+      authTab: 'signin',  // signin | signup | accounts
+      wikiCache: {},
+      aiHistory: [],
+      aiSending: false
+    };
+
+    // Load initial users & restore session if visitor returns
+    function getAllUsers() { return safeJSON(STORE_KEYS.users, []); }
+    function saveAllUsers(list) { safeSet(STORE_KEYS.users, JSON.stringify(list)); }
+
+    function storageKeyFor(prefix, userId) {
+      return prefix + (userId || 'guest');
+    }
+
+    function loadVisitorData() {
+      const uid = state.currentUser ? state.currentUser.id : 'guest';
+      state.notes = safeJSON(storageKeyFor(STORE_KEYS.notesPrefix, uid), []);
+      state.doubts = safeJSON(storageKeyFor(STORE_KEYS.doubtsPrefix, uid), []);
+    }
+
+    function saveVisitorNotes() {
+      const uid = state.currentUser ? state.currentUser.id : 'guest';
+      safeSet(storageKeyFor(STORE_KEYS.notesPrefix, uid), JSON.stringify(state.notes));
+      updateWorkspaceUI();
+    }
+
+    function saveVisitorDoubts() {
+      const uid = state.currentUser ? state.currentUser.id : 'guest';
+      safeSet(storageKeyFor(STORE_KEYS.doubtsPrefix, uid), JSON.stringify(state.doubts));
+      updateWorkspaceUI();
+    }
+
+    function saveLastVisited(sIdx, tIdx) {
+      const uid = state.currentUser ? state.currentUser.id : 'guest';
+      safeSet(storageKeyFor(STORE_KEYS.lastTopicPrefix, uid), JSON.stringify({ sIdx, tIdx, ts: Date.now() }));
+      updateLastVisitedHint();
+    }
+
+    function getLastVisited() {
+      const uid = state.currentUser ? state.currentUser.id : 'guest';
+      return safeJSON(storageKeyFor(STORE_KEYS.lastTopicPrefix, uid), null);
+    }
+
+    function restoreSession() {
+      const sid = safeGet(STORE_KEYS.session, null);
+      if (sid) {
+        const found = getAllUsers().find(u => u.id === sid);
+        if (found) state.currentUser = found;
+      }
+      loadVisitorData();
+    }
+
+    // =========================================================================
+    // TOAST NOTIFICATION
+    // =========================================================================
+    function showToast(msg) {
+      const wrap = document.getElementById('toastWrap');
+      const el = document.createElement('div');
+      el.className = 'toast';
+      el.textContent = msg;
+      wrap.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(8px)';
+        el.style.transition = 'all 0.25s ease';
+        setTimeout(() => el.remove(), 260);
+      }, 2800);
+    }
+
+    // =========================================================================
+    // UI TRANSLATIONS
+    // =========================================================================
+    function t(en, hi) { return state.lang === 'hi' ? hi : en; }
+
+    function applyTheme() {
+      document.body.classList.toggle('light', state.theme === 'light');
+      const btn = document.getElementById('themeBtn');
+      btn.innerHTML = state.theme === 'light' ? ICONS.moon : ICONS.sun;
+      btn.title = state.theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode';
+    }
+
+    function applyStaticText() {
+      document.documentElement.lang = state.lang;
+      document.getElementById('langBtn').textContent = state.lang === 'hi' ? 'English' : 'हिंदी';
+      document.getElementById('brandSub').textContent = t('BHMS Study Hub', 'BHMS अध्ययन केंद्र');
+      document.getElementById('lblAI').textContent = t('Google AI', 'Google AI');
+      document.getElementById('lblHub').textContent = t('Notes & Doubts', 'नोट्स और डाउट्स');
+      document.getElementById('heroEyebrow').textContent = t('14 BHMS Subjects · 70 Detailed Topics', '14 BHMS विषय · 70 विस्तृत टॉपिक');
+      document.getElementById('heroTitle').innerHTML = t(
+        'Your future in <span class="accent-text">BHMS learning</span>.',
+        'BHMS अध्ययन का <span class="accent-text">आपका आधुनिक केंद्र</span>।'
+      );
+      document.getElementById('heroIntro').textContent = t(
+        'Deep explanations, bilingual Hindi & English notes, live Google AI help, and your own personal saved notes and doubts whenever you return.',
+        'गहन व्याख्या, हिंदी व अंग्रेजी नोट्स, Google AI सहायता और हर विज़िटर के लिए अपने सहेजे गए नोट्स व डाउट्स।'
+      );
+      document.getElementById('lblHeroAI').textContent = t('Ask Google AI Tutor', 'Google AI से पूछें');
+      document.getElementById('lblHeroNotes').textContent = t('Open My Notes & Doubts', 'मेरे नोट्स और डाउट्स');
+      document.getElementById('lblStatNotes').textContent = t('Saved Notes', 'सहेजे नोट्स');
+      document.getElementById('lblStatDoubts').textContent = t('Saved Doubts', 'सहेजे डाउट्स');
+      document.getElementById('hubNewNoteBtn').textContent = t('+ New Note', '+ नया नोट');
+      document.getElementById('hubNewDoubtBtn').textContent = t('+ Add Doubt', '+ नया डाउट');
+      document.getElementById('searchInput').placeholder = t('Search 14 subjects or 70 topics...', '14 विषय या 70 टॉपिक खोजें...');
+      document.getElementById('disclaimerText').textContent = t(
+        'Educational content only. Homeopathic treatment claims are not established as effective by reliable scientific evidence. Do not use this site for diagnosis or treatment decisions. Consult a qualified healthcare professional.',
+        'केवल शैक्षिक सामग्री। होम्योपैथिक उपचार दावे विश्वसनीय वैज्ञानिक साक्ष्य द्वारा प्रभावी प्रमाणित नहीं हैं। निदान या उपचार निर्णय के लिए इस साइट का उपयोग न करें। योग्य चिकित्सक से परामर्श लें।'
+      );
+      updateWorkspaceUI();
+      updateLastVisitedHint();
+    }
+
+    function updateWorkspaceUI() {
+      const nCount = state.notes.length;
+      const dCount = state.doubts.length;
+      document.getElementById('navTotalBadge').textContent = nCount + dCount;
+      document.getElementById('statNotesCount').textContent = nCount;
+      document.getElementById('statDoubtsCount').textContent = dCount;
+
+      const u = state.currentUser;
+      const navAvatar = document.getElementById('navAvatar');
+      const hubAvatar = document.getElementById('hubAvatar');
+      if (u) {
+        const init = (u.name || 'U').trim().charAt(0).toUpperCase();
+        navAvatar.textContent = init;
+        navAvatar.style.background = u.color || '#ffb547';
+        document.getElementById('navUserName').textContent = u.name;
+        hubAvatar.textContent = init;
+        hubAvatar.style.background = u.color || '#ffb547';
+        document.getElementById('hubUserName').textContent = u.name;
+        document.getElementById('hubUserSub').textContent = u.email;
+        document.getElementById('hubAuthBtn').textContent = t('Account', 'खाता');
+        document.getElementById('hubPrivacyHint').textContent = t(
+          'Signed in privately on this browser. Your notes and doubts load automatically whenever you return.',
+          'आप इस ब्राउज़र में लॉग इन हैं। अगली बार आने पर आपके नोट्स और डाउट्स स्वतः खुल जाएँगे।'
+        );
+      } else {
+        navAvatar.textContent = '?';
+        navAvatar.style.background = 'var(--acc)';
+        document.getElementById('navUserName').textContent = t('Sign in', 'साइन इन');
+        hubAvatar.textContent = 'G';
+        hubAvatar.style.background = 'var(--acc)';
+        document.getElementById('hubUserName').textContent = t('Guest Visitor', 'अतिथि विज़िटर');
+        document.getElementById('hubUserSub').textContent = t('Sign in for personal saved space', 'अपने पर्सनल स्पेस के लिए साइन इन करें');
+        document.getElementById('hubAuthBtn').textContent = t('Sign in', 'साइन इन');
+        document.getElementById('hubPrivacyHint').textContent = t(
+          'Every visitor gets a separate saved space stored in this browser so your notes and doubts stay ready when you come back.',
+          'हर विज़िटर को अलग स्पेस मिलता है ताकि दोबारा आने पर आपके नोट्स और डाउट्स सुरक्षित रहें।'
+        );
+      }
+    }
+
+    function updateLastVisitedHint() {
+      const hint = document.getElementById('lastVisitedHint');
+      const lv = getLastVisited();
+      if (!lv || !SUBJECTS[lv.sIdx] || !SUBJECTS[lv.sIdx].topics[lv.tIdx]) {
+        hint.innerHTML = '';
+        return;
+      }
+      const subj = SUBJECTS[lv.sIdx];
+      const top = subj.topics[lv.tIdx];
+      const name = t(top[0], top[1]);
+      hint.innerHTML = `<button class="btn btn-ghost btn-sm" id="resumeLastBtn" type="button">${t('Resume:', 'जारी रखें:')} ${esc(name)} ${ICONS.arrow}</button>`;
+      document.getElementById('resumeLastBtn').addEventListener('click', () => openSubject(lv.sIdx, lv.tIdx));
+    }
+
+    // =========================================================================
+    // RENDER CHIPS & SUBJECT GRID
+    // =========================================================================
+    function renderChips() {
+      const bar = document.getElementById('chipBar');
+      bar.innerHTML = CATEGORIES.map(c => `
+        <button class="chip ${state.category === c.id ? 'active' : ''}" data-cat="${c.id}" type="button">
+          ${c.id !== 'all' ? `<span class="chip-dot" style="background:hsl(${c.hue} 78% 60%)"></span>` : ''}
+          ${esc(t(c.en, c.hi))}
+        </button>
+      `).join('');
+      bar.querySelectorAll('.chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.category = btn.dataset.cat;
+          renderChips();
+          renderGrid();
+        });
+      });
+    }
+
+    function renderGrid() {
+      const grid = document.getElementById('subjectGrid');
+      const q = state.query.trim().toLowerCase();
+      let matchedTopics = 0;
+
+      const filtered = SUBJECTS.map((s, idx) => ({ s, idx })).filter(({ s }) => {
+        if (state.category !== 'all' && String(s.cat) !== state.category) return false;
+        if (!q) return true;
+        const inSubj = s.en.toLowerCase().includes(q) || s.hi.toLowerCase().includes(q) ||
+          s.descEn.toLowerCase().includes(q) || s.descHi.toLowerCase().includes(q);
+        const inTopics = s.topics.some(tp =>
+          tp[0].toLowerCase().includes(q) || tp[1].toLowerCase().includes(q) || tp[3].toLowerCase().includes(q)
+        );
+        return inSubj || inTopics;
+      });
+
+      filtered.forEach(({ s }) => { matchedTopics += s.topics.length; });
+      document.getElementById('resultsCount').textContent = t(
+        `Showing ${filtered.length} subject${filtered.length === 1 ? '' : 's'} · ${matchedTopics} detailed topics`,
+        `${filtered.length} विषय · ${matchedTopics} विस्तृत टॉपिक दिख रहे हैं`
+      );
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="empty-state"><h3>${t('No matching subjects found', 'कोई मेल खाता विषय नहीं मिला')}</h3><p>${t('Try another keyword like Anatomy, Organon, Immunity, or Consent.', 'कृपया कोई अन्य शब्द खोजें जैसे Anatomy, Organon या Immunity।')}</p></div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(({ s, idx }, order) => {
+        const catObj = CATEGORIES.find(c => c.id === String(s.cat));
+        const subjNotes = state.notes.filter(n => n.subjectId === s.id).length;
+        const subjDoubts = state.doubts.filter(d => d.subjectId === s.id).length;
+        const delay = Math.min(order * 40, 360);
+        return `
+          <button class="card" style="--h:${s.hue}; animation-delay:${delay}ms" data-subj="${idx}" type="button">
+            <div class="card-top">
+              <div class="card-ico">${s.icon}</div>
+              <span class="card-cat">${esc(t(catObj.en, catObj.hi))}</span>
+            </div>
+            <h3>${esc(t(s.en, s.hi))}</h3>
+            <p>${esc(t(s.descEn, s.descHi))}</p>
+            <div class="card-topics-preview">
+              ${s.topics.slice(0, 3).map(tp => `<span class="mini-pill">${esc(t(tp[0], tp[1]))}</span>`).join('')}
+              <span class="mini-pill">+${s.topics.length - 3} ${t('more', 'और')}</span>
+            </div>
+            <div class="card-foot">
+              <div class="card-meta-badges">
+                ${subjNotes ? `<span>${ICONS.note} ${subjNotes}</span>` : ''}
+                ${subjDoubts ? `<span>${ICONS.help} ${subjDoubts}</span>` : ''}
+                ${!subjNotes && !subjDoubts ? `<span>5 ${t('detailed topics', 'विस्तृत टॉपिक')}</span>` : ''}
+              </div>
+              <span class="card-arrow">${t('Open', 'खोलें')} ${ICONS.arrow}</span>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('.card').forEach(card => {
+        card.addEventListener('click', () => openSubject(Number(card.dataset.subj), 0));
+        card.addEventListener('pointermove', e => {
+          const r = card.getBoundingClientRect();
+          card.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100) + '%');
+          card.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100) + '%');
+        });
+      });
+    }
+
+    // =========================================================================
+    // MODAL HELPERS
+    // =========================================================================
+    function openModal(id) {
+      const el = document.getElementById(id);
+      el.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      el.classList.remove('open');
+      const anyOpen = document.querySelectorAll('.modal-backdrop.open').length > 0;
+      if (!anyOpen) document.body.style.overflow = '';
+    }
+
+    // =========================================================================
+    // TOPIC READER (NO "topics covered" system; renamed openSubject so it never shadows window.open)
+    // =========================================================================
+    function openSubject(sIdx, tIdx = 0) {
+      state.activeSubjectIdx = sIdx;
+      state.activeTopicIdx = tIdx;
+      state.readerTab = 'study';
+      const subj = SUBJECTS[sIdx];
+      document.getElementById('readerIcon').textContent = subj.icon;
+      document.getElementById('readerTitle').textContent = t(subj.en, subj.hi);
+      renderReaderSidebar();
+      renderReaderContent();
+      saveLastVisited(sIdx, tIdx);
+      openModal('readerModal');
+      updateAIContextLabel();
+    }
+
+    function renderReaderSidebar() {
+      const subj = SUBJECTS[state.activeSubjectIdx];
+      const nav = document.getElementById('topicSidebar');
+      nav.innerHTML = `<div class="topic-sidebar-label">${t('Topics in this subject', 'इस विषय के टॉपिक')}</div>` +
+        subj.topics.map((tp, j) => `
+          <button class="topic-btn ${j === state.activeTopicIdx ? 'active' : ''}" data-topic="${j}" type="button">
+            <span class="topic-num">${j + 1}</span>
+            <span>${esc(t(tp[0], tp[1]))}</span>
+          </button>
+        `).join('');
+      nav.querySelectorAll('.topic-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.activeTopicIdx = Number(btn.dataset.topic);
+          renderReaderSidebar();
+          renderReaderContent();
+          saveLastVisited(state.activeSubjectIdx, state.activeTopicIdx);
+          updateAIContextLabel();
+        });
+      });
+    }
+
+    function renderReaderContent() {
+      const subj = SUBJECTS[state.activeSubjectIdx];
+      const tp = subj.topics[state.activeTopicIdx];
+      const [enTitle, hiTitle, wikiTitle, overview, keyPoints, examTakeaway, hiSummary, editorialNote] = tp;
+      const pane = document.getElementById('lessonPane');
+      const topicNotes = state.notes.filter(n => n.subjectId === subj.id && n.topicIdx === state.activeTopicIdx);
+      const topicDoubts = state.doubts.filter(d => d.subjectId === subj.id && d.topicIdx === state.activeTopicIdx);
+
+      const headerHTML = `
+        <div class="lesson-anim">
+          <div class="lesson-header-row">
+            <h3>${esc(t(enTitle, hiTitle))}</h3>
+            <button class="btn btn-ai btn-sm" id="lessonAskAI" type="button">
+              ${ICONS.sparkles} ${t('Ask Google AI', 'Google AI से पूछें')}
+            </button>
+          </div>
+          ${editorialNote ? `<div class="editorial-note"><strong>${t('Historical & Evidence Context:', 'ऐतिहासिक व साक्ष्य संदर्भ:')}</strong> ${esc(editorialNote)}</div>` : ''}
+          <div class="reader-tabs" role="tablist">
+            <button class="reader-tab ${state.readerTab === 'study' ? 'active' : ''}" data-rtab="study" type="button">${ICONS.book} ${t('Detailed Study', 'विस्तृत अध्ययन')}</button>
+            <button class="reader-tab ${state.readerTab === 'notes' ? 'active' : ''}" data-rtab="notes" type="button">${ICONS.note} ${t('My Notes', 'मेरे नोट्स')} (${topicNotes.length})</button>
+            <button class="reader-tab ${state.readerTab === 'doubts' ? 'active' : ''}" data-rtab="doubts" type="button">${ICONS.help} ${t('My Doubts', 'मेरे डाउट्स')} (${topicDoubts.length})</button>
+            <button class="reader-tab ${state.readerTab === 'wiki' ? 'active' : ''}" data-rtab="wiki" type="button">${ICONS.ext} ${t('Wikipedia Ref', 'विकिपीडिया')}</button>
+          </div>
+          <div id="readerTabBody"></div>
+          <div class="lesson-actions">
+            <button class="btn btn-primary btn-sm" id="nextTopicBtn" type="button">${t('Next Topic', 'अगला टॉपिक')} ${ICONS.arrow}</button>
+            <a class="btn btn-sm" href="https://pubmed.ncbi.nlm.nih.gov/?term=${encodeURIComponent(enTitle)}" target="_blank" rel="noopener">PubMed ${ICONS.ext}</a>
+            <a class="btn btn-sm" href="https://www.google.com/search?q=${encodeURIComponent('BHMS ' + enTitle)}" target="_blank" rel="noopener">Google ${ICONS.ext}</a>
+            <a class="btn btn-sm" href="https://www.youtube.com/results?search_query=${encodeURIComponent('BHMS ' + enTitle)}" target="_blank" rel="noopener">YouTube ${ICONS.ext}</a>
+          </div>
+        </div>
+      `;
+
+      pane.innerHTML = headerHTML;
+
+      pane.querySelector('#lessonAskAI').addEventListener('click', () => {
+        openAIDrawer();
+        document.getElementById('aiInput').value = t(
+          `Explain "${enTitle}" from ${subj.en} clearly with examples.`,
+          `${subj.hi} के टॉपिक "${hiTitle}" को सरल भाषा में उदाहरण सहित समझाएँ।`
+        );
+        document.getElementById('aiInput').focus();
+      });
+
+      pane.querySelector('#nextTopicBtn').addEventListener('click', () => {
+        state.activeTopicIdx = (state.activeTopicIdx + 1) % subj.topics.length;
+        renderReaderSidebar();
+        renderReaderContent();
+        saveLastVisited(state.activeSubjectIdx, state.activeTopicIdx);
+        updateAIContextLabel();
+      });
+
+      pane.querySelectorAll('.reader-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+          state.readerTab = tab.dataset.rtab;
+          renderReaderContent();
+        });
+      });
+
+      const body = pane.querySelector('#readerTabBody');
+      if (state.readerTab === 'study') {
+        body.innerHTML = `
+          <div class="study-block">
+            <h4>${ICONS.book} ${t('Overview & Concept', 'मुख्य अवधारणा')}</h4>
+            <p>${esc(overview)}</p>
+          </div>
+          <div class="study-block">
+            <h4>${ICONS.sparkles} ${t('Core Points to Master', 'मुख्य बिंदु')}</h4>
+            <ul>${keyPoints.map(p => `<li>${esc(p)}</li>`).join('')}</ul>
+          </div>
+          <div class="study-block">
+            <h4>${ICONS.check} ${t('Exam & Clinical Takeaway', 'परीक्षा व क्लिनिकल सार')}</h4>
+            <p><strong>${esc(examTakeaway)}</strong></p>
+          </div>
+          <div class="study-block">
+            <h4>${t('Hindi Quick Revision (हिंदी सारांश)', 'त्वरित पुनरावृत्ति (हिंदी सारांश)')}</h4>
+            <p>${esc(hiSummary)}</p>
+          </div>
+        `;
+      } else if (state.readerTab === 'notes') {
+        body.innerHTML = `
+          <div class="study-block">
+            <h4>${ICONS.note} ${t('Save a personal note for this topic', 'इस टॉपिक के लिए अपना नोट सहेजें')}</h4>
+            ${!state.currentUser ? `<p style="font-size:0.86rem; color:var(--acc); margin-bottom:10px;">${t('Tip: Sign in so your notes are linked to your personal visitor account.', 'टिप: अपने पर्सनल खाते से नोट्स जोड़ने के लिए साइन इन करें।')}</p>` : ''}
+            <div class="form-field">
+              <textarea id="quickNoteInput" placeholder="${t('Write your summary, mnemonic, or textbook page reference...', 'अपना सारांश, ट्रिक या किताब का पेज नंबर लिखें...')}"></textarea>
+            </div>
+            <button class="btn btn-primary btn-sm" id="saveQuickNoteBtn" type="button">${t('Save Note', 'नोट सहेजें')}</button>
+          </div>
+          <div id="topicNotesList">
+            ${topicNotes.length ? topicNotes.map(n => `
+              <div class="saved-item">
+                <div class="saved-item-meta"><span>${formatDate(n.createdAt)}</span></div>
+                <p class="saved-item-body">${esc(n.text)}</p>
+                <button class="btn btn-danger btn-sm" data-del-note="${esc(n.id)}" type="button">${ICONS.trash} ${t('Delete', 'हटाएँ')}</button>
+              </div>
+            `).join('') : `<p style="color:var(--mut);">${t('No notes saved for this topic yet.', 'इस टॉपिक के लिए अभी कोई नोट नहीं है।')}</p>`}
+          </div>
+        `;
+        body.querySelector('#saveQuickNoteBtn').addEventListener('click', () => {
+          const val = body.querySelector('#quickNoteInput').value.trim();
+          if (!val) { showToast(t('Please write a note first.', 'पहले नोट लिखें।')); return; }
+          state.notes.unshift({
+            id: 'n_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+            subjectId: subj.id,
+            subjectName: subj.en,
+            topicIdx: state.activeTopicIdx,
+            topicTitle: enTitle,
+            text: val,
+            createdAt: Date.now()
+          });
+          saveVisitorNotes();
+          renderGrid();
+          renderReaderContent();
+          showToast(t('Note saved!', 'नोट सहेजा गया!'));
+        });
+        body.querySelectorAll('[data-del-note]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.notes = state.notes.filter(n => n.id !== btn.dataset.delNote);
+            saveVisitorNotes();
+            renderGrid();
+            renderReaderContent();
+            showToast(t('Note deleted.', 'नोट हटाया गया।'));
+          });
+        });
+      } else if (state.readerTab === 'doubts') {
+        body.innerHTML = `
+          <div class="study-block">
+            <h4>${ICONS.help} ${t('Save a doubt or question on this topic', 'इस टॉपिक पर अपना डाउट लिखें')}</h4>
+            <div class="form-field">
+              <textarea id="quickDoubtInput" placeholder="${t('What is confusing you? Save your doubt here or ask Google AI...', 'क्या समझ नहीं आया? यहाँ लिखें या Google AI से हल पाएँ...')}"></textarea>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn btn-primary btn-sm" id="saveQuickDoubtBtn" type="button">${t('Save Doubt', 'डाउट सहेजें')}</button>
+              <button class="btn btn-ai btn-sm" id="solveDoubtAIBtn" type="button">${ICONS.sparkles} ${t('Save & Ask Google AI', 'सहेजें और Google AI से पूछें')}</button>
+            </div>
+          </div>
+          <div id="topicDoubtsList">
+            ${topicDoubts.length ? topicDoubts.map(d => renderDoubtCard(d)).join('') : `<p style="color:var(--mut);">${t('No doubts saved for this topic yet.', 'इस टॉपिक पर अभी कोई डाउट नहीं है।')}</p>`}
+          </div>
+        `;
+        const saveDoubt = (askAI) => {
+          const val = body.querySelector('#quickDoubtInput').value.trim();
+          if (!val) { showToast(t('Please enter your doubt first.', 'पहले अपना डाउट लिखें।')); return; }
+          const newDoubt = {
+            id: 'd_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+            subjectId: subj.id,
+            subjectName: subj.en,
+            topicIdx: state.activeTopicIdx,
+            topicTitle: enTitle,
+            question: val,
+            answer: '',
+            status: 'open',
+            createdAt: Date.now()
+          };
+          state.doubts.unshift(newDoubt);
+          saveVisitorDoubts();
+          renderGrid();
+          renderReaderContent();
+          showToast(t('Doubt saved!', 'डाउट सहेजा गया!'));
+          if (askAI) {
+            openAIDrawer();
+            askGoogleAI(`Please solve this student doubt about "${enTitle}" (${subj.en}): ${val}`, newDoubt.id);
+          }
+        };
+        body.querySelector('#saveQuickDoubtBtn').addEventListener('click', () => saveDoubt(false));
+        body.querySelector('#solveDoubtAIBtn').addEventListener('click', () => saveDoubt(true));
+        bindDoubtCardActions(body);
+      } else if (state.readerTab === 'wiki') {
+        body.innerHTML = `<div class="study-block" id="wikiBox"><p style="color:var(--mut);">${t('Loading Wikipedia reference summary...', 'विकिपीडिया संदर्भ लोड हो रहा है...')}</p></div>`;
+        loadWikipediaSummary(wikiTitle, enTitle, body.querySelector('#wikiBox'));
+      }
+    }
+
+    async function loadWikipediaSummary(wikiTitle, displayTitle, container) {
+      const cacheKey = state.lang + ':' + wikiTitle;
+      if (state.wikiCache[cacheKey]) {
+        renderWikiBox(state.wikiCache[cacheKey], container);
+        return;
+      }
+      try {
+        const res = await fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(wikiTitle)}`);
+        if (!res.ok) throw new Error('Wiki unavailable');
+        const data = await res.json();
+        state.wikiCache[cacheKey] = data;
+        renderWikiBox(data, container);
+      } catch {
+        container.innerHTML = `
+          <p style="color:var(--mut); margin-bottom:8px;">${t('Live Wikipedia preview could not be loaded right now (offline or blocked). You can still read the full built-in study guide or open Wikipedia directly:', 'लाइव विकिपीडिया अभी लोड नहीं हो सका। आप नीचे लिंक से सीधे देख सकते हैं:')}</p>
+          <a class="wiki-source-btn" href="https://en.wikipedia.org/wiki/${encodeURIComponent(wikiTitle.replace(/ /g, '_'))}" target="_blank" rel="noopener">
+            Wikipedia: ${esc(displayTitle)} ${ICONS.ext}
+          </a>
+        `;
+      }
+    }
+
+    function renderWikiBox(data, container) {
+      const thumb = data.thumbnail?.source
+        ? `<img class="wiki-thumb" src="${esc(data.thumbnail.source)}" alt="${esc(data.title || 'Reference image')}" />`
+        : '';
+      const pageUrl = data.content_urls?.desktop?.page || `https://en.wikipedia.org/wiki/${encodeURIComponent((data.title || '').replace(/ /g, '_'))}`;
+      container.innerHTML = `
+        <div class="wiki-card">
+          ${thumb}
+          <div>
+            <h4 style="margin:0 0 6px; color:var(--fg); text-transform:none; letter-spacing:0;">${esc(data.title || '')}</h4>
+            <p style="margin:0 0 6px; color:var(--mut); font-size:0.93rem;">${esc(data.extract || '')}</p>
+            <a class="wiki-source-btn" href="${esc(pageUrl)}" target="_blank" rel="noopener">
+              Source: Wikipedia (CC BY-SA): ${esc(data.title || '')} ${ICONS.ext}
+            </a>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderDoubtCard(d) {
+      return `
+        <div class="saved-item">
+          <div class="saved-item-head">
+            <span class="saved-item-title">${esc(d.question)}</span>
+            <span class="status-pill ${d.status === 'resolved' ? 'status-resolved' : 'status-open'}">
+              ${d.status === 'resolved' ? t('Resolved', 'हल हो गया') : t('Open', 'बाकी')}
+            </span>
+          </div>
+          <div class="saved-item-meta">
+            <span>${esc(d.subjectName)} · ${esc(d.topicTitle)}</span>
+            <span>${formatDate(d.createdAt)}</span>
+          </div>
+          ${d.answer ? `<div class="doubt-answer"><strong>${t('Answer:', 'उत्तर:')}</strong> ${esc(d.answer)}</div>` : ''}
+          <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:10px;">
+            <button class="btn btn-ai btn-sm" data-ai-doubt="${esc(d.id)}" type="button">${ICONS.sparkles} ${t('Ask Google AI', 'AI से हल करें')}</button>
+            <button class="btn btn-sm" data-toggle-doubt="${esc(d.id)}" type="button">${d.status === 'resolved' ? t('Reopen', 'फिर खोलें') : t('Mark Resolved', 'हल चिह्नित करें')}</button>
+            <button class="btn btn-danger btn-sm" data-del-doubt="${esc(d.id)}" type="button">${ICONS.trash} ${t('Delete', 'हटाएँ')}</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function bindDoubtCardActions(root) {
+      root.querySelectorAll('[data-toggle-doubt]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const item = state.doubts.find(x => x.id === btn.dataset.toggleDoubt);
+          if (item) {
+            item.status = item.status === 'resolved' ? 'open' : 'resolved';
+            saveVisitorDoubts();
+            if (document.getElementById('readerModal').classList.contains('open')) renderReaderContent();
+            if (document.getElementById('hubModal').classList.contains('open')) renderHubModal();
+          }
+        });
+      });
+      root.querySelectorAll('[data-del-doubt]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.doubts = state.doubts.filter(x => x.id !== btn.dataset.delDoubt);
+          saveVisitorDoubts();
+          renderGrid();
+          if (document.getElementById('readerModal').classList.contains('open')) renderReaderContent();
+          if (document.getElementById('hubModal').classList.contains('open')) renderHubModal();
+          showToast(t('Doubt removed.', 'डाउट हटाया गया।'));
+        });
+      });
+      root.querySelectorAll('[data-ai-doubt]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const item = state.doubts.find(x => x.id === btn.dataset.aiDoubt);
+          if (item) {
+            openAIDrawer();
+            askGoogleAI(`Please clearly answer this BHMS doubt on "${item.topicTitle}" (${item.subjectName}): ${item.question}`, item.id);
+          }
+        });
+      });
+    }
+
+    // =========================================================================
+    // VISITOR SIGN IN / SIGN UP / SWITCH ACCOUNT
+    // =========================================================================
+    function openAuthModal(tab = 'signin') {
+      state.authTab = state.currentUser && tab === 'signin' ? 'accounts' : tab;
+      renderAuthModal();
+      openModal('authModal');
+    }
+
+    function renderAuthModal() {
+      const box = document.getElementById('authContent');
+      const users = getAllUsers();
+      box.innerHTML = `
+        <div class="tab-row">
+          <button class="btn btn-sm ${state.authTab === 'signin' ? 'btn-primary' : ''}" data-atab="signin" type="button">${t('Sign in', 'साइन इन')}</button>
+          <button class="btn btn-sm ${state.authTab === 'signup' ? 'btn-primary' : ''}" data-atab="signup" type="button">${t('Create account', 'नया खाता')}</button>
+          <button class="btn btn-sm ${state.authTab === 'accounts' ? 'btn-primary' : ''}" data-atab="accounts" type="button">${t('Saved Visitors', 'खाते')} (${users.length})</button>
+        </div>
+        <div id="authTabBody"></div>
+      `;
+      box.querySelectorAll('[data-atab]').forEach(b => {
+        b.addEventListener('click', () => { state.authTab = b.dataset.atab; renderAuthModal(); });
+      });
+
+      const body = box.querySelector('#authTabBody');
+      if (state.authTab === 'signin') {
+        body.innerHTML = `
+          <form id="signinForm">
+            <div class="form-field">
+              <label for="siEmail">${t('Email or Username', 'ईमेल या यूज़रनेम')}</label>
+              <input id="siEmail" type="text" required placeholder="student@example.com" />
+            </div>
+            <div class="form-field">
+              <label for="siPass">${t('Password / PIN', 'पासवर्ड / पिन')}</label>
+              <input id="siPass" type="password" required placeholder="••••" />
+            </div>
+            <button class="btn btn-primary" style="width:100%;" type="submit">${t('Sign in to My Study Space', 'मेरे स्टडी स्पेस में साइन इन करें')}</button>
+          </form>
+          <p style="font-size:0.82rem; color:var(--mut); margin-top:12px;">
+            ${t('Accounts are stored locally in this browser so each visitor keeps their own separate notes and doubts across visits.', 'खाते इसी ब्राउज़र में सुरक्षित रूप से सहेजे जाते हैं ताकि हर विज़िटर के नोट्स व डाउट्स अलग रहें।')}
+          </p>
+        `;
+        body.querySelector('#signinForm').addEventListener('submit', e => {
+          e.preventDefault();
+          const email = body.querySelector('#siEmail').value.trim().toLowerCase();
+          const pass = body.querySelector('#siPass').value;
+          const user = getAllUsers().find(u => u.email === email && u.hash === simpleHash(pass));
+          if (!user) {
+            showToast(t('Invalid email/username or password.', 'गलत ईमेल या पासवर्ड।'));
+            return;
+          }
+          state.currentUser = user;
+          safeSet(STORE_KEYS.session, user.id);
+          loadVisitorData();
+          applyStaticText();
+          renderGrid();
+          closeModal('authModal');
+          showToast(t(`Welcome back, ${user.name}!`, `वापस स्वागत है, ${user.name}!`));
+        });
+      } else if (state.authTab === 'signup') {
+        body.innerHTML = `
+          <form id="signupForm">
+            <div class="form-field">
+              <label for="suName">${t('Full Name', 'पूरा नाम')}</label>
+              <input id="suName" type="text" required placeholder="e.g., Aarav Sharma" />
+            </div>
+            <div class="form-field">
+              <label for="suEmail">${t('Email or Username', 'ईमेल या यूज़रनेम')}</label>
+              <input id="suEmail" type="text" required placeholder="aarav@bhms.in" />
+            </div>
+            <div class="form-field">
+              <label for="suPass">${t('Create Password / PIN (min 4 chars)', 'पासवर्ड / पिन बनाएँ')}</label>
+              <input id="suPass" type="password" required minlength="4" placeholder="••••" />
+            </div>
+            <button class="btn btn-primary" style="width:100%;" type="submit">${t('Create My Personal Space', 'मेरा पर्सनल स्पेस बनाएँ')}</button>
+          </form>
+        `;
+        body.querySelector('#signupForm').addEventListener('submit', e => {
+          e.preventDefault();
+          const name = body.querySelector('#suName').value.trim();
+          const email = body.querySelector('#suEmail').value.trim().toLowerCase();
+          const pass = body.querySelector('#suPass').value;
+          const all = getAllUsers();
+          if (all.some(u => u.email === email)) {
+            showToast(t('That email/username already exists. Please sign in.', 'यह खाता पहले से मौजूद है, कृपया साइन इन करें।'));
+            return;
+          }
+          const newUser = {
+            id: 'u_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+            name,
+            email,
+            hash: simpleHash(pass),
+            color: AVATAR_COLORS[all.length % AVATAR_COLORS.length],
+            createdAt: Date.now()
+          };
+          all.push(newUser);
+          saveAllUsers(all);
+          state.currentUser = newUser;
+          safeSet(STORE_KEYS.session, newUser.id);
+          loadVisitorData();
+          applyStaticText();
+          renderGrid();
+          closeModal('authModal');
+          showToast(t(`Account created! Welcome, ${name}.`, `खाता बन गया! स्वागत है, ${name}।`));
+        });
+      } else {
+        body.innerHTML = `
+          ${state.currentUser ? `
+            <div class="saved-item" style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
+              <div style="display:flex; align-items:center; gap:10px;">
+                <span class="avatar" style="background:${state.currentUser.color}; width:36px; height:36px;">${esc(state.currentUser.name.charAt(0).toUpperCase())}</span>
+                <div>
+                  <strong>${esc(state.currentUser.name)}</strong>
+                  <div style="font-size:0.8rem; color:var(--mut);">${esc(state.currentUser.email)} · ${state.notes.length} notes, ${state.doubts.length} doubts</div>
+                </div>
+              </div>
+              <button class="btn btn-danger btn-sm" id="signOutBtn" type="button">${t('Sign out', 'साइन आउट')}</button>
+            </div>
+          ` : `<p style="color:var(--mut);">${t('You are currently browsing as a Guest Visitor.', 'आप अभी अतिथि विज़िटर के रूप में देख रहे हैं।')}</p>`}
+          <h4 style="margin:14px 0 8px; font-size:0.9rem; color:var(--mut);">${t('Registered visitors on this browser', 'इस ब्राउज़र के पंजीकृत खाते')}</h4>
+          ${users.length ? users.map(u => {
+            const nCnt = safeJSON(storageKeyFor(STORE_KEYS.notesPrefix, u.id), []).length;
+            const dCnt = safeJSON(storageKeyFor(STORE_KEYS.doubtsPrefix, u.id), []).length;
+            return `
+              <div class="account-list-item">
+                <div style="display:flex; align-items:center; gap:10px;">
+                  <span class="avatar" style="background:${u.color};">${esc(u.name.charAt(0).toUpperCase())}</span>
+                  <div>
+                    <div style="font-weight:700;">${esc(u.name)}</div>
+                    <div style="font-size:0.78rem; color:var(--mut);">${esc(u.email)} · ${nCnt} notes · ${dCnt} doubts</div>
+                  </div>
+                </div>
+                ${state.currentUser && state.currentUser.id === u.id
+                  ? `<span class="status-pill status-resolved">${t('Active', 'सक्रिय')}</span>`
+                  : `<button class="btn btn-sm" data-switch-user="${esc(u.email)}" type="button">${t('Sign in', 'लॉग इन')}</button>`}
+              </div>
+            `;
+          }).join('') : `<p style="color:var(--mut); font-size:0.9rem;">${t('No visitor accounts created yet. Click "Create account" above.', 'अभी कोई खाता नहीं है। ऊपर "नया खाता" पर क्लिक करें।')}</p>`}
+        `;
+        const so = body.querySelector('#signOutBtn');
+        if (so) so.addEventListener('click', () => {
+          state.currentUser = null;
+          safeSet(STORE_KEYS.session, '');
+          loadVisitorData();
+          applyStaticText();
+          renderGrid();
+          renderAuthModal();
+          showToast(t('Signed out. Switched to Guest.', 'साइन आउट हो गया।'));
+        });
+        body.querySelectorAll('[data-switch-user]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.authTab = 'signin';
+            renderAuthModal();
+            document.getElementById('siEmail').value = btn.dataset.switchUser;
+            document.getElementById('siPass').focus();
+          });
+        });
+      }
+    }
+
+    // =========================================================================
+    // CENTRAL NOTES & DOUBTS HUB MODAL
+    // =========================================================================
+    function openHubModal(tab = 'notes') {
+      state.hubTab = tab;
+      renderHubModal();
+      openModal('hubModal');
+    }
+
+    function renderHubModal() {
+      const box = document.getElementById('hubModalContent');
+      const owner = state.currentUser ? state.currentUser.name : t('Guest Visitor', 'अतिथि विज़िटर');
+      box.innerHTML = `
+        <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+          <span style="font-size:0.88rem; color:var(--mut);">${t('Personal space for:', 'व्यक्तिगत स्पेस:')} <strong style="color:var(--fg);">${esc(owner)}</strong></span>
+          ${!state.currentUser ? `<button class="btn btn-sm btn-primary" id="hubPromptSignIn" type="button">${t('Sign in to keep separate notes', 'अलग खाते के लिए साइन इन करें')}</button>` : ''}
+        </div>
+        <div class="tab-row">
+          <button class="btn btn-sm ${state.hubTab === 'notes' ? 'btn-primary' : ''}" data-htab="notes" type="button">${ICONS.note} ${t('My Notes', 'मेरे नोट्स')} (${state.notes.length})</button>
+          <button class="btn btn-sm ${state.hubTab === 'doubts' ? 'btn-primary' : ''}" data-htab="doubts" type="button">${ICONS.help} ${t('My Doubts', 'मेरे डाउट्स')} (${state.doubts.length})</button>
+          <button class="btn btn-sm ${state.hubTab === 'backup' ? 'btn-primary' : ''}" data-htab="backup" type="button">${ICONS.download} ${t('Backup', 'बैकअप')}</button>
+        </div>
+        <div id="hubTabBody"></div>
+      `;
+      const ps = box.querySelector('#hubPromptSignIn');
+      if (ps) ps.addEventListener('click', () => { closeModal('hubModal'); openAuthModal('signup'); });
+      box.querySelectorAll('[data-htab]').forEach(b => {
+        b.addEventListener('click', () => { state.hubTab = b.dataset.htab; renderHubModal(); });
+      });
+
+      const body = box.querySelector('#hubTabBody');
+      if (state.hubTab === 'notes') {
+        const subjOpts = SUBJECTS.map(s => `<option value="${s.id}">${esc(t(s.en, s.hi))}</option>`).join('');
+        body.innerHTML = `
+          <div class="study-block">
+            <div class="form-field">
+              <label for="hubNoteSubj">${t('Subject', 'विषय')}</label>
+              <select id="hubNoteSubj">${subjOpts}</select>
+            </div>
+            <div class="form-field">
+              <label for="hubNoteText">${t('New Note', 'नया नोट')}</label>
+              <textarea id="hubNoteText" placeholder="${t('Write study notes, important aphorisms, drug comparisons, or mnemonics...', 'अध्ययन नोट्स, महत्वपूर्ण बिंदु या ट्रिक लिखें...')}"></textarea>
+            </div>
+            <button class="btn btn-primary btn-sm" id="hubAddNoteBtn" type="button">${t('Save Note', 'नोट सहेजें')}</button>
+          </div>
+          ${state.notes.length ? state.notes.map(n => `
+            <div class="saved-item">
+              <div class="saved-item-meta">
+                <strong>${esc(n.subjectName)}</strong>
+                ${n.topicTitle ? `<span>· ${esc(n.topicTitle)}</span>` : ''}
+                <span>· ${formatDate(n.createdAt)}</span>
+              </div>
+              <p class="saved-item-body">${esc(n.text)}</p>
+              <button class="btn btn-danger btn-sm" data-hub-del-note="${esc(n.id)}" type="button">${ICONS.trash} ${t('Delete', 'हटाएँ')}</button>
+            </div>
+          `).join('') : `<p style="color:var(--mut);">${t('No notes saved yet. Add your first note above or inside any topic!', 'अभी कोई नोट नहीं है। ऊपर या किसी भी टॉपिक के अंदर अपना पहला नोट जोड़ें।')}</p>`}
+        `;
+        body.querySelector('#hubAddNoteBtn').addEventListener('click', () => {
+          const sId = body.querySelector('#hubNoteSubj').value;
+          const subj = SUBJECTS.find(s => s.id === sId);
+          const val = body.querySelector('#hubNoteText').value.trim();
+          if (!val) { showToast(t('Please write a note first.', 'पहले नोट लिखें।')); return; }
+          state.notes.unshift({
+            id: 'n_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+            subjectId: subj.id,
+            subjectName: subj.en,
+            topicIdx: 0,
+            topicTitle: t('General Note', 'सामान्य नोट'),
+            text: val,
+            createdAt: Date.now()
+          });
+          saveVisitorNotes();
+          renderGrid();
+          renderHubModal();
+          showToast(t('Note saved!', 'नोट सहेजा गया!'));
+        });
+        body.querySelectorAll('[data-hub-del-note]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.notes = state.notes.filter(x => x.id !== btn.dataset.hubDelNote);
+            saveVisitorNotes();
+            renderGrid();
+            renderHubModal();
+            showToast(t('Note deleted.', 'नोट हटाया गया।'));
+          });
+        });
+      } else if (state.hubTab === 'doubts') {
+        const subjOpts = SUBJECTS.map(s => `<option value="${s.id}">${esc(t(s.en, s.hi))}</option>`).join('');
+        body.innerHTML = `
+          <div class="study-block">
+            <div class="form-field">
+              <label for="hubDoubtSubj">${t('Subject', 'विषय')}</label>
+              <select id="hubDoubtSubj">${subjOpts}</select>
+            </div>
+            <div class="form-field">
+              <label for="hubDoubtText">${t('New Doubt / Question', 'नया डाउट / प्रश्न')}</label>
+              <textarea id="hubDoubtText" placeholder="${t('Save a question to revise later or solve with Google AI...', 'अपना प्रश्न सहेजें या Google AI से हल पाएँ...')}"></textarea>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn btn-primary btn-sm" id="hubAddDoubtBtn" type="button">${t('Save Doubt', 'डाउट सहेजें')}</button>
+              <button class="btn btn-ai btn-sm" id="hubSolveDoubtBtn" type="button">${ICONS.sparkles} ${t('Save & Ask Google AI', 'सहेजें और AI से पूछें')}</button>
+            </div>
+          </div>
+          ${state.doubts.length ? state.doubts.map(d => renderDoubtCard(d)).join('') : `<p style="color:var(--mut);">${t('No doubts saved yet.', 'अभी कोई डाउट नहीं है।')}</p>`}
+        `;
+        const addDoubt = (askAI) => {
+          const sId = body.querySelector('#hubDoubtSubj').value;
+          const subj = SUBJECTS.find(s => s.id === sId);
+          const val = body.querySelector('#hubDoubtText').value.trim();
+          if (!val) { showToast(t('Please enter your doubt first.', 'पहले अपना डाउट लिखें।')); return; }
+          const nd = {
+            id: 'd_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+            subjectId: subj.id,
+            subjectName: subj.en,
+            topicIdx: 0,
+            topicTitle: t('General Doubt', 'सामान्य डाउट'),
+            question: val,
+            answer: '',
+            status: 'open',
+            createdAt: Date.now()
+          };
+          state.doubts.unshift(nd);
+          saveVisitorDoubts();
+          renderGrid();
+          renderHubModal();
+          showToast(t('Doubt saved!', 'डाउट सहेजा गया!'));
+          if (askAI) {
+            openAIDrawer();
+            askGoogleAI(`Please solve this student doubt about ${subj.en}: ${val}`, nd.id);
+          }
+        };
+        body.querySelector('#hubAddDoubtBtn').addEventListener('click', () => addDoubt(false));
+        body.querySelector('#hubSolveDoubtBtn').addEventListener('click', () => addDoubt(true));
+        bindDoubtCardActions(body);
+      } else {
+        body.innerHTML = `
+          <div class="study-block">
+            <h4>${ICONS.download} ${t('Export Your Notes & Doubts', 'अपने नोट्स और डाउट्स डाउनलोड करें')}</h4>
+            <p style="font-size:0.9rem; color:var(--mut);">${t('Download a JSON backup of your saved notes and doubts so you can keep a safe copy or restore them later.', 'अपने सहेजे गए नोट्स और डाउट्स का JSON बैकअप सुरक्षित रखें।')}</p>
+            <button class="btn btn-primary btn-sm" id="exportDataBtn" type="button">${ICONS.download} ${t('Download JSON Backup', 'JSON बैकअप डाउनलोड करें')}</button>
+          </div>
+          <div class="study-block">
+            <h4>${t('Restore from Backup', 'बैकअप से वापस लाएँ')}</h4>
+            <input type="file" id="importDataInput" accept=".json,application/json" style="font-size:0.88rem;" />
+          </div>
+        `;
+        body.querySelector('#exportDataBtn').addEventListener('click', () => {
+          const payload = JSON.stringify({
+            app: 'VeerSeem BHMS Study Hub',
+            user: state.currentUser ? state.currentUser.name : 'Guest',
+            exportedAt: new Date().toISOString(),
+            notes: state.notes,
+            doubts: state.doubts
+          }, null, 2);
+          const blob = new Blob([payload], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `veerseem-notes-${(state.currentUser?.name || 'guest').replace(/\s+/g, '-').toLowerCase()}.json`;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          URL.revokeObjectURL(url);
+          showToast(t('Backup downloaded!', 'बैकअप डाउनलोड हो गया!'));
+        });
+        body.querySelector('#importDataInput').addEventListener('change', e => {
+          const file = e.target.files?.[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            try {
+              const data = JSON.parse(String(reader.result));
+              if (Array.isArray(data.notes)) state.notes = data.notes;
+              if (Array.isArray(data.doubts)) state.doubts = data.doubts;
+              saveVisitorNotes();
+              saveVisitorDoubts();
+              renderGrid();
+              renderHubModal();
+              showToast(t('Backup restored successfully!', 'बैकअप सफलतापूर्वक वापस आ गया!'));
+            } catch {
+              showToast(t('Invalid backup JSON file.', 'गलत बैकअप फ़ाइल।'));
+            }
+          };
+          reader.readAsText(file);
+        });
+      }
+    }
+
+    // =========================================================================
+    // GOOGLE AI TUTOR (Live Gemini API when key set + Smart Built-in Fallback)
+    // =========================================================================
+    function updateAIModeUI() {
+      const key = safeGet(STORE_KEYS.aiKey, '').trim();
+      const model = safeGet(STORE_KEYS.aiModel, 'gemini-2.0-flash');
+      const status = document.getElementById('aiModeStatus');
+      if (key) {
+        status.innerHTML = `<span class="ai-dot"></span>Live Google Gemini (${esc(model)}) connected`;
+      } else {
+        status.innerHTML = `<span class="ai-dot offline"></span>Built-in Smart Tutor (add Gemini key for live AI)`;
+      }
+    }
+
+    function updateAIContextLabel() {
+      const lbl = document.getElementById('aiContextLabel');
+      if (state.activeSubjectIdx !== null) {
+        const s = SUBJECTS[state.activeSubjectIdx];
+        const tp = s.topics[state.activeTopicIdx];
+        lbl.textContent = `Context: ${t(s.en, s.hi)} → ${t(tp[0], tp[1])}`;
+      } else {
+        lbl.textContent = t('Ready for any BHMS topic', 'किसी भी BHMS टॉपिक के लिए तैयार');
+      }
+    }
+
+    function openAIDrawer() {
+      updateAIModeUI();
+      updateAIContextLabel();
+      document.getElementById('aiDrawerBackdrop').classList.add('open');
+      document.getElementById('aiDrawer').classList.add('open');
+      if (!state.aiHistory.length) {
+        state.aiHistory.push({
+          role: 'bot',
+          text: t(
+            'Hi! I am your Google AI Study Tutor for VeerSeem BHMS Study Hub. Ask me to explain any topic simply, create mnemonics, generate practice MCQs, or help solve a saved doubt. You can also connect your Gemini API key anytime for live AI responses.',
+            'नमस्ते! मैं VeerSeem BHMS Study Hub का Google AI स्टडी ट्यूटर हूँ। किसी भी टॉपिक को सरल भाषा में समझाने, ट्रिक बनाने, क्विज़ पूछने या अपने डाउट्स हल करने के लिए संदेश लिखें।'
+          )
+        });
+        renderAIMessages();
+      }
+    }
+
+    function closeAIDrawer() {
+      document.getElementById('aiDrawerBackdrop').classList.remove('open');
+      document.getElementById('aiDrawer').classList.remove('open');
+    }
+
+    function renderAIMessages() {
+      const wrap = document.getElementById('aiMessages');
+      wrap.innerHTML = state.aiHistory.map((m, i) => `
+        <div class="ai-msg ${m.role}">
+          <div>${esc(m.text)}</div>
+          ${m.role === 'bot' && i > 0 ? `
+            <div class="ai-msg-actions">
+              <button class="btn btn-ghost btn-sm" data-save-ai-note="${i}" type="button" style="padding:3px 9px;font-size:0.75rem;">${ICONS.note} ${t('Save as Note', 'नोट बनाएँ')}</button>
+            </div>
+          ` : ''}
+        </div>
+      `).join('');
+      if (state.aiSending) {
+        wrap.innerHTML += `<div class="ai-msg bot"><span class="typing-dots"><span></span><span></span><span></span></span></div>`;
+      }
+      wrap.scrollTop = wrap.scrollHeight;
+      wrap.querySelectorAll('[data-save-ai-note]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const msg = state.aiHistory[Number(btn.dataset.saveAiNote)];
+          if (!msg) return;
+          const s = state.activeSubjectIdx !== null ? SUBJECTS[state.activeSubjectIdx] : SUBJECTS[0];
+          const tp = s.topics[state.activeTopicIdx] || s.topics[0];
+          state.notes.unshift({
+            id: 'n_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+            subjectId: s.id,
+            subjectName: s.en,
+            topicIdx: state.activeSubjectIdx !== null ? state.activeTopicIdx : 0,
+            topicTitle: tp[0] + ' (AI)',
+            text: msg.text,
+            createdAt: Date.now()
+          });
+          saveVisitorNotes();
+          renderGrid();
+          showToast(t('AI explanation saved to Notes!', 'AI उत्तर नोट्स में सहेजा गया!'));
+        });
+      });
+    }
+
+    function buildSmartLocalReply(prompt) {
+      const q = prompt.toLowerCase();
+      // Pick active topic or best-matching topic across all 70 topics
+      let sIdx = state.activeSubjectIdx;
+      let tIdx = state.activeTopicIdx;
+      let bestScore = 0;
+
+      SUBJECTS.forEach((s, si) => {
+        s.topics.forEach((tp, ti) => {
+          let score = 0;
+          const hay = (s.en + ' ' + tp[0] + ' ' + tp[1] + ' ' + tp[3]).toLowerCase();
+          q.split(/\s+/).filter(w => w.length > 3).forEach(w => {
+            if (hay.includes(w)) score += (tp[0].toLowerCase().includes(w) ? 3 : 1);
+          });
+          if (score > bestScore) { bestScore = score; sIdx = si; tIdx = ti; }
+        });
+      });
+
+      if (sIdx === null) { sIdx = 0; tIdx = 0; }
+      const s = SUBJECTS[sIdx];
+      const [enTitle, hiTitle, , overview, keyPoints, examTakeaway, hiSummary] = s.topics[tIdx];
+
+      if (q.includes('hindi') || q.includes('हिंदी')) {
+        return `📖 ${s.hi} — ${hiTitle}\n\n${hiSummary}\n\nमुख्य बिंदु:\n• ${keyPoints.slice(0, 3).join('\n• ')}\n\n(Live Gemini AI के लिए ऊपर "API Key" जोड़ें।)`;
+      }
+      if (q.includes('quiz') || q.includes('mcq')) {
+        return `📝 Quick Practice Quiz — ${enTitle}\n\n1. Which subject does "${enTitle}" belong to?\n   A) ${s.en}  B) Biochemistry  C) Repertory  D) Surgery\n   ✅ Answer: A (${s.en})\n\n2. Key concept check:\n   "${keyPoints[0]}"\n   Is this True or False?\n   ✅ Answer: True\n\n3. Exam takeaway recall:\n   What is the core rule to remember for ${enTitle}?\n   ✅ Answer: ${examTakeaway}`;
+      }
+      if (q.includes('mnemonic')) {
+        const words = keyPoints.map(p => p.split(/[:\s]/)[0].replace(/[^A-Za-z]/g, '')).filter(Boolean).slice(0, 4);
+        const abbr = words.map(w => w[0]?.toUpperCase() || '').join('-');
+        return `🧠 Memory Cue for ${enTitle} (${s.en})\n\nAcronym hook: ${abbr || 'STUDY'}\n• ${words.map((w, i) => `${w[0]?.toUpperCase() || ''}: ${keyPoints[i].slice(0, 72)}...`).join('\n• ')}\n\nCore recall: ${examTakeaway}`;
+      }
+      if (q.includes('exam') || q.includes('key point')) {
+        return `🎯 Exam-Ready Points — ${enTitle} (${s.en})\n\n• ${keyPoints.join('\n• ')}\n\n⭐ High-yield takeaway:\n${examTakeaway}`;
+      }
+      return `✨ ${enTitle} (${s.en})\n\n${overview}\n\nKey points:\n• ${keyPoints.join('\n• ')}\n\nExam takeaway: ${examTakeaway}\n\nहिंदी सारांश: ${hiSummary}\n\n💡 Tip: Add a Google Gemini API key via the "API Key" button above for open-ended live AI conversations.`;
+    }
+
+    async function askGoogleAI(prompt, linkedDoubtId = null) {
+      const text = prompt.trim();
+      if (!text || state.aiSending) return;
+      state.aiHistory.push({ role: 'user', text });
+      state.aiSending = true;
+      renderAIMessages();
+
+      const key = safeGet(STORE_KEYS.aiKey, '').trim();
+      const model = safeGet(STORE_KEYS.aiModel, 'gemini-2.0-flash');
+      let replyText = '';
+
+      if (key) {
+        try {
+          const ctx = state.activeSubjectIdx !== null
+            ? `Active topic: ${SUBJECTS[state.activeSubjectIdx].en} -> ${SUBJECTS[state.activeSubjectIdx].topics[state.activeTopicIdx][0]}. `
+            : '';
+          const res = await fetch(
+            `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(key)}`,
+            {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                system_instruction: {
+                  parts: [{ text: 'You are a helpful, accurate, safety-focused BHMS Study Hub tutor for VeerSeem. Explain concepts clearly in the user language (English or Hindi). When discussing homeopathy, clearly separate historical philosophy from established scientific evidence, and never replace urgent medical care.' }]
+                },
+                contents: [{ role: 'user', parts: [{ text: ctx + text }] }]
+              })
+            }
+          );
+          if (!res.ok) throw new Error('Gemini API error ' + res.status);
+          const data = await res.json();
+          replyText = data.candidates?.[0]?.content?.parts?.[0]?.text || '';
+          if (!replyText) throw new Error('Empty response');
+        } catch (err) {
+          replyText = `⚠️ Live Gemini API could not respond (${err.message}). Showing built-in study tutor answer instead:\n\n` + buildSmartLocalReply(text);
+        }
+      } else {
+        await new Promise(r => setTimeout(r, 420));
+        replyText = buildSmartLocalReply(text);
+      }
+
+      state.aiSending = false;
+      state.aiHistory.push({ role: 'bot', text: replyText });
+      renderAIMessages();
+
+      // If this query came from a saved Doubt, attach the AI answer directly to that doubt!
+      if (linkedDoubtId) {
+        const d = state.doubts.find(x => x.id === linkedDoubtId);
+        if (d) {
+          d.answer = replyText;
+          d.status = 'resolved';
+          saveVisitorDoubts();
+          if (document.getElementById('readerModal').classList.contains('open')) renderReaderContent();
+          if (document.getElementById('hubModal').classList.contains('open')) renderHubModal();
+          showToast(t('AI answer saved to your doubt!', 'AI उत्तर आपके डाउट में सहेजा गया!'));
+        }
+      }
+    }
+
+    // =========================================================================
+    // INIT & EVENT BINDINGS
+    // =========================================================================
+    function hydrateStaticIcons() {
+      document.getElementById('icoSparkHeader').innerHTML = ICONS.sparkles;
+      document.getElementById('icoNotesHeader').innerHTML = ICONS.note;
+      document.getElementById('icoHeroAI').innerHTML = ICONS.sparkles;
+      document.getElementById('icoHeroNotes').innerHTML = ICONS.note;
+      document.getElementById('icoSearch').innerHTML = ICONS.search;
+      document.getElementById('searchClear').innerHTML = ICONS.x;
+      document.getElementById('icoNotice').innerHTML = ICONS.alert;
+      document.getElementById('readerClose').innerHTML = ICONS.x;
+      document.getElementById('authClose').innerHTML = ICONS.x;
+      document.getElementById('hubClose').innerHTML = ICONS.x;
+      document.getElementById('aiSettingsClose').innerHTML = ICONS.x;
+      document.getElementById('aiDrawerClose').innerHTML = ICONS.x;
+      document.getElementById('icoAuthHead').innerHTML = ICONS.user;
+      document.getElementById('icoHubHead').innerHTML = ICONS.note;
+      document.getElementById('icoKeyHead').innerHTML = ICONS.key;
+      document.getElementById('icoAIDrawerHead').innerHTML = ICONS.sparkles;
+      document.getElementById('aiOpenSettingsBtn').innerHTML = ICONS.key;
+      document.getElementById('aiClearChatBtn').innerHTML = ICONS.refresh;
+      document.getElementById('aiSendBtn').innerHTML = ICONS.send;
+    }
+
+    function bindEvents() {
+      // Sticky header shadow on scroll
+      window.addEventListener('scroll', () => {
+        document.getElementById('siteHeader').classList.toggle('scrolled', window.scrollY > 12);
+      }, { passive: true });
+
+      document.getElementById('brandHome').addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      document.getElementById('themeBtn').addEventListener('click', () => {
+        state.theme = state.theme === 'light' ? 'dark' : 'light';
+        safeSet(STORE_KEYS.theme, state.theme);
+        applyTheme();
+      });
+
+      document.getElementById('langBtn').addEventListener('click', () => {
+        state.lang = state.lang === 'hi' ? 'en' : 'hi';
+        safeSet(STORE_KEYS.lang, state.lang);
+        applyStaticText();
+        renderChips();
+        renderGrid();
+        if (document.getElementById('readerModal').classList.contains('open')) {
+          const s = SUBJECTS[state.activeSubjectIdx];
+          document.getElementById('readerTitle').textContent = t(s.en, s.hi);
+          renderReaderSidebar();
+          renderReaderContent();
+        }
+      });
+
+      // Search
+      const sInput = document.getElementById('searchInput');
+      const sClear = document.getElementById('searchClear');
+      sInput.addEventListener('input', () => {
+        state.query = sInput.value;
+        sClear.classList.toggle('visible', sInput.value.length > 0);
+        renderGrid();
+      });
+      sClear.addEventListener('click', () => {
+        sInput.value = '';
+        state.query = '';
+        sClear.classList.remove('visible');
+        renderGrid();
+        sInput.focus();
+      });
+
+      // Header & Hero buttons
+      document.getElementById('accountBtn').addEventListener('click', () => openAuthModal('signin'));
+      document.getElementById('hubAuthBtn').addEventListener('click', () => openAuthModal('signin'));
+      document.getElementById('btnOpenHub').addEventListener('click', () => openHubModal('notes'));
+      document.getElementById('heroOpenNotes').addEventListener('click', () => openHubModal('notes'));
+      document.getElementById('statNotesBtn').addEventListener('click', () => openHubModal('notes'));
+      document.getElementById('statDoubtsBtn').addEventListener('click', () => openHubModal('doubts'));
+      document.getElementById('hubNewNoteBtn').addEventListener('click', () => openHubModal('notes'));
+      document.getElementById('hubNewDoubtBtn').addEventListener('click', () => openHubModal('doubts'));
+
+      document.getElementById('btnOpenAI').addEventListener('click', openAIDrawer);
+      document.getElementById('heroStartAI').addEventListener('click', openAIDrawer);
+      document.getElementById('aiDrawerClose').addEventListener('click', closeAIDrawer);
+      document.getElementById('aiDrawerBackdrop').addEventListener('click', closeAIDrawer);
+
+      // AI Settings modal
+      const openAISettings = () => {
+        document.getElementById('geminiKeyInput').value = safeGet(STORE_KEYS.aiKey, '');
+        document.getElementById('geminiModelSelect').value = safeGet(STORE_KEYS.aiModel, 'gemini-2.0-flash');
+        openModal('aiSettingsModal');
+      };
+      document.getElementById('aiOpenSettingsBtn').addEventListener('click', openAISettings);
+      document.getElementById('aiQuickKeyBtn').addEventListener('click', openAISettings);
+      document.getElementById('aiSettingsClose').addEventListener('click', () => closeModal('aiSettingsModal'));
+
+      document.getElementById('saveGeminiKeyBtn').addEventListener('click', () => {
+        const key = document.getElementById('geminiKeyInput').value.trim();
+        const model = document.getElementById('geminiModelSelect').value;
+        safeSet(STORE_KEYS.aiKey, key);
+        safeSet(STORE_KEYS.aiModel, model);
+        updateAIModeUI();
+        closeModal('aiSettingsModal');
+        showToast(key ? t('Gemini API key saved!', 'Gemini API कुंजी सहेजी गई!') : t('Using built-in Smart Tutor.', 'बिल्ट-इन स्मार्ट ट्यूटर सक्रिय।'));
+      });
+      document.getElementById('clearGeminiKeyBtn').addEventListener('click', () => {
+        safeSet(STORE_KEYS.aiKey, '');
+        document.getElementById('geminiKeyInput').value = '';
+        updateAIModeUI();
+        showToast(t('API key removed.', 'API कुंजी हटाई गई।'));
+      });
+
+      document.getElementById('aiClearChatBtn').addEventListener('click', () => {
+        state.aiHistory = [];
+        openAIDrawer();
+      });
+
+      document.getElementById('aiQuickPrompts').querySelectorAll('.ai-chip').forEach(chip => {
+        chip.addEventListener('click', () => askGoogleAI(chip.dataset.prompt));
+      });
+
+      document.getElementById('aiForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const inp = document.getElementById('aiInput');
+        const val = inp.value.trim();
+        if (!val) return;
+        inp.value = '';
+        askGoogleAI(val);
+      });
+
+      // Modal closes & backdrop clicks
+      document.getElementById('readerClose').addEventListener('click', () => closeModal('readerModal'));
+      document.getElementById('authClose').addEventListener('click', () => closeModal('authModal'));
+      document.getElementById('hubClose').addEventListener('click', () => closeModal('hubModal'));
+
+      ['readerModal', 'authModal', 'hubModal', 'aiSettingsModal'].forEach(id => {
+        document.getElementById(id).addEventListener('click', e => {
+          if (e.target.id === id) closeModal(id);
+        });
+      });
+
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') {
+          closeAIDrawer();
+          ['readerModal', 'authModal', 'hubModal', 'aiSettingsModal'].forEach(closeModal);
+        }
+      });
+    }
+
+    // Boot
+    hydrateStaticIcons();
+    restoreSession();
+    applyTheme();
+    applyStaticText();
+    renderChips();
+    renderGrid();
+    bindEvents();
+  </script>
+</body>
+</html>
