@@ -719,9 +719,11 @@
       .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .cat-showcase { grid-template-columns: repeat(2, 1fr); }
       .reader-body { grid-template-columns: 1fr; }
-      .topic-sidebar { border-right: none; border-bottom: 1px solid var(--line); max-height: 185px; flex-direction: row; overflow-x: auto; overflow-y: hidden; }
-      .topic-sidebar-label { display: none; }
-      .topic-btn { min-width: 210px; }
+      .topic-sidebar { border-right: none; border-bottom: 1px solid var(--line); max-height: 220px; flex-direction: column; overflow-x: hidden; overflow-y: auto; padding: 10px 12px; }
+      .topic-btn { min-width: 0; width: 100%; }
+      .modal-sheet { max-height: 94vh; border-radius: 20px; }
+      .modal-head { padding: 12px 16px; }
+      .reader-main { padding: 18px 16px 26px; }
     }
     @media (max-width: 680px) {
       .grid { grid-template-columns: 1fr; }
@@ -913,6 +915,171 @@
       color: var(--ok); font-weight: 700; font-size: 0.82rem;
     }
     body.light .staff-total-badge { border-color: rgba(15, 118, 110, 0.28); }
+    .college-tabs {
+      display: flex; flex-wrap: wrap; gap: 8px;
+      margin-bottom: 18px;
+      padding: 6px;
+      background: var(--bg-2);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+    }
+    .college-tab {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--mut);
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.24s var(--ease);
+    }
+    .college-tab:hover { color: var(--fg); background: var(--panel); }
+    .college-tab.active {
+      background: var(--panel);
+      color: var(--acc);
+      border-color: var(--line-strong);
+      box-shadow: var(--shadow-sm);
+    }
+    .college-pane { display: none; }
+    .college-pane.active {
+      display: block;
+      animation: tab3DSwap 0.36s var(--ease) both;
+    }
+    .college-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .college-stat-card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 16px 18px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.28s var(--ease), border-color 0.28s var(--ease);
+    }
+    .college-stat-card:hover { transform: translateY(-2px); border-color: var(--acc); }
+    .college-stat-num {
+      font-family: 'Fraunces', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--ok);
+      line-height: 1.15;
+    }
+    .college-stat-label { font-size: 0.78rem; color: var(--mut); margin-top: 4px; font-weight: 600; }
+    .college-info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    .college-card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      box-shadow: var(--shadow-sm);
+    }
+    .college-card h4 {
+      margin: 0 0 10px;
+      font-family: 'Fraunces', serif;
+      font-size: 1.06rem;
+      color: var(--fg);
+      display: flex; align-items: center; gap: 8px;
+    }
+    .college-card p {
+      margin: 0 0 10px;
+      font-size: 0.89rem;
+      line-height: 1.65;
+      color: var(--mut);
+    }
+    .college-card p:last-child { margin-bottom: 0; }
+    .principal-quote {
+      border-left: 3px solid var(--ok);
+      padding-left: 14px;
+      font-style: italic;
+      color: var(--fg) !important;
+      margin: 10px 0 !important;
+    }
+    .facilities-wrap { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .facility-pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--bg-2);
+      border: 1px solid var(--line);
+      color: var(--fg);
+      font-size: 0.79rem;
+      font-weight: 600;
+    }
+    .dignitaries-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+    .dignitary-card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px 16px;
+      box-shadow: var(--shadow-sm);
+    }
+    .dignitary-name { font-weight: 700; font-size: 0.9rem; color: var(--fg); margin-bottom: 3px; }
+    .dignitary-role { font-size: 0.78rem; color: var(--acc); font-weight: 600; }
+    .dignitary-region { font-size: 0.74rem; color: var(--mut); margin-top: 2px; }
+    .notice-list { display: flex; flex-direction: column; gap: 10px; }
+    .notice-item {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--acc);
+      border-radius: 12px;
+      padding: 13px 16px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.22s var(--ease), border-color 0.22s var(--ease);
+    }
+    .notice-item:hover { transform: translateX(3px); border-color: var(--ok); }
+    .notice-date {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--ok-soft);
+      color: var(--ok);
+      white-space: nowrap;
+    }
+    .notice-title { flex: 1; min-width: 220px; font-size: 0.88rem; font-weight: 600; color: var(--fg); }
+    .portal-links-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .portal-link-card {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 13px 16px;
+      background: var(--bg-2);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      text-decoration: none;
+      color: var(--fg);
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: all 0.22s var(--ease);
+    }
+    .portal-link-card:hover { border-color: var(--acc); color: var(--acc); transform: translateY(-2px); }
+    .college-subhead {
+      margin: 20px 0 12px;
+      font-family: 'Fraunces', serif;
+      font-size: 1.05rem;
+      color: var(--fg);
+    }
+    @media (max-width: 600px) {
+      .college-tab { padding: 8px 12px; font-size: 0.8rem; }
+      .college-banner { padding: 16px 18px; }
+    }
     .staff-controls {
       display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between;
       margin-bottom: 18px;
@@ -981,6 +1148,70 @@
       .college-banner, .staff-group-card, .staff-chip { transition: none !important; transform: none !important; }
     }
 
+  
+    /* === Smooth Animated Dialog Opening + Mobile Polish === */
+    @keyframes dialogBackdropIn {
+      from { opacity: 0; backdrop-filter: blur(0px); -webkit-backdrop-filter: blur(0px); }
+      to { opacity: 1; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+    }
+    @keyframes dialogSheetOpen {
+      0% { opacity: 0; transform: translateY(38px) rotateX(9deg) scale(0.92); }
+      65% { opacity: 1; transform: translateY(-4px) rotateX(-1deg) scale(1.006); }
+      100% { opacity: 1; transform: translateY(0) rotateX(0deg) scale(1); }
+    }
+    @keyframes dialogSheetClose {
+      0% { opacity: 1; transform: translateY(0) rotateX(0deg) scale(1); }
+      100% { opacity: 0; transform: translateY(22px) rotateX(5deg) scale(0.95); }
+    }
+    @keyframes childStaggerIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .modal-backdrop {
+      transition: opacity 0.28s var(--ease), visibility 0.28s var(--ease);
+    }
+    .modal-backdrop.open {
+      animation: dialogBackdropIn 0.32s var(--ease) both;
+    }
+    .modal-backdrop.open .modal-sheet {
+      animation: dialogSheetOpen 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .modal-backdrop.closing .modal-sheet {
+      animation: dialogSheetClose 0.22s ease-in both;
+    }
+    .modal-backdrop.open .modal-head {
+      animation: childStaggerIn 0.36s var(--ease) 0.08s both;
+    }
+    .modal-backdrop.open .topic-sidebar {
+      animation: childStaggerIn 0.38s var(--ease) 0.12s both;
+    }
+    .modal-backdrop.open .reader-main,
+    .modal-backdrop.open .modal-pad {
+      animation: childStaggerIn 0.4s var(--ease) 0.16s both;
+    }
+    #soundBtn.muted { opacity: 0.55; }
+    .nav { flex-wrap: nowrap; }
+    @media (max-width: 520px) {
+      .wrap { padding: 0 12px; }
+      .brand-title { font-size: 1.12rem; }
+      .brand-mark { width: 34px; height: 34px; font-size: 17px; }
+      .nav-actions { gap: 5px; }
+      .btn-icon { width: 34px; height: 34px; padding: 6px; }
+      .hero h1 { font-size: 1.9rem; }
+      .cat-showcase { grid-template-columns: 1fr; }
+      .hub-actions { grid-template-columns: 1fr; }
+      .staff-search { max-width: none; width: 100%; }
+      .modal-backdrop { padding: 8px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .modal-backdrop.open, .modal-backdrop.open .modal-sheet,
+      .modal-backdrop.closing .modal-sheet, .modal-backdrop.open .modal-head,
+      .modal-backdrop.open .topic-sidebar, .modal-backdrop.open .reader-main,
+      .modal-backdrop.open .modal-pad {
+        animation: none !important;
+      }
+    }
+
   </style>
 </head>
 <body>
@@ -1004,13 +1235,14 @@
       <div class="nav-actions">
         <button class="btn btn-sm btn-ghost hide-sm" id="navSyllabusBtn" type="button">1st Yr Syllabus</button>
         <button class="btn btn-sm btn-ghost hide-sm" id="navBooksBtn" type="button">Books</button>
-        <button class="btn btn-sm btn-ghost hide-sm" id="navStaffBtn" type="button">Faculty &amp; Staff</button>
+        <button class="btn btn-sm btn-ghost hide-sm" id="navStaffBtn" type="button">College &amp; Staff</button>
         <button class="btn btn-sm" id="btnOpenHub" type="button">
           <span id="icoNotesHeader"></span>
           <span class="hide-sm" id="lblHub">Notes &amp; Doubts</span>
           <span class="badge-count" id="navTotalBadge">0</span>
         </button>
         <button class="btn btn-sm" id="langBtn" type="button">हिंदी</button>
+        <button class="btn btn-icon" id="soundBtn" type="button" aria-label="Toggle sound effects" title="Sound effects"></button>
         <button class="btn btn-icon" id="themeBtn" type="button" aria-label="Toggle theme"></button>
         <button class="user-pill" id="accountBtn" type="button" aria-label="Visitor sign in">
           <span class="avatar" id="navAvatar" style="background: var(--acc);">?</span>
@@ -1123,30 +1355,53 @@
       <div class="books-grid" id="booksGrid"></div>
     </section>
 
-    <!-- COLLEGE FACULTY & STAFF DIRECTORY -->
-    <section class="staff-section" id="staffSection" aria-label="College Faculty and Staff Directory">
+    <!-- OFFICIAL COLLEGE PORTAL: SHMCG OVERVIEW, NOTICES, CONTACT & STAFF DIRECTORY -->
+    <section class="staff-section" id="staffSection" aria-label="SHMCG Official College Portal and Staff Directory">
       <div class="section-head">
-        <h2 id="staffHeading">College Faculty &amp; Staff Directory</h2>
-        <span id="staffSub">Shaheed Raja Hari Prasad Mal Government Homeopathic Medical College &amp; Hospital, Gorakhpur</span>
+        <h2 id="staffHeading">SHMCG College Portal &amp; Staff Directory</h2>
+        <span id="staffSub">Shaheed Raja Hari Prasad Mal Government Homeopathic Medical College &amp; Hospital, Badhalganj, Gorakhpur</span>
       </div>
       <div class="college-banner">
         <div class="college-banner-info">
           <h3>Shaheed Raja Hari Prasad Mal Government Homeopathic Medical College &amp; Hospital</h3>
           <p class="college-meta">Badhalganj, Gorakhpur, Uttar Pradesh, Pincode – 273402</p>
           <p class="college-affil">
-            <strong>Affiliated to:</strong> Dr. Bhimrao Ambedkar University, Agra &nbsp;|&nbsp; Mahayogi Guru Gorakhnath Ayush University, Gorakhpur
+            <strong>Affiliated to:</strong> Dr. Bhimrao Ambedkar University, Agra &nbsp;|&nbsp; Mahayogi Guru Gorakhnath AYUSH University, Gorakhpur
           </p>
         </div>
         <div class="college-banner-actions">
           <span class="staff-total-badge" id="staffTotalBadge">62 Total Staff</span>
-          <a class="btn btn-sm" href="https://shmcg.ac.in/Home/Page/staff" target="_blank" rel="noopener">Official Source ↗</a>
+          <a class="btn btn-sm" href="https://www.shmcg.ac.in/" target="_blank" rel="noopener">Official Website ↗</a>
+          <a class="btn btn-sm btn-ghost" href="https://www.shmcg.ac.in/Home/Page/staff" target="_blank" rel="noopener">Staff Source ↗</a>
         </div>
       </div>
-      <div class="staff-controls">
-        <div class="staff-chips" id="staffChips" role="tablist" aria-label="Filter staff category"></div>
-        <input class="staff-search" id="staffSearchInput" type="search" placeholder="Search name, designation, or department..." aria-label="Search faculty and staff">
+
+      <div class="college-tabs" id="collegeTabs" role="tablist" aria-label="College sections">
+        <button class="college-tab active" data-ctab="overview" type="button" role="tab" aria-selected="true">🏛️ Overview &amp; Campus</button>
+        <button class="college-tab" data-ctab="staff" type="button" role="tab" aria-selected="false">👥 Faculty &amp; Staff (62)</button>
+        <button class="college-tab" data-ctab="notices" type="button" role="tab" aria-selected="false">📢 Notices &amp; Updates (9)</button>
+        <button class="college-tab" data-ctab="contact" type="button" role="tab" aria-selected="false">☎️ Contact &amp; Links</button>
       </div>
-      <div id="staffContainer"></div>
+
+      <div class="college-pane active" id="cpane-overview" role="tabpanel">
+        <div id="collegeOverviewContainer"></div>
+      </div>
+
+      <div class="college-pane" id="cpane-staff" role="tabpanel">
+        <div class="staff-controls">
+          <div class="staff-chips" id="staffChips" role="tablist" aria-label="Filter staff category"></div>
+          <input class="staff-search" id="staffSearchInput" type="search" placeholder="Search name, designation, or department..." aria-label="Search faculty and staff">
+        </div>
+        <div id="staffContainer"></div>
+      </div>
+
+      <div class="college-pane" id="cpane-notices" role="tabpanel">
+        <div id="collegeNoticesContainer"></div>
+      </div>
+
+      <div class="college-pane" id="cpane-contact" role="tabpanel">
+        <div id="collegeContactContainer"></div>
+      </div>
     </section>
   </main>
 
@@ -1225,6 +1480,8 @@
       alert: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>`,
       check: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>`,
       download: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>`,
+      volOn: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>`,
+      volOff: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>`,
       layers: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>`
     };
 
@@ -1253,6 +1510,12 @@
     }
     function esc(str) {
       return String(str ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+    function safeUrl(url) {
+      try {
+        const parsed = new URL(String(url || ''), location.href);
+        return (parsed.protocol === 'https:' || parsed.protocol === 'http:') ? parsed.href : '#';
+      } catch { return '#'; }
     }
     function formatDate(ts) {
       try { return new Date(ts).toLocaleString(state.lang === 'hi' ? 'hi-IN' : 'en-IN', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }); }
@@ -1931,72 +2194,80 @@
         author: 'Robbins / Harsh Mohan (Reference Search)',
         edition: 'General & Systemic Pathology',
         tag: 'Pathology',
-        desc: 'Search public-domain pathology atlases, lecture notes, and open medical texts on Internet Archive & Open Library.',
+        why: 'Search public-domain pathology atlases, lecture notes, and open medical texts on Internet Archive & Open Library.',
         archiveUrl: 'https://archive.org/search?query=general+pathology+textbook+medical',
-        openLibUrl: 'https://openlibrary.org/search?q=pathology+textbook'
+        altLabel: 'Open Library',
+        altUrl: 'https://openlibrary.org/search?q=pathology+textbook'
       },
       {
         title: 'Medical Microbiology & Immunology Texts',
         author: 'Ananthanarayan / Jawetz (Reference Search)',
         edition: 'Bacteriology, Virology & Immunity',
         tag: 'Microbiology',
-        desc: 'Browse open-access microbiology textbooks, bacteriology manuals, and immunology primers.',
+        why: 'Browse open-access microbiology textbooks, bacteriology manuals, and immunology primers.',
         archiveUrl: 'https://archive.org/search?query=medical+microbiology+immunology+textbook',
-        openLibUrl: 'https://openlibrary.org/search?q=medical+microbiology'
+        altLabel: 'Open Library',
+        altUrl: 'https://openlibrary.org/search?q=medical+microbiology'
       },
       {
         title: 'Forensic Medicine & Toxicology Archives',
         author: 'Modi / Reddy (Reference Search)',
         edition: 'Medical Jurisprudence & Ethics',
         tag: 'Forensic Medicine',
-        desc: 'Explore historical and standard references on medical jurisprudence, toxicology, and ethics.',
+        why: 'Explore historical and standard references on medical jurisprudence, toxicology, and ethics.',
         archiveUrl: 'https://archive.org/search?query=forensic+medicine+toxicology+india',
-        openLibUrl: 'https://openlibrary.org/search?q=forensic+medicine+toxicology'
+        altLabel: 'Open Library',
+        altUrl: 'https://openlibrary.org/search?q=forensic+medicine+toxicology'
       },
       {
         title: 'Practice of Medicine & Clinical Diagnosis',
         author: 'Davidson / Harrison (Reference Search)',
         edition: 'Internal Medicine & Case Approach',
         tag: 'Practice of Medicine',
-        desc: 'Open reference searches for clinical examination, internal medicine, and differential diagnosis.',
+        why: 'Open reference searches for clinical examination, internal medicine, and differential diagnosis.',
         archiveUrl: 'https://archive.org/search?query=clinical+medicine+physical+diagnosis+textbook',
-        openLibUrl: 'https://openlibrary.org/search?q=practice+of+medicine'
+        altLabel: 'Open Library',
+        altUrl: 'https://openlibrary.org/search?q=practice+of+medicine'
       },
       {
         title: 'Surgery, Wound Care & First Aid Manuals',
         author: 'Bailey & Love / Das (Reference Search)',
         edition: 'Principles of Surgery & Emergencies',
         tag: 'Surgery & First Aid',
-        desc: 'Reference searches for surgical principles, wound management, and emergency first-aid guides.',
+        why: 'Reference searches for surgical principles, wound management, and emergency first-aid guides.',
         archiveUrl: 'https://archive.org/search?query=principles+of+surgery+first+aid+manual',
-        openLibUrl: 'https://openlibrary.org/search?q=surgery+textbook'
+        altLabel: 'Open Library',
+        altUrl: 'https://openlibrary.org/search?q=surgery+textbook'
       },
       {
         title: 'Obstetrics, Gynaecology & MCH References',
         author: 'DC Dutta / Williams (Reference Search)',
         edition: 'Maternal & Reproductive Health',
         tag: 'Obstetrics & Gynaecology',
-        desc: 'Browse open obstetrics and gynaecology manuals, maternal care protocols, and historical classics.',
+        why: 'Browse open obstetrics and gynaecology manuals, maternal care protocols, and historical classics.',
         archiveUrl: 'https://archive.org/search?query=obstetrics+gynecology+textbook+medical',
-        openLibUrl: 'https://openlibrary.org/search?q=obstetrics+gynecology'
+        altLabel: 'Open Library',
+        altUrl: 'https://openlibrary.org/search?q=obstetrics+gynecology'
       },
       {
         title: 'Preventive & Community Medicine Texts',
         author: 'Park (Reference Search)',
         edition: 'Epidemiology & Public Health',
         tag: 'Community Medicine',
-        desc: 'Search epidemiology, biostatistics, immunization, and preventive medicine handbooks.',
+        why: 'Search epidemiology, biostatistics, immunization, and preventive medicine handbooks.',
         archiveUrl: 'https://archive.org/search?query=preventive+social+medicine+epidemiology',
-        openLibUrl: 'https://openlibrary.org/search?q=community+medicine+epidemiology'
+        altLabel: 'Open Library',
+        altUrl: 'https://openlibrary.org/search?q=community+medicine+epidemiology'
       },
       {
         title: 'Fundamentals of Psychology & Psychiatry',
         author: 'Morgan & King / ICD Guides (Reference Search)',
         edition: 'Behavioural Science & Mental Health',
         tag: 'Psychology & Psychiatry',
-        desc: 'Open references for foundational psychology, mental status examination, and clinical psychiatry.',
+        why: 'Open references for foundational psychology, mental status examination, and clinical psychiatry.',
         archiveUrl: 'https://archive.org/search?query=fundamentals+of+psychology+clinical+psychiatry',
-        openLibUrl: 'https://openlibrary.org/search?q=psychology+psychiatry+textbook'
+        altLabel: 'Open Library',
+        altUrl: 'https://openlibrary.org/search?q=psychology+psychiatry+textbook'
       }
     ];
 
@@ -2634,6 +2905,56 @@
       loadVisitorData();
     }
 
+
+    // === Subtle Offline Web Audio UI Sound Engine ===
+    const SOUND_KEY = 'veerseem_v2_sound';
+    const SoundFX = window.SoundFX = {
+      ctx: null,
+      enabled: safeGet(SOUND_KEY, 'on') !== 'off',
+      unlock() {
+        try {
+          if (!this.ctx) {
+            const AC = window.AudioContext || window.webkitAudioContext;
+            if (!AC) return null;
+            this.ctx = new AC();
+          }
+          if (this.ctx.state === 'suspended') this.ctx.resume().catch(() => {});
+          return this.ctx;
+        } catch { return null; }
+      },
+      tone(freq, endFreq, dur, vol = 0.055, type = 'sine', delay = 0) {
+        if (!this.enabled) return;
+        const ctx = this.unlock();
+        if (!ctx) return;
+        try {
+          const t0 = ctx.currentTime + delay;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, t0);
+          if (endFreq && endFreq !== freq) osc.frequency.exponentialRampToValueAtTime(endFreq, t0 + dur);
+          gain.gain.setValueAtTime(0.0001, t0);
+          gain.gain.linearRampToValueAtTime(vol, t0 + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+          osc.connect(gain); gain.connect(ctx.destination);
+          osc.start(t0); osc.stop(t0 + dur + 0.02);
+        } catch {}
+      },
+      open()   { this.tone(330, 523.25, 0.16, 0.055, 'sine', 0); this.tone(495, 659.25, 0.18, 0.03, 'triangle', 0.045); },
+      close()  { this.tone(460, 270, 0.13, 0.045, 'sine', 0); },
+      tab()    { this.tone(520, 620, 0.055, 0.028, 'sine', 0); },
+      lesson() { this.tone(392, 587.33, 0.095, 0.038, 'sine', 0); },
+      save()   { this.tone(523.25, 523.25, 0.11, 0.045, 'sine', 0); this.tone(659.25, 783.99, 0.16, 0.045, 'sine', 0.085); }
+    };
+    function applySoundBtn() {
+      const btn = document.getElementById('soundBtn');
+      if (!btn) return;
+      btn.innerHTML = SoundFX.enabled ? ICONS.volOn : ICONS.volOff;
+      btn.classList.toggle('muted', !SoundFX.enabled);
+      btn.title = SoundFX.enabled ? 'Sound ON — click to mute' : 'Sound OFF — click to unmute';
+      btn.setAttribute('aria-pressed', String(SoundFX.enabled));
+    }
+
     function showToast(msg) {
       const wrap = document.getElementById('toastWrap');
       const el = document.createElement('div');
@@ -2658,7 +2979,8 @@
     }
 
     function applyReaderFontSize() {
-      state.readerSize = Math.min(22, Math.max(14, state.readerSize));
+      const n = Number(state.readerSize);
+      state.readerSize = Math.min(22, Math.max(14, Number.isFinite(n) ? n : 16.5));
       document.documentElement.style.setProperty('--reader-size', state.readerSize + 'px');
       safeSet(STORE_KEYS.fontSize, String(state.readerSize));
     }
@@ -2670,9 +2992,9 @@
       document.getElementById('navSyllabusBtn').textContent = t('1st Yr Syllabus', 'प्रथम वर्ष पाठ्यक्रम');
       document.getElementById('navBooksBtn').textContent = t('Books', 'पुस्तकें');
       const ns = document.getElementById('navStaffBtn');
-      if (ns) ns.textContent = t('Faculty & Staff', 'शिक्षक एवं स्टाफ');
+      if (ns) ns.textContent = t('College & Staff', 'महाविद्यालय एवं स्टाफ');
       const sh = document.getElementById('staffHeading');
-      if (sh) sh.textContent = t('College Faculty & Staff Directory', 'महाविद्यालय शिक्षक एवं स्टाफ निर्देशिका');
+      if (sh) sh.textContent = t('SHMCG College Portal & Staff Directory', 'SHMCG महाविद्यालय पोर्टल एवं स्टाफ निर्देशिका');
       const ss = document.getElementById('staffSub');
       if (ss) ss.textContent = t('Shaheed Raja Hari Prasad Mal Government Homeopathic Medical College & Hospital, Gorakhpur', 'शहीद राजा हरि प्रसाद मल्ल राजकीय होम्योपैथिक मेडिकल कॉलेज एवं अस्पताल, गोरखपुर');
       const si = document.getElementById('staffSearchInput');
@@ -2907,10 +3229,27 @@
       });
     }
 
-    function openModal(id) { document.getElementById(id).classList.add('open'); document.body.style.overflow = 'hidden'; }
+    function openModal(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      if (el._closeTimer) { clearTimeout(el._closeTimer); el._closeTimer = null; }
+      el.classList.remove('closing');
+      void el.offsetWidth;
+      el.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      SoundFX.open();
+    }
     function closeModal(id) {
-      document.getElementById(id).classList.remove('open');
-      if (!document.querySelectorAll('.modal-backdrop.open').length) document.body.style.overflow = '';
+      const el = document.getElementById(id);
+      if (!el || !el.classList.contains('open')) return;
+      if (el._closeTimer) clearTimeout(el._closeTimer);
+      SoundFX.close();
+      el.classList.add('closing');
+      el._closeTimer = setTimeout(() => {
+        el._closeTimer = null;
+        el.classList.remove('open', 'closing');
+        if (!document.querySelectorAll('.modal-backdrop.open').length) document.body.style.overflow = '';
+      }, 210);
     }
 
     function openSubject(sIdx, tIdx = 0) {
@@ -2962,7 +3301,7 @@
         btn.addEventListener('click', () => {
           const list = nav.querySelector('#chList_' + btn.dataset.chToggle);
           if (list) {
-            const collapsed = list.classList.toggle('collapsed');
+            const collapsed = list.classList.toggle('collapsed'); SoundFX.tab();
             btn.classList.toggle('is-collapsed', collapsed);
             btn.setAttribute('aria-expanded', String(!collapsed));
           }
@@ -2971,7 +3310,7 @@
 
       nav.querySelectorAll('.topic-btn').forEach(btn => {
         btn.addEventListener('click', () => {
-          state.activeTopicIdx = Number(btn.dataset.topic);
+          state.activeTopicIdx = Number(btn.dataset.topic); SoundFX.lesson();
           renderReaderSidebar();
           renderReaderContent();
           saveLastVisited(state.activeSubjectIdx, state.activeTopicIdx);
@@ -3028,7 +3367,7 @@
             <span class="sep">›</span>
             <strong>${esc(t(enTitle, hiTitle))}</strong>
           </div>
-          <div class="reader-scroll-progress" aria-hidden="true"><div class="reader-scroll-progress-bar" id="readerScrollBar"></div></div>
+          
           <div class="lesson-header-row">
             <h3>${esc(t(enTitle, hiTitle))}</h3>
           </div>
@@ -3065,14 +3404,14 @@
       `;
 
       pane.querySelector('#prevTopicBtn').addEventListener('click', () => {
-        state.activeTopicIdx = (state.activeTopicIdx - 1 + subj.topics.length) % subj.topics.length;
+        state.activeTopicIdx = (state.activeTopicIdx - 1 + subj.topics.length) % subj.topics.length; SoundFX.lesson();
         renderReaderSidebar();
         renderReaderContent();
         saveLastVisited(state.activeSubjectIdx, state.activeTopicIdx);
         pane.scrollTo({ top: 0, behavior: 'smooth' });
       });
       pane.querySelector('#nextTopicBtn').addEventListener('click', () => {
-        state.activeTopicIdx = (state.activeTopicIdx + 1) % subj.topics.length;
+        state.activeTopicIdx = (state.activeTopicIdx + 1) % subj.topics.length; SoundFX.lesson();
         renderReaderSidebar();
         renderReaderContent();
         saveLastVisited(state.activeSubjectIdx, state.activeTopicIdx);
@@ -3101,20 +3440,13 @@
         tab.addEventListener('click', () => {
           if (state.readerTab === tab.dataset.rtab) return;
           state.readerTab = tab.dataset.rtab;
+          SoundFX.tab();
           renderReaderContent();
           const b = pane.querySelector('#readerTabBody');
           if (b) { b.classList.remove('tab-swap'); void b.offsetWidth; b.classList.add('tab-swap'); }
         });
       });
 
-      const scrollBar = pane.querySelector('#readerScrollBar');
-      pane.onscroll = () => {
-        if (!scrollBar) return;
-        const max = pane.scrollHeight - pane.clientHeight;
-        const pct = max > 0 ? Math.min(100, Math.round((pane.scrollTop / max) * 100)) : 0;
-        scrollBar.style.width = pct + '%';
-      };
-      if (scrollBar) scrollBar.style.width = '0%';
 
       const body = pane.querySelector('#readerTabBody');
       if (state.readerTab === 'study') {
@@ -3211,7 +3543,7 @@
             topicTitle: enTitle, text: val, createdAt: Date.now()
           });
           saveVisitorNotes(); renderGrid(); renderReaderContent();
-          showToast(t('Note saved!', 'नोट सहेजा गया!'));
+          SoundFX.save(); showToast(t('Note saved!', 'नोट सहेजा गया!'));
         });
         body.querySelectorAll('[data-del-note]').forEach(btn => {
           btn.addEventListener('click', () => {
@@ -3240,7 +3572,7 @@
             topicTitle: enTitle, question: val, answer: '', status: 'open', createdAt: Date.now()
           });
           saveVisitorDoubts(); renderGrid(); renderReaderContent();
-          showToast(t('Doubt saved!', 'डाउट सहेजा गया!'));
+          SoundFX.save(); showToast(t('Doubt saved!', 'डाउट सहेजा गया!'));
         });
         bindDoubtCardActions(body);
       } else if (state.readerTab === 'wiki') {
@@ -3258,6 +3590,7 @@
         const res = await fetch(`https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=${encodeURIComponent(query)}&format=json&pageSize=5`);
         if (!res.ok) throw new Error('Europe PMC unavailable');
         const data = await res.json();
+        if (!container || !container.isConnected) return;
         const items = data.resultList?.result || [];
         if (!items.length) throw new Error('No articles');
         container.innerHTML = `
@@ -3272,12 +3605,13 @@
               <div class="journal-item">
                 <h5>${esc(title)}</h5>
                 <div class="journal-meta">${esc(author)} · <strong>${esc(journal)}</strong> ${year ? '(' + esc(year) + ')' : ''}</div>
-                <a class="wiki-source-btn" href="${esc(link)}" target="_blank" rel="noopener">Read Abstract on PubMed/PMC ${ICONS.ext}</a>
+                <a class="wiki-source-btn" href="${esc(safeUrl(link))}" target="_blank" rel="noopener">Read Abstract on PubMed/PMC ${ICONS.ext}</a>
               </div>
             `;
           }).join('')}
         `;
       } catch {
+        if (!container || !container.isConnected) return;
         container.innerHTML = `
           <h4>${ICONS.layers} ${t('Peer-Reviewed Journals & Databases', 'जर्नल एवं शोध डेटाबेस')}</h4>
           <p style="color:var(--mut); margin-bottom:10px;">${t('Live journal preview is temporarily unreachable. Browse peer-reviewed papers directly using the links below:', 'लाइव जर्नल प्रीव्यू अभी उपलब्ध नहीं है। नीचे दिए लिंक से सीधे शोध पत्र देखें:')}</p>
@@ -3304,6 +3638,7 @@
           data = null;
         }
       }
+      if (!container || !container.isConnected) return;
       const commonsUrl = `https://commons.wikimedia.org/w/index.php?search=${encodeURIComponent(displayTitle + ' diagram anatomy')}&title=Special:MediaSearch&type=image`;
       const gImgUrl = `https://www.google.com/search?tbm=isch&q=${encodeURIComponent(displayTitle + ' ' + subjName + ' labeled diagram')}`;
       const wikiUrl = data?.content_urls?.desktop?.page || `https://en.wikipedia.org/wiki/${encodeURIComponent(wikiTitle.replace(/ /g, '_'))}`;
@@ -3313,8 +3648,9 @@
         const imgUrl = (data.originalimage?.source && !data.originalimage.source.toLowerCase().endsWith('.tif'))
           ? data.originalimage.source
           : (data.thumbnail?.source || '');
-        const imgHTML = imgUrl
-          ? `<div class="topic-figure-img-wrap"><img src="${esc(imgUrl)}" alt="${esc(data.title || displayTitle)} figure" loading="lazy" onerror="this.parentElement.style.display='none'" /></div>`
+        const safeImg = imgUrl ? safeUrl(imgUrl) : '#';
+        const imgHTML = (imgUrl && safeImg !== '#')
+          ? `<div class="topic-figure-img-wrap"><img src="${esc(safeImg)}" alt="${esc(data.title || displayTitle)} figure" loading="lazy" onerror="this.parentElement.style.display='none'" /></div>`
           : `<p style="margin:0 0 6px; color:var(--mut); font-size:0.86rem;">${t('No inline thumbnail available for this specific Wikipedia entry. Open the Atlas / Image buttons below to view labeled plates.', 'इस प्रविष्टि के लिए सीधा चित्र उपलब्ध नहीं है। नीचे दिए गए बटन से लेबल किए गए चित्र देखें।')}</p>`;
         const extractHTML = data.extract
           ? `<div class="wiki-extract-inline"><strong>${t('Extended Reference (Wikipedia):', 'विस्तृत संदर्भ (विकिपीडिया):')}</strong> ${esc(data.extract)}</div>`
@@ -3328,7 +3664,7 @@
           ${data.description ? `<div class="topic-figure-caption"><strong>${t('Figure context:', 'चित्र विवरण:')}</strong> ${esc(data.description)}</div>` : ''}
           ${extractHTML}
           <div class="topic-figure-links">
-            <a class="wiki-source-btn" href="${esc(wikiUrl)}" target="_blank" rel="noopener">Wikipedia Full Article ${ICONS.ext}</a>
+            <a class="wiki-source-btn" href="${esc(safeUrl(wikiUrl))}" target="_blank" rel="noopener">Wikipedia Full Article ${ICONS.ext}</a>
             <a class="wiki-source-btn" href="${esc(commonsUrl)}" target="_blank" rel="noopener">Wikimedia Atlas Plates ${ICONS.ext}</a>
             <a class="wiki-source-btn" href="${esc(gImgUrl)}" target="_blank" rel="noopener">Google Images Diagrams ${ICONS.ext}</a>
           </div>
@@ -3356,8 +3692,10 @@
         if (!res.ok) throw new Error('Wiki unavailable');
         const data = await res.json();
         state.wikiCache[cacheKey] = data;
+        if (!container || !container.isConnected) return;
         renderWikiBox(data, container);
       } catch {
+        if (!container || !container.isConnected) return;
         container.innerHTML = `
           <p style="color:var(--mut); margin-bottom:8px;">${t('Live Wikipedia preview could not load right now. Open Wikipedia directly below:', 'लाइव विकिपीडिया अभी लोड नहीं हो सका। नीचे लिंक से सीधे देखें:')}</p>
           <a class="wiki-source-btn" href="https://en.wikipedia.org/wiki/${encodeURIComponent(wikiTitle.replace(/ /g, '_'))}" target="_blank" rel="noopener">Wikipedia: ${esc(displayTitle)} ${ICONS.ext}</a>
@@ -3365,8 +3703,9 @@
       }
     }
     function renderWikiBox(data, container) {
-      const thumb = data.thumbnail?.source ? `<img class="wiki-thumb" src="${esc(data.thumbnail.source)}" alt="${esc(data.title || 'Reference image')}" />` : '';
-      const pageUrl = data.content_urls?.desktop?.page || `https://en.wikipedia.org/wiki/${encodeURIComponent((data.title || '').replace(/ /g, '_'))}`;
+      const safeThumb = data.thumbnail?.source ? safeUrl(data.thumbnail.source) : '#';
+      const thumb = (data.thumbnail?.source && safeThumb !== '#') ? `<img class="wiki-thumb" src="${esc(safeThumb)}" alt="${esc(data.title || 'Reference image')}" />` : '';
+      const pageUrl = safeUrl(data.content_urls?.desktop?.page || `https://en.wikipedia.org/wiki/${encodeURIComponent((data.title || '').replace(/ /g, '_'))}`);
       container.innerHTML = `
         <div class="wiki-card">
           ${thumb}
@@ -3409,7 +3748,7 @@
     function bindDoubtCardActions(root) {
       root.querySelectorAll('[data-edit-ans]').forEach(btn => {
         btn.addEventListener('click', () => {
-          const box = root.querySelector('#ansBox_' + btn.dataset.editAns);
+          const box = Array.from(root.querySelectorAll('.ans-editor')).find(el => el.id === 'ansBox_' + btn.dataset.editAns);
           if (box) box.style.display = box.style.display === 'none' ? 'block' : 'none';
         });
       });
@@ -3417,14 +3756,14 @@
         btn.addEventListener('click', () => {
           const id = btn.dataset.saveAns;
           const item = state.doubts.find(x => x.id === id);
-          const inp = root.querySelector('#ansInput_' + id);
+          const inp = Array.from(root.querySelectorAll('textarea')).find(el => el.id === 'ansInput_' + id);
           if (item && inp) {
             item.answer = inp.value.trim();
             if (item.answer) item.status = 'resolved';
             saveVisitorDoubts();
             if (document.getElementById('readerModal').classList.contains('open')) renderReaderContent();
             if (document.getElementById('hubModal').classList.contains('open')) renderHubModal();
-            showToast(t('Answer saved to doubt!', 'उत्तर डाउट में सहेजा गया!'));
+            SoundFX.save(); showToast(t('Answer saved to doubt!', 'उत्तर डाउट में सहेजा गया!'));
           }
         });
       });
@@ -3501,6 +3840,7 @@
           const name = body.querySelector('#suName').value.trim();
           const email = body.querySelector('#suEmail').value.trim().toLowerCase();
           const pass = body.querySelector('#suPass').value;
+          if (!name || !email || pass.length < 4) { showToast(t('Please enter a valid name, email/username, and a password of at least 4 characters.', 'कृपया सही नाम, ईमेल/यूज़रनेम और कम से कम 4 अक्षरों का पासवर्ड लिखें।')); return; }
           const all = getAllUsers();
           if (all.some(u => u.email === email)) { showToast(t('That email/username already exists. Please sign in.', 'यह खाता पहले से मौजूद है, कृपया साइन इन करें।')); return; }
           const newUser = { id: 'u_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6), name, email, hash: simpleHash(pass), color: AVATAR_COLORS[all.length % AVATAR_COLORS.length], createdAt: Date.now() };
@@ -3577,11 +3917,11 @@
         `;
         body.querySelector('#hubAddNoteBtn').addEventListener('click', () => {
           const sId = body.querySelector('#hubNoteSubj').value;
-          const subj = SUBJECTS.find(s => s.id === sId);
+          const subj = SUBJECTS.find(s => s.id === sId) || SUBJECTS[0];
           const val = body.querySelector('#hubNoteText').value.trim();
-          if (!val) { showToast(t('Please write a note first.', 'पहले नोट लिखें।')); return; }
+          if (!val || !subj) { showToast(t('Please write a note first.', 'पहले नोट लिखें।')); return; }
           state.notes.unshift({ id: 'n_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6), subjectId: subj.id, subjectName: subj.en, topicIdx: 0, topicTitle: t('General Note', 'सामान्य नोट'), text: val, createdAt: Date.now() });
-          saveVisitorNotes(); renderGrid(); renderHubModal(); showToast(t('Note saved!', 'नोट सहेजा गया!'));
+          saveVisitorNotes(); renderGrid(); renderHubModal(); SoundFX.save(); showToast(t('Note saved!', 'नोट सहेजा गया!'));
         });
         body.querySelectorAll('[data-hub-del-note]').forEach(btn => btn.addEventListener('click', () => {
           state.notes = state.notes.filter(x => x.id !== btn.dataset.hubDelNote);
@@ -3599,11 +3939,11 @@
         `;
         body.querySelector('#hubAddDoubtBtn').addEventListener('click', () => {
           const sId = body.querySelector('#hubDoubtSubj').value;
-          const subj = SUBJECTS.find(s => s.id === sId);
+          const subj = SUBJECTS.find(s => s.id === sId) || SUBJECTS[0];
           const val = body.querySelector('#hubDoubtText').value.trim();
-          if (!val) { showToast(t('Please enter your doubt first.', 'पहले अपना डाउट लिखें।')); return; }
+          if (!val || !subj) { showToast(t('Please enter your doubt first.', 'पहले अपना डाउट लिखें।')); return; }
           state.doubts.unshift({ id: 'd_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6), subjectId: subj.id, subjectName: subj.en, topicIdx: 0, topicTitle: t('General Doubt', 'सामान्य डाउट'), question: val, answer: '', status: 'open', createdAt: Date.now() });
-          saveVisitorDoubts(); renderGrid(); renderHubModal(); showToast(t('Doubt saved!', 'डाउट सहेजा गया!'));
+          saveVisitorDoubts(); renderGrid(); renderHubModal(); SoundFX.save(); showToast(t('Doubt saved!', 'डाउट सहेजा गया!'));
         });
         bindDoubtCardActions(body);
       } else {
@@ -3624,7 +3964,8 @@
           const url = URL.createObjectURL(blob);
           const a = document.createElement('a'); a.href = url;
           a.download = `veerseem-dip-notes-${(state.currentUser?.name || 'guest').replace(/\s+/g, '-').toLowerCase()}.json`;
-          document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+          document.body.appendChild(a); a.click(); a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
           showToast(t('Backup downloaded!', 'बैकअप डाउनलोड हो गया!'));
         });
         body.querySelector('#importDataInput').addEventListener('change', e => {
@@ -3633,8 +3974,10 @@
           reader.onload = () => {
             try {
               const data = JSON.parse(String(reader.result));
-              if (Array.isArray(data.notes)) state.notes = data.notes;
-              if (Array.isArray(data.doubts)) state.doubts = data.doubts;
+              if (!data || typeof data !== 'object') throw new Error('Invalid');
+              const isRec = x => x && typeof x === 'object' && typeof x.id === 'string';
+              if (Array.isArray(data.notes)) state.notes = data.notes.filter(x => isRec(x) && typeof x.text === 'string');
+              if (Array.isArray(data.doubts)) state.doubts = data.doubts.filter(x => isRec(x) && typeof x.question === 'string');
               saveVisitorNotes(); saveVisitorDoubts(); renderGrid(); renderHubModal();
               showToast(t('Backup restored successfully!', 'बैकअप सफलतापूर्वक वापस आ गया!'));
             } catch { showToast(t('Invalid backup JSON file.', 'गलत बैकअप फ़ाइल।')); }
@@ -3677,15 +4020,24 @@
       document.getElementById('navBooksBtn').addEventListener('click', () => document.getElementById('booksSection').scrollIntoView({ behavior: 'smooth' }));
       document.getElementById('heroBooksBtn').addEventListener('click', () => document.getElementById('booksSection').scrollIntoView({ behavior: 'smooth' }));
 
+      applySoundBtn();
+      document.getElementById('soundBtn').addEventListener('click', () => {
+        SoundFX.enabled = !SoundFX.enabled;
+        safeSet(SOUND_KEY, SoundFX.enabled ? 'on' : 'off');
+        applySoundBtn();
+        if (SoundFX.enabled) SoundFX.tab();
+        showToast(SoundFX.enabled ? t('Sound effects ON', 'साउंड चालू') : t('Sound effects OFF', 'साउंड बंद'));
+      });
       document.getElementById('themeBtn').addEventListener('click', () => {
         state.theme = state.theme === 'light' ? 'dark' : 'light';
         safeSet(STORE_KEYS.theme, state.theme);
         applyTheme();
+        SoundFX.tab();
       });
       document.getElementById('langBtn').addEventListener('click', () => {
         state.lang = state.lang === 'hi' ? 'en' : 'hi';
         safeSet(STORE_KEYS.lang, state.lang);
-        applyStaticText(); renderCategoryShowcase(); renderChips(); renderGrid(); renderSyllabus();
+        applyStaticText(); renderCategoryShowcase(); renderChips(); renderGrid(); renderSyllabus(); if (typeof renderStaff === 'function') renderStaff(); if (typeof renderCollegePortal === 'function') renderCollegePortal();
         if (document.getElementById('readerModal').classList.contains('open')) {
           const s = SUBJECTS[state.activeSubjectIdx];
           document.getElementById('readerTitle').textContent = t(s.en, s.hi);
@@ -3722,16 +4074,21 @@
         document.getElementById(id).addEventListener('click', e => { if (e.target.id === id) closeModal(id); });
       });
       document.addEventListener('keydown', e => {
+      const vsDlg = document.getElementById('vs');
       const rm = document.getElementById('readerModal');
-      if (rm && rm.classList.contains('open') && !['INPUT', 'TEXTAREA', 'SELECT'].includes((document.activeElement || {}).tagName)) {
+      if (rm && rm.classList.contains('open') && !(vsDlg && vsDlg.open) && !e.ctrlKey && !e.metaKey && !e.altKey && !['INPUT', 'TEXTAREA', 'SELECT'].includes((document.activeElement || {}).tagName)) {
         const subj = SUBJECTS[state.activeSubjectIdx];
+        if (!subj || !subj.topics || !subj.topics.length) {
+          if (e.key === 'Escape') ['readerModal', 'authModal', 'hubModal'].forEach(closeModal);
+          return;
+        }
         if (e.key === 'ArrowRight') {
-          state.activeTopicIdx = (state.activeTopicIdx + 1) % subj.topics.length;
+          state.activeTopicIdx = (state.activeTopicIdx + 1) % subj.topics.length; SoundFX.lesson();
           renderReaderSidebar(); renderReaderContent();
           saveLastVisited(state.activeSubjectIdx, state.activeTopicIdx);
           document.getElementById('lessonPane').scrollTo({ top: 0, behavior: 'smooth' });
         } else if (e.key === 'ArrowLeft') {
-          state.activeTopicIdx = (state.activeTopicIdx - 1 + subj.topics.length) % subj.topics.length;
+          state.activeTopicIdx = (state.activeTopicIdx - 1 + subj.topics.length) % subj.topics.length; SoundFX.lesson();
           renderReaderSidebar(); renderReaderContent();
           saveLastVisited(state.activeSubjectIdx, state.activeTopicIdx);
           document.getElementById('lessonPane').scrollTo({ top: 0, behavior: 'smooth' });
@@ -3751,7 +4108,6 @@
     renderGrid();
     renderSyllabus();
     renderBooks();
-    if (typeof renderStaff === 'function') renderStaff();
     bindEvents();
   
     // === Subtle 3D Card Tilt & Specular Sheen ===
@@ -3896,7 +4252,7 @@
         `<button class="staff-chip ${activeStaffCat === c.id ? 'active' : ''}" data-staff-cat="${c.id}" type="button">${esc(t(c.en, c.hi))} (${c.count})</button>`
       ).join('');
       chipsEl.querySelectorAll('.staff-chip').forEach(btn => {
-        btn.addEventListener('click', () => { activeStaffCat = btn.dataset.staffCat; renderStaff(); });
+        btn.addEventListener('click', () => { activeStaffCat = btn.dataset.staffCat; if (window.SoundFX) SoundFX.tab(); renderStaff(); });
       });
 
       const q = staffQuery.trim().toLowerCase();
@@ -3945,12 +4301,269 @@
 
     (function bindStaffControls() {
       const btn = document.getElementById('navStaffBtn');
-      if (btn) btn.addEventListener('click', () => document.getElementById('staffSection').scrollIntoView({ behavior: 'smooth' }));
+      if (btn) btn.addEventListener('click', () => document.getElementById('staffSection')?.scrollIntoView({ behavior: 'smooth' }));
       const inp = document.getElementById('staffSearchInput');
       if (inp) inp.addEventListener('input', (e) => { staffQuery = e.target.value; renderStaff(); });
       renderStaff();
     })();
 
+  
+    /* === OFFICIAL SHMCG WEBSITE CONTENT (https://www.shmcg.ac.in/) === */
+    const SHMCG_DIGNITARIES = [
+      { name: 'Shri Narendra Modi', roleEn: "Hon'ble Prime Minister", roleHi: 'माननीय प्रधानमंत्री', regionEn: 'India', regionHi: 'भारत' },
+      { name: 'Shri Yogi Adityanath', roleEn: "Hon'ble Chief Minister", roleHi: 'माननीय मुख्यमंत्री', regionEn: 'Uttar Pradesh', regionHi: 'उत्तर प्रदेश' },
+      { name: "Dr. Daya Shankar Mishra 'Dayalu'", roleEn: "Hon'ble AYUSH Minister", roleHi: 'माननीय आयुष मंत्री', regionEn: 'Uttar Pradesh', regionHi: 'उत्तर प्रदेश' },
+      { name: 'Shri Ranjan Kumar', roleEn: 'Principal Secretary, AYUSH', roleHi: 'प्रमुख सचिव, आयुष', regionEn: 'Uttar Pradesh', regionHi: 'उत्तर प्रदेश' },
+      { name: 'Shri Gouri Shankar Priyadarshi', roleEn: 'Director General, AYUSH', roleHi: 'महानिदेशक, आयुष', regionEn: 'Uttar Pradesh', regionHi: 'उत्तर प्रदेश' },
+      { name: 'Mr. Madan Singh Garbyal', roleEn: 'Special Secretary, AYUSH', roleHi: 'विशेष सचिव, आयुष', regionEn: 'Uttar Pradesh', regionHi: 'उत्तर प्रदेश' },
+      { name: 'Prof. Dr. Pramod Kumar Singh', roleEn: 'Director (Homeopathy)', roleHi: 'निदेशक (होम्योपैथी)', regionEn: 'Uttar Pradesh', regionHi: 'उत्तर प्रदेश' }
+    ];
+
+    const SHMCG_FACILITIES = [
+      ['OPD / IPD Services', 'ओपीडी / आईपीडी सेवाएं'],
+      ['Central Library', 'केंद्रीय पुस्तकालय'],
+      ['Auditorium', 'सभागार (ऑडिटोरियम)'],
+      ['Multi-Purpose Hall', 'बहुउद्देशीय हॉल'],
+      ['Academic Block', 'शैक्षणिक ब्लॉक'],
+      ['Administrative Block', 'प्रशासनिक ब्लॉक'],
+      ['Boys & Girls Hostel', 'छात्र एवं छात्रावास'],
+      ['Residential Block', 'आवासीय ब्लॉक'],
+      ['Guest House', 'अतिथि गृह'],
+      ['Garden Area', 'उद्यान क्षेत्र']
+    ];
+
+    const SHMCG_NOTICES = [
+      { date: '06-09-2025', en: 'What documents are required at the time of Joining/Reporting in allotted ASU&H College?', hi: 'आवंटित ASU&H कॉलेज में रिपोर्टिंग/जॉइनिंग के समय आवश्यक दस्तावेज़।' },
+      { date: '03-05-2023', en: 'Exam Notice 2023', hi: 'परीक्षा सूचना 2023' },
+      { date: '27-01-2023', en: 'Important Notice Regarding Demand Draft', hi: 'डिमांड ड्राफ्ट संबंधी महत्वपूर्ण सूचना' },
+      { date: '11-11-2022', en: 'Guest Lecturer Appointment Notification', hi: 'अतिथि प्रवक्ता नियुक्ति अधिसूचना' },
+      { date: '04-08-2022', en: 'Azadi Ka Amrit Mahotsav — Government of India Initiative', hi: 'आज़ादी का अमृत महोत्सव — भारत सरकार की पहल' },
+      { date: '05-02-2022', en: 'Documents Required At Reporting Time (BHMS Admission 2021-22)', hi: 'रिपोर्टिंग समय आवश्यक दस्तावेज़ (BHMS प्रवेश 2021-22)' },
+      { date: '05-02-2022', en: 'Medical Certificate Format', hi: 'मेडिकल प्रमाण पत्र प्रारूप' },
+      { date: '23-09-2019', en: 'Student Classes 2019-20 Notice', hi: 'छात्र कक्षाएं 2019-20 सूचना' },
+      { date: '23-09-2019', en: 'New Updated Hostel Fees', hi: 'नवीनतम अद्यतन छात्रावास शुल्क' }
+    ];
+
+    let activeCollegeTab = 'overview';
+
+    function renderCollegePortal() {
+      // Update tab button labels for EN/HI
+      const tabLabels = {
+        overview: t('🏛️ Overview & Campus', '🏛️ परिचय एवं परिसर'),
+        staff: t('👥 Faculty & Staff (62)', '👥 शिक्षक एवं स्टाफ (62)'),
+        notices: t('📢 Notices & Updates (9)', '📢 सूचनाएं एवं अपडेट (9)'),
+        contact: t('☎️ Contact & Links', '☎️ संपर्क एवं लिंक')
+      };
+      document.querySelectorAll('.college-tab').forEach(btn => {
+        const key = btn.dataset.ctab;
+        if (tabLabels[key]) btn.textContent = tabLabels[key];
+        const isActive = key === activeCollegeTab;
+        btn.classList.toggle('active', isActive);
+        btn.setAttribute('aria-selected', String(isActive));
+      });
+      document.querySelectorAll('.college-pane').forEach(pane => {
+        pane.classList.toggle('active', pane.id === 'cpane-' + activeCollegeTab);
+      });
+
+      const ov = document.getElementById('collegeOverviewContainer');
+      if (ov) {
+        ov.innerHTML = `
+          <div class="college-stats-grid">
+            <div class="college-stat-card">
+              <div class="college-stat-num">62,766.56 m²</div>
+              <div class="college-stat-label">${t('Total Campus Area', 'कुल परिसर क्षेत्रफल')}</div>
+            </div>
+            <div class="college-stat-card">
+              <div class="college-stat-num">40,798 m²</div>
+              <div class="college-stat-label">${t('Constructed Area', 'निर्मित क्षेत्रफल')}</div>
+            </div>
+            <div class="college-stat-card">
+              <div class="college-stat-num">250+ / day</div>
+              <div class="college-stat-label">${t('Hospital OPD Patients', 'प्रतिदिन ओपीडी रोगी')}</div>
+            </div>
+            <div class="college-stat-card">
+              <div class="college-stat-num">62</div>
+              <div class="college-stat-label">${t('Faculty & Staff Members', 'शिक्षक एवं स्टाफ सदस्य')}</div>
+            </div>
+          </div>
+
+          <div class="college-info-grid">
+            <div class="college-card">
+              <h4>🎯 ${t('Vision & Mission', 'दृष्टि एवं लक्ष्य')}</h4>
+              <p><strong>${t('Vision:', 'दृष्टि:')}</strong> ${t('To enhance the scope, standards, and awareness of Homoeopathy and Homeopaths to the level of other globally accepted medical practices, focusing on value systems, scientific thinking, research aptitude, and public confidence through innovation.', 'होम्योपैथी और होम्योपैथिक चिकित्सकों के स्तर, जागरूकता एवं मानकों को वैश्विक रूप से स्वीकृत चिकित्सा पद्धतियों के समकक्ष लाना तथा वैज्ञानिक सोच, अनुसंधान और नवाचार द्वारा जन-विश्वास बढ़ाना।')}</p>
+              <p><strong>${t('Mission:', 'लक्ष्य:')}</strong> ${t('To develop well-qualified, technically sound professionals capable of adopting modern technologies, innovative research ideas, social commitment, and high ethical values through experienced faculty and interactive teaching-learning.', 'अनुभवी शिक्षकों और संवादात्मक शिक्षण के माध्यम से उच्च योग्य, तकनीकी रूप से दक्ष, नैतिक मूल्यों और सामाजिक प्रतिबद्धता से युक्त चिकित्सक तैयार करना।')}</p>
+            </div>
+
+            <div class="college-card">
+              <h4>🏥 ${t('Hospital, Admissions & AYUSH', 'अस्पताल, प्रवेश एवं आयुष')}</h4>
+              <p><strong>${t('BHMS Admissions:', 'BHMS प्रवेश:')}</strong> ${t('Bachelor of Homoeopathic Medicine and Surgery (BHMS) program maintaining standards as per Central Council of Homeopathy (CCH) Regulation 2013.', 'केंद्रीय होम्योपैथी परिषद (CCH) विनियम 2013 के मानकों के अनुरूप बैचलर ऑफ होम्योपैथिक मेडिसिन एंड सर्जरी (BHMS) पाठ्यक्रम।')}</p>
+              <p><strong>${t('Clinical Hospital:', 'चिकित्सालय:')}</strong> ${t('Operates Homoeopathic and clinical specialty clinics catering to more than 250 patients daily across medicine, surgery, and allied branches.', 'प्रतिदिन 250 से अधिक रोगियों की सेवा करने वाला होम्योपैथिक और क्लिनिकल अस्पताल।')}</p>
+              <p><strong>${t('Ministry of AYUSH:', 'आयुष मंत्रालय:')}</strong> ${t('Formed on 9 November 2014 (formerly Department of ISM&H, created March 1995; renamed Department of AYUSH in November 2003).', '9 नवंबर 2014 को गठित (पूर्व में मार्च 1995 में निर्मित ISM&H विभाग; नवंबर 2003 में आयुष विभाग नामित)।')}</p>
+            </div>
+          </div>
+
+          <div class="college-card" style="margin-bottom:18px;">
+            <h4>💬 ${t("Principal's Message", 'प्राचार्य का संदेश')}</h4>
+            <p class="principal-quote">${t('“This Homeopathic Medical College & Hospital is equipped with facilities on both the academic and clinical sides. We provide education and clinical training by experienced physicians and teachers across disciplines.”', '“यह होम्योपैथिक मेडिकल कॉलेज एवं अस्पताल शैक्षणिक और क्लिनिकल दोनों पक्षों में सुसज्जित है। हम अनुभवी चिकित्सकों और शिक्षकों द्वारा गुणवत्तापूर्ण शिक्षा और क्लिनिकल प्रशिक्षण प्रदान करते हैं।”')}</p>
+            <p style="font-weight:700; color:var(--ok);">— Dr. Rajesh Kumar Verma, ${t('Principal', 'प्राचार्य')}</p>
+          </div>
+
+          <div class="college-card" style="margin-bottom:18px;">
+            <h4>🏢 ${t('Campus Facilities', 'परिसर सुविधाएं')}</h4>
+            <div class="facilities-wrap">
+              ${SHMCG_FACILITIES.map(f => `<span class="facility-pill">${esc(t(f[0], f[1]))}</span>`).join('')}
+            </div>
+          </div>
+
+          <h4 class="college-subhead">🎖️ ${t('Leadership & Administration', 'नेतृत्व एवं प्रशासन')}</h4>
+          <div class="dignitaries-grid">
+            ${SHMCG_DIGNITARIES.map(d => `
+              <div class="dignitary-card">
+                <div class="dignitary-name">${esc(d.name)}</div>
+                <div class="dignitary-role">${esc(t(d.roleEn, d.roleHi))}</div>
+                <div class="dignitary-region">${esc(t(d.regionEn, d.regionHi))}</div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }
+
+      const nc = document.getElementById('collegeNoticesContainer');
+      if (nc) {
+        nc.innerHTML = `
+          <div class="notice-list">
+            ${SHMCG_NOTICES.map(n => `
+              <div class="notice-item">
+                <span class="notice-date">${esc(n.date)}</span>
+                <span class="notice-title">${esc(t(n.en, n.hi))}</span>
+                <a class="btn btn-sm btn-ghost" href="https://www.shmcg.ac.in/Home/News" target="_blank" rel="noopener">${t('View ↗', 'देखें ↗')}</a>
+              </div>
+            `).join('')}
+          </div>
+          <p style="margin-top:12px; font-size:0.8rem; color:var(--mut);">
+            ${t('Source: Official SHMCG News & Events portal.', 'स्रोत: आधिकारिक SHMCG समाचार एवं सूचना पोर्टल।')}
+            <a href="https://www.shmcg.ac.in/Home/News" target="_blank" rel="noopener" style="color:var(--acc); font-weight:600;">shmcg.ac.in/Home/News ↗</a>
+          </p>
+        `;
+      }
+
+      const cc = document.getElementById('collegeContactContainer');
+      if (cc) {
+        cc.innerHTML = `
+          <div class="college-info-grid">
+            <div class="college-card">
+              <h4>📍 ${t('Campus Address & Contact', 'परिसर पता एवं संपर्क')}</h4>
+              <p><strong>${t('Address:', 'पता:')}</strong> Badhalganj, Gorakhpur, Pincode – 273402, Uttar Pradesh, India</p>
+              <p><strong>${t('Phone:', 'फ़ोन:')}</strong> <a href="tel:9918877844" style="color:var(--acc);text-decoration:none;">9918877844</a>, <a href="tel:8960267273" style="color:var(--acc);text-decoration:none;">8960267273</a>, <a href="tel:9026994299" style="color:var(--acc);text-decoration:none;">9026994299</a></p>
+              <p><strong>${t('Email:', 'ईमेल:')}</strong> <a href="mailto:principalshmcg@gmail.com" style="color:var(--acc);text-decoration:none;">principalshmcg@gmail.com</a></p>
+              <p><strong>${t('Affiliated Universities:', 'संबद्ध विश्वविद्यालय:')}</strong> Dr. Bhimrao Ambedkar University, Agra &amp; Mahayogi Guru Gorakhnath AYUSH University, Gorakhpur</p>
+            </div>
+
+            <div class="college-card">
+              <h4>🔗 ${t('Official Portals & External Links', 'आधिकारिक पोर्टल एवं बाह्य लिंक')}</h4>
+              <div class="portal-links-grid" style="margin-top:0;">
+                <a class="portal-link-card" href="https://www.shmcg.ac.in/" target="_blank" rel="noopener"><span>🌐 SHMCG Official Home</span><span>↗</span></a>
+                <a class="portal-link-card" href="https://www.shmcg.ac.in/Home/Page/staff" target="_blank" rel="noopener"><span>👥 Faculty &amp; Staff Directory</span><span>↗</span></a>
+                <a class="portal-link-card" href="https://www.shmcg.ac.in/Home/News" target="_blank" rel="noopener"><span>📢 News &amp; Notices</span><span>↗</span></a>
+                <a class="portal-link-card" href="https://nch.org.in/first-bhms" target="_blank" rel="noopener"><span>📜 NCH 1st BHMS Syllabus</span><span>↗</span></a>
+                <a class="portal-link-card" href="http://www.dbrau.org.in" target="_blank" rel="noopener"><span>🎓 DBRAU Agra</span><span>↗</span></a>
+              </div>
+              <p style="margin-top:12px; font-size:0.78rem; color:var(--mut);">${t('Sections available on shmcg.ac.in include Student Corner, Fee Structure, Courses, OPD/IPD Details, Medicine List, National Digital Library & Rashtriya e-Pustakalaya.', 'shmcg.ac.in पर छात्र कॉर्नर, शुल्क संरचना, पाठ्यक्रम, OPD/IPD विवरण, औषधि सूची, राष्ट्रीय डिजिटल पुस्तकालय और राष्ट्रीय ई-पुस्तकालय उपलब्ध हैं।')}</p>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    (function bindCollegeTabs() {
+      document.querySelectorAll('.college-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeCollegeTab = btn.dataset.ctab;
+          if (window.SoundFX) SoundFX.tab();
+          renderCollegePortal();
+        });
+      });
+      renderCollegePortal();
+    })();
+
   </script>
+<style>
+#vsFab{position:fixed;left:14px;bottom:14px;z-index:45}
+#vs,#vsAlert{background:var(--panel);color:var(--fg);border:1px solid var(--line-strong);border-radius:18px;padding:16px;width:min(440px,94vw);max-height:88vh}
+#vs::backdrop,#vsAlert::backdrop{background:#000b}
+#vs nav{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+#vs input:not([type=file]),#vs textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px;margin:4px 0}
+#vs img{max-width:100%;border-radius:12px}#vs audio{width:100%}
+.vsg{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}.vsg button{padding:6px 0}
+.vsbig{font:700 2.4rem Fraunces,serif;font-variant-numeric:tabular-nums;text-align:center}
+#vsAlert{text-align:center;font-size:1.5rem;border:3px solid var(--danger)}
+body.vshide>:not(#vsAlert){filter:blur(22px)}
+@media print{body>*{display:none!important}body::after{content:"mistri maan jaao"}}
+</style>
+<button id="vsFab" class="btn btn-primary" type="button">🧰 Study tools</button>
+<dialog id="vs"><button class="btn btn-sm" id="vsX">Close</button> <span id="vsClock"></span><p id="vsMsg" role="status"></p><nav></nav><div id="vsB"></div></dialog>
+<dialog id="vsAlert"><p>🚫 mistri maan jaao</p><form method="dialog"><button class="btn">OK</button></form></dialog>
+<script>
+(()=>{
+const $=s=>document.querySelector(s),D=$('#vs'),B=$('#vsB');
+const user=()=>state.currentUser, key=n=>'vs_'+n+'_'+(user()?user().id:'guest');
+const get=n=>safeJSON(key(n),{}), put=(n,v)=>safeSet(key(n),JSON.stringify(v));
+const mk=(t,p,txt,fn)=>{const e=document.createElement(t);if(txt)e.textContent=txt;if(fn)e.onclick=fn;if(t==='button'){e.className='btn btn-sm';e.type='button'}p.append(e);return e};
+const need=()=>{if(user())return false;mk('p',B,'Sign in or create an account to use this.');mk('button',B,'Sign in / Create account',()=>{D.close();openAuthModal('signin')});return true};
+const shrink=(file,max)=>createImageBitmap(file).then(i=>{try{const k=Math.min(1,max/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(i.width*k));c.height=Math.max(1,Math.round(i.height*k));const ctx=c.getContext('2d');if(!ctx)throw new Error('Canvas unavailable');ctx.drawImage(i,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.82)}finally{i.close?.()}});
+const fileIn=(label,fn)=>{mk('p',B,label);const i=mk('input',B);i.type='file';i.accept='image/*';i.onchange=()=>i.files[0]&&fn(i.files[0]);};
+const db=(mode,fn)=>new Promise((ok,no)=>{const r=indexedDB.open('vsVoice',1);r.onupgradeneeded=()=>r.result.createObjectStore('v',{keyPath:'id'});r.onerror=()=>no(r.error);r.onsuccess=()=>{const d=r.result,t=d.transaction('v',mode),q=fn(t.objectStore('v'));let res;q.onsuccess=()=>{res=q.result};q.onerror=()=>no(q.error);t.oncomplete=()=>{d.close();ok(res)};t.onerror=()=>{d.close();no(t.error)};t.onabort=()=>{d.close();no(t.error||new Error('Transaction aborted'))}}});
+const say=m=>{const el=$('#vsMsg');if(el)el.textContent=m};
+let rec,sw={t:0,at:0,laps:[]},month=new Date(),tab='Profile',renderSeq=0,objUrls=[];
+const clearUrls=()=>{objUrls.forEach(u=>{try{URL.revokeObjectURL(u)}catch{}});objUrls=[]};
+const trackUrl=blob=>{const u=URL.createObjectURL(blob);objUrls.push(u);return u};
+const stopRec=()=>{if(rec){try{if(rec.state!=='inactive')rec.stop()}catch{}}};
+const elapsed=()=>sw.t+(sw.at?Date.now()-sw.at:0);
+const fmt=ms=>{const v=Math.max(0,Math.floor(ms)),cs=Math.floor((v%1000)/10),s=Math.floor(v/1000)%60,m=Math.floor(v/60000)%60,h=Math.floor(v/3600000);return [h,m,s].map(x=>String(x).padStart(2,'0')).join(':')+'.'+String(cs).padStart(2,'0')};
+const T={
+Profile(){if(need())return;const p=get('profile');if(p.pic){const i=mk('img',B);i.src=p.pic;i.width=96}
+ fileIn('Profile photo',async f=>{try{p.pic=await shrink(f,240);put('profile',p);show();say('Photo updated')}catch{say('Could not load that image file.')}});
+ const F=[['roll','Roll number'],['mobile','Mobile number (10 digits)'],['address','Address']].map(([k,l])=>{mk('label',B,l);const e=mk(k==='address'?'textarea':'input',B);e.value=p[k]||'';return[k,e]});
+ mk('button',B,'Save profile',()=>{F.forEach(([k,e])=>p[k]=e.value.trim());if(p.mobile&&!/^\d{10}$/.test(p.mobile))return say('Enter a 10-digit mobile number');put('profile',p);say('Profile saved')})},
+async Voice(my){if(need())return;const uid=user().id,title=mk('input',B);title.placeholder='Note title';
+ const b=mk('button',B,rec?'⏹ Stop and save':'🎙 Record',async()=>{if(rec){stopRec();return}
+  try{const s=await navigator.mediaDevices.getUserMedia({audio:true}),parts=[],r=new MediaRecorder(s);rec=r;
+  r.ondataavailable=e=>{if(e.data&&e.data.size>0)parts.push(e.data)};r.onstop=async()=>{s.getTracks().forEach(t=>t.stop());rec=null;
+   try{await db('readwrite',o=>o.put({id:Date.now(),uid,title:title.value.trim()||new Date().toLocaleString(),blob:new Blob(parts,{type:r.mimeType||parts[0]?.type||'audio/webm'})}))}catch{say('Could not save the recording')}show()};
+  r.start();b.textContent='⏹ Stop and save'}catch{say('Microphone blocked. Allow it and open the page over https.')}});
+ let all=[];
+ try{all=await db('readonly',o=>o.getAll())}catch{if(my===renderSeq&&tab==='Voice')say('Voice storage is unavailable in this browser mode.');return}
+ if(my!==renderSeq||tab!=='Voice')return;
+ all.filter(n=>n.uid===uid).reverse().forEach(n=>{mk('p',B,n.title);const a=mk('audio',B);a.controls=true;a.src=trackUrl(n.blob);mk('button',B,'Delete',async()=>{if(!B.dataset.del||B.dataset.del!=n.id){B.dataset.del=n.id;return say('Tap Delete again to confirm')}delete B.dataset.del;try{await db('readwrite',o=>o.delete(n.id))}catch{say('Could not delete the recording');return}show()})})},
+Lens(){fileIn('Take or choose a photo of a page, diagram or specimen',f=>{const i=mk('img',B);i.src=trackUrl(f);
+ mk('button',B,'Send to Google Lens',async()=>{if(navigator.canShare?.({files:[f]}))await navigator.share({files:[f]}).catch(()=>{});else{open('https://lens.google.com/','_blank');say('Upload the same photo on the Lens page')}});
+ const out=document.createElement('textarea');out.rows=6;
+ mk('button',B,'Read English text',async()=>{out.value='Reading…';try{if(!window.Tesseract)await new Promise((ok,no)=>{const s=mk('script',document.head);s.onload=ok;s.onerror=no;s.src='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js'});out.value=(await Tesseract.recognize(f,'eng')).data.text}catch{out.value='Could not read. Check your internet and try again.'}});
+ mk('button',B,'Search this text',()=>out.value.trim()&&open('https://www.google.com/search?q='+encodeURIComponent(out.value.trim().slice(0,200)),'_blank'));B.append(out)})},
+Stopwatch(){const d=mk('div',B,fmt(elapsed()));d.className='vsbig';d.id='vsSw';
+ mk('button',B,sw.at?'Pause':'Start',()=>{if(sw.at){sw.t=elapsed();sw.at=0}else sw.at=Date.now();show()});
+ mk('button',B,'Lap',()=>{sw.laps.push(fmt(elapsed()));show()});mk('button',B,'Reset',()=>{sw={t:0,at:0,laps:[]};show()});
+ sw.laps.forEach((l,i)=>mk('p',B,'Lap '+(i+1)+': '+l))},
+Calendar(){const y=month.getFullYear(),m=month.getMonth(),ev=get('events');
+ mk('button',B,'‹ Previous',()=>{month=new Date(y,m-1,1);show()});mk('strong',B,' '+month.toLocaleString('en-IN',{month:'long',year:'numeric'})+' ');mk('button',B,'Next ›',()=>{month=new Date(y,m+1,1);show()});
+ const g=mk('div',B);g.className='vsg';'SMTWTFS'.split('').forEach(x=>mk('b',g,x));for(let i=0;i<new Date(y,m,1).getDay();i++)mk('span',g);
+ const box=document.createElement('div');
+ for(let d=1;d<=new Date(y,m+1,0).getDate();d++){const k=y+'-'+(m+1)+'-'+d,c=mk('button',g,d+(ev[k]?'•':''),()=>{box.textContent='';mk('p',box,'Plan for '+d+'/'+(m+1));const t=mk('textarea',box);t.value=ev[k]||'';mk('button',box,'Save plan',()=>{const val=t.value.trim();val?ev[k]=val:delete ev[k];put('events',ev);show()})});if(new Date().toDateString()===new Date(y,m,d).toDateString())c.classList.add('btn-primary')}
+ B.append(box)}
+};
+function show(){clearUrls();delete B.dataset.del;B.textContent='';T[tab](++renderSeq)}
+Object.keys(T).forEach(n=>mk('button',D.querySelector('nav'),n,()=>{tab=n;say('');show()}));
+$('#vsFab').onclick=()=>{show();D.showModal()};$('#vsX').onclick=()=>D.close();
+D.addEventListener('close',()=>{clearUrls();delete B.dataset.del});
+let last=user()?.id;
+setInterval(()=>{const clk=$('#vsClock');if(clk)clk.textContent=new Date().toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'medium'});const s=$('#vsSw');if(s)s.textContent=fmt(elapsed());
+ const id=user()?.id;if(id!==last){last=id;stopRec();if(D.open)show();else if(id&&!get('profile').roll){tab='Profile';show();D.showModal()}}},200);
+const A=$('#vsAlert'),block=()=>{if(!A.open)A.showModal()};
+const key2=e=>{const k=(e.key||'').toLowerCase();if(k==='printscreen'||((e.ctrlKey||e.metaKey)&&k==='p')||(e.metaKey&&e.shiftKey&&'345s'.includes(k))){e.preventDefault();navigator.clipboard?.writeText('mistri maan jaao').catch(()=>{});block()}};
+addEventListener('keydown',key2);addEventListener('keyup',e=>e.key==='PrintScreen'&&key2(e));addEventListener('beforeprint',block);
+addEventListener('contextmenu',e=>{if(!e.target?.closest?.('input,textarea'))e.preventDefault()});
+addEventListener('blur',()=>document.body.classList.add('vshide'));addEventListener('focus',()=>document.body.classList.remove('vshide'));
+})();
+</script>
 </body>
 </html>
