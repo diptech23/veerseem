@@ -3,10 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#042026" />
+  <meta name="description" content="VeerSeem is a bilingual BHMS study hub with subject notes, first-year syllabus, books, and college resources." />
   <title>VeerSeem — BHMS Study Hub · DIP.</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700&family=Mukta:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
   <style>
     :root {
       --bg: #042026;
@@ -1215,6 +1218,7 @@
   </style>
 </head>
 <body>
+  <a class="skip-link" href="#mainContent">Skip to main content</a>
   <div class="watermark-layer" aria-hidden="true"></div>
   <div class="watermark-badge" aria-hidden="true">DIP.</div>
   <div class="ambient-orbs" aria-hidden="true">
@@ -1233,6 +1237,9 @@
         </div>
       </div>
       <div class="nav-actions">
+        <a class="btn btn-sm btn-ghost hide-sm" href="subjects.html">Subjects</a>
+        <a class="btn btn-sm btn-ghost hide-sm" href="syllabus.html">Syllabus</a>
+        <a class="btn btn-sm btn-ghost hide-sm" href="resources.html">Resources</a>
         <button class="btn btn-sm btn-ghost hide-sm" id="navSyllabusBtn" type="button">1st Yr Syllabus</button>
         <button class="btn btn-sm btn-ghost hide-sm" id="navBooksBtn" type="button">Books</button>
         <button class="btn btn-sm btn-ghost hide-sm" id="navStaffBtn" type="button">College &amp; Staff</button>
@@ -1253,7 +1260,7 @@
     <div class="scroll-bar" id="pageScrollBar"></div>
   </header>
 
-  <main class="wrap">
+  <main class="wrap" id="mainContent">
     <section class="hero">
       <div>
         <h1 id="heroTitle">Your future in <span class="accent-text">BHMS learning</span>.</h1>
