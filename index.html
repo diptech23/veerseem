@@ -6,6 +6,7 @@
   <meta name="theme-color" content="#042026" />
   <meta name="description" content="VeerSeem is a bilingual BHMS study hub with subject notes, first-year syllabus, books, and college resources." />
   <title>VeerSeem — BHMS Study Hub · DIP.</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700&family=Mukta:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -349,9 +350,9 @@
     footer strong { color: var(--acc); letter-spacing: 0.08em; }
 
     /* Modals */
-    .modal-backdrop { position: fixed; inset: 0; z-index: 80; background: rgba(2, 14, 18, 0.74); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); display: flex; align-items: center; justify-content: center; padding: 16px; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 0.3s var(--ease), visibility 0.3s var(--ease); }
+    .modal-backdrop { position: fixed; inset: 0; z-index: 80; background: rgba(2, 14, 18, 0.74); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); display: flex; align-items: center; justify-content: center; overflow-y: auto; padding: 16px; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 0.3s var(--ease), visibility 0.3s var(--ease); }
     .modal-backdrop.open { opacity: 1; visibility: visible; pointer-events: auto; }
-    .modal-sheet { background: var(--bg-2); color: var(--fg); border: 1px solid var(--line-strong); border-radius: 26px; box-shadow: var(--shadow); width: min(1080px, 100%); max-height: 92vh; display: flex; flex-direction: column; overflow: hidden; transform: translateY(20px) scale(0.97); opacity: 0; transition: transform 0.38s var(--ease-spring), opacity 0.28s var(--ease); will-change: transform, opacity; }
+    .modal-sheet { background: var(--bg-2); color: var(--fg); border: 1px solid var(--line-strong); border-radius: 26px; box-shadow: var(--shadow); width: min(1080px, 100%); max-height: min(92vh, 920px); display: flex; flex-direction: column; overflow: hidden; transform: translateY(20px) scale(0.97); opacity: 0; transition: transform 0.38s var(--ease-spring), opacity 0.28s var(--ease); will-change: transform, opacity; }
     .modal-backdrop.open .modal-sheet { transform: translateY(0) scale(1); opacity: 1; }
     .modal-sheet.narrow { width: min(520px, 100%); }
     .modal-sheet.medium { width: min(820px, 100%); }
@@ -505,6 +506,7 @@
       margin-bottom: 14px;
       font-size: 0.92em;
     }
+    .study-unit-note { color: var(--mut); margin: 8px 0 0; font-size: 0.84em; }
     .subtopic-card {
       background: var(--panel);
       border: 1px solid var(--line);
@@ -724,7 +726,7 @@
       .reader-body { grid-template-columns: 1fr; }
       .topic-sidebar { border-right: none; border-bottom: 1px solid var(--line); max-height: 220px; flex-direction: column; overflow-x: hidden; overflow-y: auto; padding: 10px 12px; }
       .topic-btn { min-width: 0; width: 100%; }
-      .modal-sheet { max-height: 94vh; border-radius: 20px; }
+      .modal-sheet { max-height: calc(100dvh - 16px); border-radius: 20px; }
       .modal-head { padding: 12px 16px; }
       .reader-main { padding: 18px 16px 26px; }
     }
@@ -1204,7 +1206,7 @@
       .cat-showcase { grid-template-columns: 1fr; }
       .hub-actions { grid-template-columns: 1fr; }
       .staff-search { max-width: none; width: 100%; }
-      .modal-backdrop { padding: 8px; }
+        .modal-backdrop { padding: 8px; }
     }
     @media (prefers-reduced-motion: reduce) {
       .modal-backdrop.open, .modal-backdrop.open .modal-sheet,
@@ -1240,6 +1242,7 @@
         <a class="btn btn-sm btn-ghost hide-sm" href="subjects.html">Subjects</a>
         <a class="btn btn-sm btn-ghost hide-sm" href="syllabus.html">Syllabus</a>
         <a class="btn btn-sm btn-ghost hide-sm" href="resources.html">Resources</a>
+        <a class="btn btn-sm btn-ghost hide-sm" href="about.html">About</a>
         <button class="btn btn-sm btn-ghost hide-sm" id="navSyllabusBtn" type="button">1st Yr Syllabus</button>
         <button class="btn btn-sm btn-ghost hide-sm" id="navBooksBtn" type="button">Books</button>
         <button class="btn btn-sm btn-ghost hide-sm" id="navStaffBtn" type="button">College &amp; Staff</button>
@@ -1261,6 +1264,7 @@
   </header>
 
   <main class="wrap" id="mainContent">
+    <div id="siteAnnouncement" class="notice" role="status" style="display:none;"></div>
     <section class="hero">
       <div>
         <h1 id="heroTitle">Your future in <span class="accent-text">BHMS learning</span>.</h1>
@@ -1413,12 +1417,12 @@
   </main>
 
   <footer>
-    <div class="wrap">© VeerSeem · BHMS Study Hub · Crafted &amp; Curated by <strong>DIP.</strong> · Personal Notes &amp; Doubts stored locally in your browser</div>
+    <div class="wrap">© VeerSeem · BHMS Study Hub · Crafted &amp; Curated by <strong>DIP.</strong> · Guest data stays in this browser; online sync needs a configured signed-in account</div>
   </footer>
 
   <!-- TOPIC READER MODAL -->
-  <div class="modal-backdrop" id="readerModal" role="dialog" aria-modal="true" aria-labelledby="readerTitle">
-    <div class="modal-sheet">
+  <div class="modal-backdrop" id="readerModal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="readerTitle">
+    <div class="modal-sheet" tabindex="-1">
       <div class="modal-head">
         <div class="modal-head-title">
           <span id="readerIcon" style="font-size: 1.5rem;"></span>
@@ -1442,8 +1446,8 @@
   </div>
 
   <!-- VISITOR SIGN IN / ACCOUNT MODAL -->
-  <div class="modal-backdrop" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
-    <div class="modal-sheet narrow">
+  <div class="modal-backdrop" id="authModal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="authTitle">
+    <div class="modal-sheet narrow" tabindex="-1">
       <div class="modal-head">
         <div class="modal-head-title">
           <span id="icoAuthHead"></span>
@@ -1456,8 +1460,8 @@
   </div>
 
   <!-- NOTES & DOUBTS HUB MODAL -->
-  <div class="modal-backdrop" id="hubModal" role="dialog" aria-modal="true" aria-labelledby="hubModalTitle">
-    <div class="modal-sheet medium">
+  <div class="modal-backdrop" id="hubModal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="hubModalTitle">
+    <div class="modal-sheet medium" tabindex="-1">
       <div class="modal-head">
         <div class="modal-head-title">
           <span id="icoHubHead"></span>
@@ -1471,6 +1475,8 @@
 
   <div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
 
+  <script src="supabase-config.js"></script>
+  <script src="supabase-client.js"></script>
   <script>
     const ICONS = {
       x: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>`,
@@ -2775,13 +2781,13 @@
     function getSubjectChapters(subj) {
       const list = SUBJECT_CHAPTERS[subj.id];
       if (!list) return [{
-        id: 'ch1', numEn: 'Ch 1', numHi: 'अध्याय 1', en: subj.en, hi: subj.hi,
+        id: 'unit1', numEn: 'Unit 1', numHi: 'इकाई 1', en: subj.en, hi: subj.hi,
         descEn: subj.descEn, descHi: subj.descHi, indices: subj.topics.map((_, i) => i)
       }];
       return list.map((c, idx) => ({
-        id: 'ch' + (idx + 1),
-        numEn: 'Ch ' + (idx + 1),
-        numHi: 'अध्याय ' + (idx + 1),
+        id: 'unit' + (idx + 1),
+        numEn: 'Unit ' + (idx + 1),
+        numHi: 'इकाई ' + (idx + 1),
         en: c.en,
         hi: c.hi,
         descEn: c.descEn,
@@ -2887,12 +2893,25 @@
     function saveVisitorNotes() {
       const uid = state.currentUser ? state.currentUser.id : 'guest';
       safeSet(storageKeyFor(STORE_KEYS.notesPrefix, uid), JSON.stringify(state.notes));
+      if (state.currentUser?.source === 'cloud') {
+        window.VeerSeemCloud.syncNotes(state.notes).catch(error => showToast(t(`Online note sync failed: ${error.message}`, `ऑनलाइन नोट सिंक नहीं हुआ: ${error.message}`)));
+      }
       updateWorkspaceUI();
     }
     function saveVisitorDoubts() {
       const uid = state.currentUser ? state.currentUser.id : 'guest';
       safeSet(storageKeyFor(STORE_KEYS.doubtsPrefix, uid), JSON.stringify(state.doubts));
+      if (state.currentUser?.source === 'cloud') {
+        window.VeerSeemCloud.syncDoubts(state.doubts).catch(error => showToast(t(`Online doubt sync failed: ${error.message}`, `ऑनलाइन डाउट सिंक नहीं हुआ: ${error.message}`)));
+      }
       updateWorkspaceUI();
+    }
+    async function showSiteAnnouncement(value) {
+      const box = document.getElementById('siteAnnouncement');
+      if (!box) return;
+      if (value === undefined) value = await window.VeerSeemCloud.getAnnouncement();
+      box.textContent = value || '';
+      box.style.display = value ? '' : 'none';
     }
     function saveLastVisited(sIdx, tIdx) {
       const uid = state.currentUser ? state.currentUser.id : 'guest';
@@ -2904,6 +2923,37 @@
       return safeJSON(storageKeyFor(STORE_KEYS.lastTopicPrefix, uid), null);
     }
     function restoreSession() {
+      if (window.VeerSeemCloud?.isConfigured()) {
+        loadVisitorData();
+        window.VeerSeemCloud.restore().then(async profile => {
+          if (!profile) return;
+          state.currentUser = {
+            id: profile.id, name: profile.display_name, email: profile.email,
+            role: profile.role, source: 'cloud', color: AVATAR_COLORS[0]
+          };
+          loadVisitorData();
+          try {
+            const data = await window.VeerSeemCloud.loadPersonalData();
+            state.notes = data.notes;
+            state.doubts = data.doubts;
+            safeSet(storageKeyFor(STORE_KEYS.notesPrefix, profile.id), JSON.stringify(state.notes));
+            safeSet(storageKeyFor(STORE_KEYS.doubtsPrefix, profile.id), JSON.stringify(state.doubts));
+          } catch (error) {
+            console.error('Signed in, but personal study data could not be loaded.', error);
+            showToast(t(`Signed in, but online notes and doubts could not load: ${error.message}`, `साइन इन हुआ, लेकिन ऑनलाइन नोट्स और डाउट लोड नहीं हुए: ${error.message}`));
+          }
+          try { await window.VeerSeemCloud.trackVisit(location.pathname); }
+          catch (error) {
+            console.error('Could not record the restored session visit.', error);
+            showToast(t(`Visit tracking failed: ${error.message}`, `विज़िट दर्ज नहीं हुई: ${error.message}`));
+          }
+          applyStaticText(); renderGrid(); updateWorkspaceUI();
+        }).catch(error => {
+          console.error('Could not restore the VeerSeem online session.', error);
+          showToast(t(`Online account could not be restored: ${error.message}`, `ऑनलाइन खाता पुनर्स्थापित नहीं हुआ: ${error.message}`));
+        });
+        return;
+      }
       const sid = safeGet(STORE_KEYS.session, null);
       if (sid) {
         const found = getAllUsers().find(u => u.id === sid);
@@ -3240,10 +3290,16 @@
       const el = document.getElementById(id);
       if (!el) return;
       if (el._closeTimer) { clearTimeout(el._closeTimer); el._closeTimer = null; }
+      if (!el.classList.contains('open')) el._returnFocus = document.activeElement;
       el.classList.remove('closing');
       void el.offsetWidth;
       el.classList.add('open');
+      el.setAttribute('aria-hidden', 'false');
       document.body.style.overflow = 'hidden';
+      requestAnimationFrame(() => {
+        const target = el.querySelector('input:not([type="hidden"]), button, [href], textarea, select') || el.querySelector('.modal-sheet');
+        target?.focus();
+      });
       SoundFX.open();
     }
     function closeModal(id) {
@@ -3255,7 +3311,12 @@
       el._closeTimer = setTimeout(() => {
         el._closeTimer = null;
         el.classList.remove('open', 'closing');
-        if (!document.querySelectorAll('.modal-backdrop.open').length) document.body.style.overflow = '';
+        el.setAttribute('aria-hidden', 'true');
+        if (!document.querySelectorAll('.modal-backdrop.open').length) {
+          document.body.style.overflow = '';
+          el._returnFocus?.focus?.();
+          el._returnFocus = null;
+        }
       }, 210);
     }
 
@@ -3277,7 +3338,7 @@
       const subj = SUBJECTS[state.activeSubjectIdx];
       const chapters = getSubjectChapters(subj);
       const nav = document.getElementById('topicSidebar');
-      nav.innerHTML = `<div class="topic-sidebar-label">${t('Chapters → Topics', 'अध्याय → टॉपिक')}</div>` +
+      nav.innerHTML = `<div class="topic-sidebar-label">${t('Study units → Topics', 'अध्ययन इकाइयाँ → टॉपिक')}</div>` +
         chapters.map(ch => {
           const isCurrentCh = ch.indices.includes(state.activeTopicIdx);
           const chNum = t(ch.numEn, ch.numHi);
@@ -3345,17 +3406,19 @@
         psych: 'Psychology & Psychiatry'
       };
       const relatedBooks = RECOMMENDED_BOOKS.filter(b => b.tag === BOOK_TAG_MAP[subj.id]);
+      const videoSearchSource = subj.id === 'anatomy' ? 'B.D. Chaurasia' : relatedBooks[0]?.title || subj.en;
+      const videoSearchQuery = `${videoSearchSource} ${enTitle} lecture`;
 
       const chapters = getSubjectChapters(subj);
       const currentChapter = chapters.find(c => c.indices.includes(state.activeTopicIdx)) || chapters[0];
-      const chIdxNum = currentChapter.id.replace('ch', '');
+      const unitIdxNum = currentChapter.id.replace('unit', '');
       const subtopicCardsHTML = keyPoints.map((pt, i) => {
         const stTitle = deriveSubtopicTitle(pt, i);
         const subId = `subtopic_${subj.id}_${state.activeTopicIdx}_${i}`;
         const detailText = pt.includes(':') ? pt.slice(pt.indexOf(':') + 1).trim() : pt;
         return `
           <div class="subtopic-card" id="${subId}">
-            <h5><span class="subtopic-badge">${chIdxNum}.${state.activeTopicIdx + 1}.${i + 1}</span> ${esc(stTitle)}</h5>
+            <h5><span class="subtopic-badge">${unitIdxNum}.${state.activeTopicIdx + 1}.${i + 1}</span> ${esc(stTitle)}</h5>
             <p class="subtopic-detail">${esc(detailText || pt)}</p>
           </div>
         `;
@@ -3388,6 +3451,7 @@
           <div class="chapter-overview-box">
             <strong>${esc(t(currentChapter.numEn, currentChapter.numHi))} — ${esc(t(currentChapter.en, currentChapter.hi))}:</strong>
             ${esc(t(currentChapter.descEn, currentChapter.descHi))}
+            <p class="study-unit-note">${t('This is a study grouping, not a verified textbook chapter number. Check your prescribed edition before using it as a chapter reference.', 'यह अध्ययन के लिए बनाया गया समूह है, सत्यापित पुस्तक-अध्याय संख्या नहीं। अध्याय संदर्भ के रूप में उपयोग करने से पहले अपने निर्धारित संस्करण से मिलान करें।')}</p>
             <div class="subtopic-nav-pills">${subtopicJumpPills}</div>
           </div>
           ${editorialNote ? `<div class="editorial-note"><strong>${t('Historical & Evidence Context:', 'ऐतिहासिक व साक्ष्य संदर्भ:')}</strong> ${esc(editorialNote)}</div>` : ''}
@@ -3405,7 +3469,7 @@
             <a class="btn btn-sm" href="https://pubmed.ncbi.nlm.nih.gov/?term=${encodeURIComponent(enTitle)}" target="_blank" rel="noopener">PubMed ${ICONS.ext}</a>
             <a class="btn btn-sm" href="https://archive.org/search?query=${encodeURIComponent(enTitle + ' ' + subj.en)}" target="_blank" rel="noopener">Internet Archive ${ICONS.ext}</a>
             <a class="btn btn-sm" href="https://www.google.com/search?q=${encodeURIComponent('BHMS ' + enTitle)}" target="_blank" rel="noopener">Google ${ICONS.ext}</a>
-            <a class="btn btn-sm" href="https://www.youtube.com/results?search_query=${encodeURIComponent('BHMS ' + enTitle)}" target="_blank" rel="noopener">YouTube ${ICONS.ext}</a>
+            <a class="btn btn-sm" href="https://www.youtube.com/results?search_query=${encodeURIComponent(videoSearchQuery)}" target="_blank" rel="noopener">${t('Find a YouTube lecture', 'YouTube व्याख्यान खोजें')} ${ICONS.ext}</a>
           </div>
         </div>
       `;
@@ -3739,9 +3803,10 @@
             <span>${formatDate(d.createdAt)}</span>
           </div>
           ${d.answer ? `<div class="doubt-answer"><strong>${t('My Resolution:', 'मेरा उत्तर:')}</strong> ${esc(d.answer)}</div>` : ''}
+          ${d.adminReply ? `<div class="doubt-answer"><strong>${t('Administrator reply:', 'एडमिन का उत्तर:')}</strong> ${esc(d.adminReply)}</div>` : ''}
           <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:10px;">
             <button class="btn btn-sm" data-edit-ans="${esc(d.id)}" type="button">${d.answer ? t('Edit Answer', 'उत्तर बदलें') : t('Add Answer', 'उत्तर लिखें')}</button>
-            <button class="btn btn-sm" data-toggle-doubt="${esc(d.id)}" type="button">${d.status === 'resolved' ? t('Reopen', 'फिर खोलें') : t('Mark Resolved', 'हल चिह्नित करें')}</button>
+            ${state.currentUser?.source !== 'cloud' ? `<button class="btn btn-sm" data-toggle-doubt="${esc(d.id)}" type="button">${d.status === 'resolved' ? t('Reopen', 'फिर खोलें') : t('Mark Resolved', 'हल चिह्नित करें')}</button>` : ''}
             <button class="btn btn-danger btn-sm" data-del-doubt="${esc(d.id)}" type="button">${ICONS.trash} ${t('Delete', 'हटाएँ')}</button>
           </div>
           <div class="ans-editor" id="ansBox_${esc(d.id)}" style="display:none; margin-top:10px;">
@@ -3766,7 +3831,7 @@
           const inp = Array.from(root.querySelectorAll('textarea')).find(el => el.id === 'ansInput_' + id);
           if (item && inp) {
             item.answer = inp.value.trim();
-            if (item.answer) item.status = 'resolved';
+            if (item.answer && state.currentUser?.source !== 'cloud') item.status = 'resolved';
             saveVisitorDoubts();
             if (document.getElementById('readerModal').classList.contains('open')) renderReaderContent();
             if (document.getElementById('hubModal').classList.contains('open')) renderHubModal();
@@ -3797,36 +3862,179 @@
     }
 
     function openAuthModal(tab = 'signin') {
-      state.authTab = state.currentUser && tab === 'signin' ? 'accounts' : tab;
+      state.authTab = state.currentUser && tab === 'signin'
+        ? (state.currentUser.role === 'admin' ? 'admin' : 'accounts')
+        : tab;
       renderAuthModal();
       openModal('authModal');
     }
+
+    async function completeCloudLogin(profile) {
+      state.currentUser = {
+        id: profile.id, name: profile.display_name, email: profile.email,
+        role: profile.role, source: 'cloud', color: AVATAR_COLORS[0]
+      };
+      loadVisitorData();
+      try {
+        const data = await window.VeerSeemCloud.loadPersonalData();
+        state.notes = data.notes;
+        state.doubts = data.doubts;
+        safeSet(storageKeyFor(STORE_KEYS.notesPrefix, profile.id), JSON.stringify(state.notes));
+        safeSet(storageKeyFor(STORE_KEYS.doubtsPrefix, profile.id), JSON.stringify(state.doubts));
+      } catch (error) {
+        console.error('Signed in, but personal study data could not be loaded.', error);
+        showToast(t(`Signed in, but online notes and doubts could not load: ${error.message}`, `साइन इन हुआ, लेकिन ऑनलाइन नोट्स और डाउट लोड नहीं हुए: ${error.message}`));
+      }
+      try { await window.VeerSeemCloud.trackVisit(location.pathname); }
+      catch (error) {
+        console.error('Could not record the signed-in visit.', error);
+        showToast(t(`Visit tracking failed: ${error.message}`, `विज़िट दर्ज नहीं हुई: ${error.message}`));
+      }
+      applyStaticText(); renderGrid(); updateWorkspaceUI();
+      state.authTab = profile.role === 'admin' ? 'admin' : 'accounts';
+      closeModal('authModal');
+      showToast(t(`Welcome, ${profile.display_name}.`, `स्वागत है, ${profile.display_name}।`));
+    }
+
+    async function renderAdminDashboard(body) {
+      body.innerHTML = `<p>${t('Loading administrator data…', 'एडमिन डेटा लोड हो रहा है…')}</p>`;
+      try {
+        const data = await window.VeerSeemCloud.getAdminData();
+        if (!body.isConnected || state.currentUser?.role !== 'admin') return;
+        const profiles = new Map(data.profiles.map(profile => [profile.id, profile]));
+        body.innerHTML = `
+          <div class="saved-item" style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+            <div><strong>${esc(state.currentUser.name)}</strong><div class="saved-item-meta">${esc(state.currentUser.email)}</div></div>
+            <button class="btn btn-danger btn-sm" id="adminSignOutBtn" type="button">${t('Sign out', 'साइन आउट')}</button>
+          </div>
+          <section class="study-block">
+            <h3>${t('Registered visitors', 'पंजीकृत विज़िटर')} (${data.profiles.filter(profile => profile.role === 'visitor').length})</h3>
+            <p>${t('This list includes registered visitors only. Anonymous browsing is not tracked.', 'यहाँ केवल पंजीकृत विज़िटर दिखते हैं। गुमनाम ब्राउज़िंग ट्रैक नहीं होती।')}</p>
+            ${data.profiles.filter(profile => profile.role === 'visitor').map(profile => `
+              <div class="saved-item"><div><strong>${esc(profile.display_name)}</strong><div class="saved-item-meta">${esc(profile.email)} · ${formatDate(Date.parse(profile.created_at))}</div></div></div>
+            `).join('') || `<p>${t('No visitor accounts yet.', 'अभी कोई विज़िटर खाता नहीं है।')}</p>`}
+          </section>
+          <section class="study-block">
+            <h3>${t('Recent signed-in visits', 'हाल की साइन-इन विज़िट')}</h3>
+            ${data.visits.map(visit => {
+              const profile = profiles.get(visit.user_id);
+              return `<div class="saved-item-meta"><strong>${esc(profile?.display_name || t('Visitor', 'विज़िटर'))}</strong> · ${esc(profile?.email || '')} · ${esc(visit.page_path)} · ${formatDate(Date.parse(visit.visited_at))}</div>`;
+            }).join('') || `<p>${t('No signed-in visits recorded yet.', 'अभी कोई साइन-इन विज़िट दर्ज नहीं है।')}</p>`}
+          </section>
+          <section class="study-block">
+            <h3>${t('Website announcement', 'वेबसाइट घोषणा')}</h3>
+            <form id="adminAnnouncementForm">
+              <div class="form-field"><label for="adminAnnouncement">${t('Text shown to all visitors', 'सभी विज़िटर को दिखने वाला टेक्स्ट')}</label><textarea id="adminAnnouncement" maxlength="500">${esc(data.announcement)}</textarea></div>
+              <button class="btn btn-primary btn-sm" type="submit">${t('Publish announcement', 'घोषणा प्रकाशित करें')}</button>
+            </form>
+          </section>
+          <section class="study-block">
+            <h3>${t('Visitor doubts', 'विज़िटर डाउट्स')} (${data.doubts.length})</h3>
+            ${data.doubts.map(doubt => {
+              const profile = profiles.get(doubt.user_id);
+              const payload = doubt.payload || {};
+              return `
+                <article class="saved-item">
+                  <div class="saved-item-meta"><strong>${esc(profile?.display_name || t('Visitor', 'विज़िटर'))}</strong> · ${esc(profile?.email || '')} · ${esc(payload.subjectName || '')} · ${formatDate(Date.parse(doubt.created_at))}</div>
+                  <p class="saved-item-body">${esc(payload.question || '')}</p>
+                  <div class="form-field"><label for="adminReply_${esc(doubt.user_id)}_${esc(doubt.id)}">${t('Reply', 'उत्तर')}</label><textarea id="adminReply_${esc(doubt.user_id)}_${esc(doubt.id)}" maxlength="3000">${esc(doubt.admin_reply || '')}</textarea></div>
+                  <div class="form-field"><label for="adminStatus_${esc(doubt.user_id)}_${esc(doubt.id)}">${t('Status', 'स्थिति')}</label><select id="adminStatus_${esc(doubt.user_id)}_${esc(doubt.id)}"><option value="open" ${doubt.status === 'open' ? 'selected' : ''}>${t('Open', 'खुला')}</option><option value="resolved" ${doubt.status === 'resolved' ? 'selected' : ''}>${t('Resolved', 'हल किया गया')}</option></select></div>
+                  <button class="btn btn-primary btn-sm" data-admin-save="${esc(doubt.user_id)}|${esc(doubt.id)}" type="button">${t('Save reply', 'उत्तर सहेजें')}</button>
+                </article>
+              `;
+            }).join('') || `<p>${t('No visitor doubts yet.', 'अभी कोई विज़िटर डाउट नहीं है।')}</p>`}
+          </section>
+        `;
+        body.querySelector('#adminSignOutBtn').addEventListener('click', async () => {
+          try { await window.VeerSeemCloud.signOut(); }
+          catch (error) { showToast(t(`Sign out failed: ${error.message}`, `साइन आउट विफल: ${error.message}`)); }
+          state.currentUser = null; state.authTab = 'signin'; loadVisitorData();
+          applyStaticText(); renderGrid(); updateWorkspaceUI(); renderAuthModal();
+        });
+        body.querySelector('#adminAnnouncementForm').addEventListener('submit', async event => {
+          event.preventDefault();
+          try {
+            const value = body.querySelector('#adminAnnouncement').value.trim();
+            await window.VeerSeemCloud.saveAnnouncement(value);
+            await showSiteAnnouncement(value);
+            showToast(t('Announcement published.', 'घोषणा प्रकाशित हुई।'));
+          } catch (error) {
+            showToast(t(`Could not publish: ${error.message}`, `प्रकाशित नहीं हुआ: ${error.message}`));
+          }
+        });
+        body.querySelectorAll('[data-admin-save]').forEach(button => button.addEventListener('click', async () => {
+          const [userId, doubtId] = button.dataset.adminSave.split('|');
+          const card = button.closest('.saved-item');
+          const reply = card.querySelector('textarea').value.trim();
+          const status = card.querySelector('select').value;
+          try {
+            await window.VeerSeemCloud.replyToDoubt(userId, doubtId, reply, status);
+            showToast(t('Reply saved and visible to the visitor.', 'उत्तर सहेजा गया और विज़िटर को दिखाई देगा।'));
+            await renderAdminDashboard(body);
+          } catch (error) {
+            showToast(t(`Could not save reply: ${error.message}`, `उत्तर सहेजा नहीं गया: ${error.message}`));
+          }
+        }));
+      } catch (error) {
+        if (!body.isConnected) return;
+        body.innerHTML = `<p class="notice" role="alert">${t('Could not load the admin dashboard:', 'एडमिन डैशबोर्ड लोड नहीं हुआ:')} ${esc(error.message)}</p>`;
+      }
+    }
+
     function renderAuthModal() {
+      if (state.authTab === 'accounts' && !state.currentUser) state.authTab = 'signin';
+      if (state.authTab === 'admin' && state.currentUser?.role !== 'admin') state.authTab = 'signin';
       const box = document.getElementById('authContent');
-      const users = getAllUsers();
+      const cloudEnabled = window.VeerSeemCloud?.isConfigured();
       box.innerHTML = `
         <div class="tab-row">
-          <button class="btn btn-sm ${state.authTab === 'signin' ? 'btn-primary' : ''}" data-atab="signin" type="button">${t('Sign in', 'साइन इन')}</button>
-          <button class="btn btn-sm ${state.authTab === 'signup' ? 'btn-primary' : ''}" data-atab="signup" type="button">${t('Create account', 'नया खाता')}</button>
-          <button class="btn btn-sm ${state.authTab === 'accounts' ? 'btn-primary' : ''}" data-atab="accounts" type="button">${t('Saved Visitors', 'खाते')} (${users.length})</button>
+          <button class="btn btn-sm ${state.authTab === 'signin' ? 'btn-primary' : ''}" data-atab="signin" type="button">${t('Visitor sign in', 'विज़िटर साइन इन')}</button>
+          ${cloudEnabled ? `<button class="btn btn-sm ${state.authTab === 'adminSignin' || state.authTab === 'admin' ? 'btn-primary' : ''}" data-atab="adminSignin" type="button">${t('Admin sign in', 'एडमिन साइन इन')}</button>` : ''}
+          ${!state.currentUser ? `<button class="btn btn-sm ${state.authTab === 'signup' ? 'btn-primary' : ''}" data-atab="signup" type="button">${t('Create visitor account', 'विज़िटर खाता बनाएँ')}</button>` : ''}
+          ${state.currentUser ? `<button class="btn btn-sm ${state.authTab === 'accounts' ? 'btn-primary' : ''}" data-atab="accounts" type="button">${t('My visitor account', 'मेरा विज़िटर खाता')}</button>` : ''}
+          ${state.currentUser?.role === 'admin' ? `<button class="btn btn-sm ${state.authTab === 'admin' ? 'btn-primary' : ''}" data-atab="admin" type="button">${t('Admin dashboard', 'एडमिन डैशबोर्ड')}</button>` : ''}
         </div>
+        <p class="notice" role="note">${cloudEnabled
+          ? t('Visitor accounts, notes, and doubts sync through the hosted database. When signed in, administrators can see your account email and page visits; administrators can read and reply to submitted doubts. Do not post sensitive medical or personal information.', 'विज़िटर खाते, नोट्स और डाउट होस्टेड डेटाबेस से सिंक होते हैं। साइन इन होने पर एडमिन आपका ईमेल और पेज विज़िट देख सकते हैं; वे डाउट पढ़कर उत्तर दे सकते हैं। संवेदनशील चिकित्सा या निजी जानकारी न लिखें।')
+          : t('Visitor data is saved in this browser only, not online. Do not use this as a secure account or enter sensitive information. Admin accounts, shared visitor lists, and staff replies need a secure backend and are not enabled on this static site.', 'विज़िटर का डेटा केवल इसी ब्राउज़र में सहेजा जाता है, ऑनलाइन नहीं। इसे सुरक्षित खाता न मानें और संवेदनशील जानकारी न लिखें। एडमिन खाते, साझा विज़िटर सूची और स्टाफ के उत्तर के लिए सुरक्षित बैकएंड चाहिए, जो इस स्थिर वेबसाइट पर सक्षम नहीं है।')}</p>
         <div id="authTabBody"></div>
       `;
       box.querySelectorAll('[data-atab]').forEach(b => b.addEventListener('click', () => { state.authTab = b.dataset.atab; renderAuthModal(); }));
       const body = box.querySelector('#authTabBody');
-      if (state.authTab === 'signin') {
+      if (state.authTab === 'admin') {
+        renderAdminDashboard(body);
+      } else if (state.authTab === 'signin' || state.authTab === 'adminSignin') {
+        const adminSignIn = state.authTab === 'adminSignin';
         body.innerHTML = `
           <form id="signinForm">
-            <div class="form-field"><label for="siEmail">${t('Email or Username', 'ईमेल या यूज़रनेम')}</label><input id="siEmail" type="text" required placeholder="student@example.com" /></div>
-            <div class="form-field"><label for="siPass">${t('Password / PIN', 'पासवर्ड / पिन')}</label><input id="siPass" type="password" required placeholder="••••" /></div>
-            <button class="btn btn-primary" style="width:100%;" type="submit">${t('Sign in to My Study Space', 'मेरे स्टडी स्पेस में साइन इन करें')}</button>
+            <div class="form-field"><label for="siEmail">${t('Email address', 'ईमेल पता')}</label><input id="siEmail" type="email" required autocomplete="username" placeholder="student@example.com" /></div>
+            <div class="form-field"><label for="siPass">${t('Password', 'पासवर्ड')}</label><input id="siPass" type="password" required autocomplete="current-password" /></div>
+            <button class="btn btn-primary" style="width:100%;" type="submit">${adminSignIn ? t('Sign in to Admin Dashboard', 'एडमिन डैशबोर्ड में साइन इन करें') : t('Sign in to My Study Space', 'मेरे स्टडी स्पेस में साइन इन करें')}</button>
           </form>
-          <p style="font-size:0.82rem; color:var(--mut); margin-top:12px;">${t('Accounts are stored locally in this browser so each visitor keeps their own separate notes and doubts across visits.', 'खाते इसी ब्राउज़र में सुरक्षित रूप से सहेजे जाते हैं ताकि हर विज़िटर के नोट्स व डाउट्स अलग रहें।')}</p>
+          ${!cloudEnabled ? `<p style="font-size:0.82rem;color:var(--mut);margin-top:12px;">${t('Local-only profile: not online and not secure.', 'स्थानीय प्रोफ़ाइल: ऑनलाइन नहीं और सुरक्षित नहीं।')}</p>` : ''}
         `;
-        body.querySelector('#signinForm').addEventListener('submit', e => {
+        body.querySelector('#signinForm').addEventListener('submit', async e => {
           e.preventDefault();
           const email = body.querySelector('#siEmail').value.trim().toLowerCase();
           const pass = body.querySelector('#siPass').value;
+          if (cloudEnabled) {
+            try {
+              const profile = await window.VeerSeemCloud.signIn(email, pass);
+              const expectedRole = adminSignIn ? 'admin' : 'visitor';
+              if (profile.role !== expectedRole) {
+                await window.VeerSeemCloud.signOut();
+                state.currentUser = null;
+                loadVisitorData();
+                applyStaticText(); renderGrid(); updateWorkspaceUI();
+                throw new Error(adminSignIn ? 'This account does not have administrator access.' : 'Use Admin sign in for this administrator account.');
+              }
+              await completeCloudLogin(profile);
+            } catch (error) {
+              showToast(t(`Sign in failed: ${error.message}`, `साइन इन विफल: ${error.message}`));
+            }
+            return;
+          }
+          if (adminSignIn) { showToast(t('Administrator sign in requires the hosted backend.', 'एडमिन साइन इन के लिए होस्टेड बैकएंड आवश्यक है।')); return; }
           const user = getAllUsers().find(u => u.email === email && u.hash === simpleHash(pass));
           if (!user) { showToast(t('Invalid email/username or password.', 'गलत ईमेल या पासवर्ड।')); return; }
           state.currentUser = user; safeSet(STORE_KEYS.session, user.id);
@@ -3837,17 +4045,33 @@
         body.innerHTML = `
           <form id="signupForm">
             <div class="form-field"><label for="suName">${t('Full Name', 'पूरा नाम')}</label><input id="suName" type="text" required placeholder="e.g., Aarav Sharma" /></div>
-            <div class="form-field"><label for="suEmail">${t('Email or Username', 'ईमेल या यूज़रनेम')}</label><input id="suEmail" type="text" required placeholder="aarav@bhms.in" /></div>
-            <div class="form-field"><label for="suPass">${t('Create Password / PIN (min 4 chars)', 'पासवर्ड / पिन बनाएँ')}</label><input id="suPass" type="password" required minlength="4" placeholder="••••" /></div>
+            <div class="form-field"><label for="suEmail">${t('Email address', 'ईमेल पता')}</label><input id="suEmail" type="email" required autocomplete="email" placeholder="student@example.com" /></div>
+            <div class="form-field"><label for="suPass">${cloudEnabled
+              ? t('Create password (min 8 characters)', 'पासवर्ड बनाएँ (कम से कम 8 अक्षर)')
+              : t('Create password (min 4 characters)', 'पासवर्ड बनाएँ (कम से कम 4 अक्षर)')}</label><input id="suPass" type="password" required minlength="${cloudEnabled ? 8 : 4}" autocomplete="new-password" /></div>
             <button class="btn btn-primary" style="width:100%;" type="submit">${t('Create My Personal Space', 'मेरा पर्सनल स्पेस बनाएँ')}</button>
           </form>
         `;
-        body.querySelector('#signupForm').addEventListener('submit', e => {
+        body.querySelector('#signupForm').addEventListener('submit', async e => {
           e.preventDefault();
           const name = body.querySelector('#suName').value.trim();
           const email = body.querySelector('#suEmail').value.trim().toLowerCase();
           const pass = body.querySelector('#suPass').value;
-          if (!name || !email || pass.length < 4) { showToast(t('Please enter a valid name, email/username, and a password of at least 4 characters.', 'कृपया सही नाम, ईमेल/यूज़रनेम और कम से कम 4 अक्षरों का पासवर्ड लिखें।')); return; }
+          const minPasswordLength = cloudEnabled ? 8 : 4;
+          if (!name || !email || pass.length < minPasswordLength) { showToast(t(`Please enter a name, valid email, and a password of at least ${minPasswordLength} characters.`, `कृपया नाम, सही ईमेल और कम से कम ${minPasswordLength} अक्षर का पासवर्ड लिखें।`)); return; }
+          if (cloudEnabled) {
+            try {
+              const result = await window.VeerSeemCloud.signUp(name, email, pass);
+              if (result.confirmationRequired) {
+                showToast(t('Check your email to confirm the new visitor account, then sign in.', 'नए विज़िटर खाते की पुष्टि के लिए ईमेल देखें, फिर साइन इन करें।'));
+                state.authTab = 'signin'; renderAuthModal(); return;
+              }
+              await completeCloudLogin(result.profile);
+            } catch (error) {
+              showToast(t(`Account creation failed: ${error.message}`, `खाता नहीं बना: ${error.message}`));
+            }
+            return;
+          }
           const all = getAllUsers();
           if (all.some(u => u.email === email)) { showToast(t('That email/username already exists. Please sign in.', 'यह खाता पहले से मौजूद है, कृपया साइन इन करें।')); return; }
           const newUser = { id: 'u_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6), name, email, hash: simpleHash(pass), color: AVATAR_COLORS[all.length % AVATAR_COLORS.length], createdAt: Date.now() };
@@ -3856,33 +4080,31 @@
           showToast(t(`Account created! Welcome, ${name}.`, `खाता बन गया! स्वागत है, ${name}।`));
         });
       } else {
+        const cloudAccount = state.currentUser.source === 'cloud';
         body.innerHTML = `
-          ${state.currentUser ? `
-            <div class="saved-item" style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
-              <div style="display:flex; align-items:center; gap:10px;">
-                <span class="avatar" style="background:${state.currentUser.color}; width:36px; height:36px;">${esc(state.currentUser.name.charAt(0).toUpperCase())}</span>
-                <div><strong>${esc(state.currentUser.name)}</strong><div style="font-size:0.8rem; color:var(--mut);">${esc(state.currentUser.email)} · ${state.notes.length} notes, ${state.doubts.length} doubts</div></div>
-              </div>
-              <button class="btn btn-danger btn-sm" id="signOutBtn" type="button">${t('Sign out', 'साइन आउट')}</button>
+          <div class="saved-item" style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
+            <div style="display:flex; align-items:center; gap:10px;">
+              <span class="avatar" style="background:${state.currentUser.color}; width:36px; height:36px;">${esc(state.currentUser.name.charAt(0).toUpperCase())}</span>
+              <div><strong>${esc(state.currentUser.name)}</strong><div style="font-size:0.8rem; color:var(--mut);">${esc(state.currentUser.email)} · ${state.notes.length} notes, ${state.doubts.length} doubts</div></div>
             </div>
-          ` : `<p style="color:var(--mut);">${t('You are currently browsing as a Guest Visitor.', 'आप अभी अतिथि विज़िटर के रूप में देख रहे हैं।')}</p>`}
-          <h4 style="margin:14px 0 8px; font-size:0.9rem; color:var(--mut);">${t('Registered visitors on this browser', 'इस ब्राउज़र के पंजीकृत खाते')}</h4>
-          ${users.length ? users.map(u => {
-            const nCnt = safeJSON(storageKeyFor(STORE_KEYS.notesPrefix, u.id), []).length;
-            const dCnt = safeJSON(storageKeyFor(STORE_KEYS.doubtsPrefix, u.id), []).length;
-            return `<div class="account-list-item"><div style="display:flex; align-items:center; gap:10px;"><span class="avatar" style="background:${u.color};">${esc(u.name.charAt(0).toUpperCase())}</span><div><div style="font-weight:700;">${esc(u.name)}</div><div style="font-size:0.78rem; color:var(--mut);">${esc(u.email)} · ${nCnt} notes · ${dCnt} doubts</div></div></div>${state.currentUser && state.currentUser.id === u.id ? `<span class="status-pill status-resolved">${t('Active', 'सक्रिय')}</span>` : `<button class="btn btn-sm" data-switch-user="${esc(u.email)}" type="button">${t('Sign in', 'लॉग इन')}</button>`}</div>`;
-          }).join('') : `<p style="color:var(--mut); font-size:0.9rem;">${t('No visitor accounts created yet.', 'अभी कोई खाता नहीं है।')}</p>`}
+            <button class="btn btn-danger btn-sm" id="signOutBtn" type="button">${t('Sign out', 'साइन आउट')}</button>
+          </div>
+          <p style="color:var(--mut);">${cloudAccount
+            ? t('Your notes and doubts are stored online in your visitor account. Administrators can see your email and signed-in page visits.', 'आपके नोट्स और डाउट ऑनलाइन खाते में सहेजे जाते हैं। एडमिन आपका ईमेल और साइन-इन विज़िट देख सकते हैं।')
+            : t('Only this browser can see this local profile. It is not a site administrator account.', 'यह स्थानीय प्रोफ़ाइल केवल इसी ब्राउज़र में उपलब्ध है। यह वेबसाइट एडमिन खाता नहीं है।')}</p>
         `;
         const so = body.querySelector('#signOutBtn');
-        if (so) so.addEventListener('click', () => {
-          state.currentUser = null; safeSet(STORE_KEYS.session, '');
+        if (so) so.addEventListener('click', async () => {
+          if (cloudAccount) {
+            try { await window.VeerSeemCloud.signOut(); }
+            catch (error) { showToast(t(`Sign out failed: ${error.message}`, `साइन आउट विफल: ${error.message}`)); }
+          } else {
+            safeSet(STORE_KEYS.session, '');
+          }
+          state.currentUser = null; state.authTab = 'signin';
           loadVisitorData(); applyStaticText(); renderGrid(); renderAuthModal();
           showToast(t('Signed out. Switched to Guest.', 'साइन आउट हो गया।'));
         });
-        body.querySelectorAll('[data-switch-user]').forEach(btn => btn.addEventListener('click', () => {
-          state.authTab = 'signin'; renderAuthModal();
-          document.getElementById('siEmail').value = btn.dataset.switchUser; document.getElementById('siPass').focus();
-        }));
       }
     }
 
@@ -4116,6 +4338,19 @@
     renderSyllabus();
     renderBooks();
     bindEvents();
+    if (window.VeerSeemCloud?.isConfigured()) {
+      showSiteAnnouncement().catch(error => console.warn('Could not load the site announcement.', error));
+    }
+    function openSubjectFromHash() {
+      const match = location.hash.match(/^#subject=([^&]+)/);
+      if (!match) return;
+      let subjectId;
+      try { subjectId = decodeURIComponent(match[1]); } catch { return; }
+      const subjectIdx = SUBJECTS.findIndex(subject => subject.id === subjectId);
+      if (subjectIdx >= 0) openSubject(subjectIdx);
+    }
+    window.addEventListener('hashchange', openSubjectFromHash);
+    openSubjectFromHash();
   
     // === Subtle 3D Card Tilt & Specular Sheen ===
     (function setup3DCardTilt() {
@@ -4496,20 +4731,25 @@
   </script>
 <style>
 #vsFab{position:fixed;left:14px;bottom:14px;z-index:45}
-#vs,#vsAlert{background:var(--panel);color:var(--fg);border:1px solid var(--line-strong);border-radius:18px;padding:16px;width:min(440px,94vw);max-height:88vh}
-#vs::backdrop,#vsAlert::backdrop{background:#000b}
-#vs nav{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
-#vs input:not([type=file]),#vs textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px;margin:4px 0}
+#vs{background:var(--bg-2);color:var(--fg);border:1px solid var(--line-strong);border-radius:20px;padding:20px;width:min(660px,calc(100vw - 24px));max-height:min(88dvh,780px);overflow-y:auto;box-shadow:var(--shadow)}
+#vs::backdrop{background:rgba(2,14,18,.74);backdrop-filter:blur(7px)}
+.vs-dialog-head{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:12px}
+.vs-dialog-head h2{font-size:1.35rem}
+#vs nav{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}
+#vs input:not([type=file]),#vs textarea{width:100%;background:var(--bg);border:1px solid var(--line-strong);border-radius:10px;padding:9px;margin:4px 0}
+#vs input[type=file]{display:block;width:100%;max-width:100%;margin:4px 0}
 #vs img{max-width:100%;border-radius:12px}#vs audio{width:100%}
+#vsB>button{margin:4px}
 .vsg{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}.vsg button{padding:6px 0}
 .vsbig{font:700 2.4rem Fraunces,serif;font-variant-numeric:tabular-nums;text-align:center}
-#vsAlert{text-align:center;font-size:1.5rem;border:3px solid var(--danger)}
-body.vshide>:not(#vsAlert){filter:blur(22px)}
-@media print{body>*{display:none!important}body::after{content:"mistri maan jaao"}}
+@media(max-width:520px){#vs{padding:14px}.vs-dialog-head h2{font-size:1.15rem}}
 </style>
-<button id="vsFab" class="btn btn-primary" type="button">🧰 Study tools</button>
-<dialog id="vs"><button class="btn btn-sm" id="vsX">Close</button> <span id="vsClock"></span><p id="vsMsg" role="status"></p><nav></nav><div id="vsB"></div></dialog>
-<dialog id="vsAlert"><p>🚫 mistri maan jaao</p><form method="dialog"><button class="btn">OK</button></form></dialog>
+<button id="vsFab" class="btn btn-primary" type="button" aria-haspopup="dialog">Study tools</button>
+<dialog id="vs" aria-labelledby="vsTitle" aria-describedby="vsMsg">
+  <div class="vs-dialog-head"><h2 id="vsTitle">Study tools</h2><button class="btn btn-sm" id="vsX" type="button">Close</button></div>
+  <p id="vsClock" aria-live="off"></p><p id="vsMsg" role="status" aria-live="polite"></p>
+  <nav aria-label="Study tool sections"></nav><div id="vsB"></div>
+</dialog>
 <script>
 (()=>{
 const $=s=>document.querySelector(s),D=$('#vs'),B=$('#vsB');
@@ -4553,7 +4793,7 @@ Stopwatch(){const d=mk('div',B,fmt(elapsed()));d.className='vsbig';d.id='vsSw';
  sw.laps.forEach((l,i)=>mk('p',B,'Lap '+(i+1)+': '+l))},
 Calendar(){const y=month.getFullYear(),m=month.getMonth(),ev=get('events');
  mk('button',B,'‹ Previous',()=>{month=new Date(y,m-1,1);show()});mk('strong',B,' '+month.toLocaleString('en-IN',{month:'long',year:'numeric'})+' ');mk('button',B,'Next ›',()=>{month=new Date(y,m+1,1);show()});
- const g=mk('div',B);g.className='vsg';'SMTWTFS'.split('').forEach(x=>mk('b',g,x));for(let i=0;i<new Date(y,m,1).getDay();i++)mk('span',g);
+ const g=mk('div',B);g.className='vsg';['Su','Mo','Tu','We','Th','Fr','Sa'].forEach(x=>mk('b',g,x));for(let i=0;i<new Date(y,m,1).getDay();i++)mk('span',g);
  const box=document.createElement('div');
  for(let d=1;d<=new Date(y,m+1,0).getDate();d++){const k=y+'-'+(m+1)+'-'+d,c=mk('button',g,d+(ev[k]?'•':''),()=>{box.textContent='';mk('p',box,'Plan for '+d+'/'+(m+1));const t=mk('textarea',box);t.value=ev[k]||'';mk('button',box,'Save plan',()=>{const val=t.value.trim();val?ev[k]=val:delete ev[k];put('events',ev);show()})});if(new Date().toDateString()===new Date(y,m,d).toDateString())c.classList.add('btn-primary')}
  B.append(box)}
@@ -4561,15 +4801,11 @@ Calendar(){const y=month.getFullYear(),m=month.getMonth(),ev=get('events');
 function show(){clearUrls();delete B.dataset.del;B.textContent='';T[tab](++renderSeq)}
 Object.keys(T).forEach(n=>mk('button',D.querySelector('nav'),n,()=>{tab=n;say('');show()}));
 $('#vsFab').onclick=()=>{show();D.showModal()};$('#vsX').onclick=()=>D.close();
+D.addEventListener('click',e=>{if(e.target===D)D.close()});
 D.addEventListener('close',()=>{clearUrls();delete B.dataset.del});
 let last=user()?.id;
 setInterval(()=>{const clk=$('#vsClock');if(clk)clk.textContent=new Date().toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'medium'});const s=$('#vsSw');if(s)s.textContent=fmt(elapsed());
  const id=user()?.id;if(id!==last){last=id;stopRec();if(D.open)show();else if(id&&!get('profile').roll){tab='Profile';show();D.showModal()}}},200);
-const A=$('#vsAlert'),block=()=>{if(!A.open)A.showModal()};
-const key2=e=>{const k=(e.key||'').toLowerCase();if(k==='printscreen'||((e.ctrlKey||e.metaKey)&&k==='p')||(e.metaKey&&e.shiftKey&&'345s'.includes(k))){e.preventDefault();navigator.clipboard?.writeText('mistri maan jaao').catch(()=>{});block()}};
-addEventListener('keydown',key2);addEventListener('keyup',e=>e.key==='PrintScreen'&&key2(e));addEventListener('beforeprint',block);
-addEventListener('contextmenu',e=>{if(!e.target?.closest?.('input,textarea'))e.preventDefault()});
-addEventListener('blur',()=>document.body.classList.add('vshide'));addEventListener('focus',()=>document.body.classList.remove('vshide'));
 })();
 </script>
 </body>

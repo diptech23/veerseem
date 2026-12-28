@@ -123,6 +123,11 @@
 .page-card span { color: #ffb84d; font-weight: 700; }
 .page-card h2 { font-family: 'Fraunces', Georgia, serif; margin: 32px 0 8px; font-size: 1.55rem; }
 .page-card p { color: #b8d1cd; margin: 0; }
+.page-card p a { display: inline-block; margin-top: 8px; color: #ffcf83; font-weight: 700; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.page-card p a:hover { color: #fff; }
+.page-note { margin-top: 28px; padding: 18px 20px; border: 1px solid rgba(255,184,77,.36); border-left: 4px solid #ffb84d; border-radius: 14px; background: rgba(11,57,66,.72); color: #b8d1cd; line-height: 1.65; }
+.page-note strong { color: #f4fbf8; }
+.page-note a { color: #ffcf83; font-weight: 700; }
 .resource-list { display: grid; gap: 12px; margin-top: 44px; }
 .resource-row {
   display: grid;
