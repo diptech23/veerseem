@@ -26,6 +26,6 @@ Without a configured and initialized Supabase project, sign-up data stays in tha
 
 ## Study content
 
-Study units in the reader group concepts; they are not verified textbook chapter numbers. Match resources to the exact editions and syllabus prescribed by the college before presenting them as chapter-aligned. Current YouTube actions open search results, not a vetted lecture playlist.
+Study units in the reader group concepts; they are not verified textbook chapter numbers. Match resources to the exact editions and syllabus prescribed by the college before presenting them as chapter-aligned. YouTube actions open search results, not vetted lecture playlists.
 
 Educational material is for study only. Review medical content against current curriculum and clinical references before publication.

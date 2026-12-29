@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#042026" />
-  <meta name="description" content="VeerSeem is a bilingual BHMS study hub with subject notes, first-year syllabus, books, and college resources." />
-  <title>VeerSeem — BHMS Study Hub · DIP.</title>
+  <meta name="description" content="VeerSeem is a bilingual BHMS study hub for subject revision, first-professional syllabus planning, books, notes, and study questions." />
+  <title>VeerSeem — BHMS First-Professional Study Hub</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1238,7 +1238,7 @@
           <span class="brand-sub" id="brandSub">BHMS Study Hub · DIP.</span>
         </div>
       </div>
-      <div class="nav-actions">
+      <nav class="nav-actions" aria-label="Primary navigation">
         <a class="btn btn-sm btn-ghost hide-sm" href="subjects.html">Subjects</a>
         <a class="btn btn-sm btn-ghost hide-sm" href="syllabus.html">Syllabus</a>
         <a class="btn btn-sm btn-ghost hide-sm" href="resources.html">Resources</a>
@@ -1258,7 +1258,7 @@
           <span class="avatar" id="navAvatar" style="background: var(--acc);">?</span>
           <span class="user-name-label" id="navUserName">Sign in</span>
         </button>
-      </div>
+      </nav>
     </div>
     <div class="scroll-bar" id="pageScrollBar"></div>
   </header>
@@ -1267,8 +1267,8 @@
     <div id="siteAnnouncement" class="notice" role="status" style="display:none;"></div>
     <section class="hero">
       <div>
-        <h1 id="heroTitle">Your future in <span class="accent-text">BHMS learning</span>.</h1>
-        <p class="lead" id="heroIntro">Elaborated bilingual study notes across 15 subjects including Homoeopathic Pharmacy, official NCH 1st Year BHMS Syllabus, recommended textbooks with Internet Archive links, and your personal saved Notes &amp; Doubts.</p>
+        <h1 id="heroTitle">Study <span class="accent-text">BHMS concepts</span> with clarity.</h1>
+        <p class="lead" id="heroIntro">Use bilingual subject guides, the first-professional syllabus overview, selected textbooks, and personal notes to plan focused revision. Always compare each topic with your college-prescribed curriculum and current editions.</p>
         <div class="pulse-wrap" aria-hidden="true">
           <svg viewBox="0 0 340 44" width="100%" height="44">
             <path class="pulse-path" d="M2 22 L95 22 L112 22 L124 8 L138 38 L152 4 L166 34 L178 22 L225 22 L238 14 L250 22 L338 22" />
@@ -1337,6 +1337,20 @@
       </div>
     </section>
 
+    <section class="study-plan" aria-labelledby="studyPlanHeading">
+      <div class="study-plan-copy">
+        <span class="hero-eyebrow" style="margin-bottom:8px;">Efficient study workflow</span>
+        <h2 id="studyPlanHeading">Learn. Recall. Apply.</h2>
+        <p>Use one 45–60 minute focused session per topic instead of trying to read an entire subject at once.</p>
+      </div>
+      <ol class="study-plan-steps">
+        <li><b>Preview</b><span>Read the learning goals and key terms.</span></li>
+        <li><b>Learn</b><span>Study one concept, then explain it in your own words.</span></li>
+        <li><b>Retrieve</b><span>Close the guide and answer the revision prompts.</span></li>
+        <li><b>Review</b><span>Save difficult questions and revisit them after a few days.</span></li>
+      </ol>
+    </section>
+
     <div class="section-meta">
       <span id="resultsCount">Exploring 15 subjects</span>
       <span id="lastVisitedHint"></span>
@@ -1350,7 +1364,7 @@
         <div>
           <span class="hero-eyebrow" style="margin-bottom:8px;">Official NCH · CBDC Curriculum</span>
           <h2 id="sylHeading">BHMS 1st Year (First Professional) Syllabus</h2>
-          <p style="margin:6px 0 0; color:var(--mut); font-size:0.94rem;" id="sylSub">Structured around the National Commission for Homoeopathy (NCH) Competency-Based Dynamic Curriculum.</p>
+          <p style="margin:6px 0 0; color:var(--mut); font-size:0.94rem;" id="sylSub">A study companion based on a broad view of the NCH Competency-Based Dynamic Curriculum. Confirm the final topics, competencies, and exam format with NCH and your college.</p>
         </div>
         <a class="btn btn-primary btn-sm" href="https://nch.org.in/first-bhms" target="_blank" rel="noopener">Official NCH Page <span id="icoExtNCH"></span></a>
       </div>
@@ -1360,8 +1374,8 @@
     <!-- RECOMMENDED BOOKS & INTERNET ARCHIVE SECTION -->
     <section id="booksSection" aria-label="Recommended Study Books">
       <div class="section-head">
-        <h2 id="booksHeading">Recommended Books &amp; Archive Links</h2>
-        <span id="booksSub">Verified Internet Archive &amp; Open Library links for BHMS 1st Year &amp; core subjects</span>
+        <h2 id="booksHeading">Selected Books &amp; Archive Links</h2>
+        <span id="booksSub">Selected reading options for BHMS 1st Professional subjects; confirm the prescribed edition with your college</span>
       </div>
       <div class="books-grid" id="booksGrid"></div>
     </section>
@@ -2047,6 +2061,98 @@
       }
     ];
 
+    const CORE_TOPIC_EXPANSIONS = {
+      anatomy: [
+        ['Surface anatomy and regional landmarks', 'सतही रचना और क्षेत्रीय चिह्न', 'Surface anatomy',
+          'Surface anatomy identifies palpable bones, muscles, vessels, and nerves through skin. It helps clinicians locate structures, mark examination sites, and avoid injury during procedures.',
+          ['Use anatomical planes and bony landmarks rather than visual estimates.', 'Major pulse sites include radial, brachial, femoral, popliteal, and dorsalis pedis.', 'Safe procedural planning depends on the relationship of vessels, nerves, and joints.'],
+          'Before an exam or procedure, state both the landmark and the structure that lies deep to it.',
+          '', 'Surface anatomy is an applied bridge between textbook structures and bedside examination.'],
+        ['Embryology: germ layers and organ formation', 'भ्रूण विज्ञान: जनन परतें और अंग निर्माण', 'Embryology',
+          'Human development begins with fertilization and progresses through cleavage, implantation, gastrulation, and organogenesis. The three germ layers give rise to characteristic adult tissues.',
+          ['Ectoderm: epidermis and nervous system.', 'Mesoderm: muscle, bone, blood vessels, kidney, and connective tissue.', 'Endoderm: epithelial lining of the gut, respiratory tract, and several glands.'],
+          'For a short answer, list the three germ layers and one derivative of each.',
+          '', 'The embryonic period is especially sensitive to harmful exposures.']
+      ],
+      physiology: [
+        ['Blood composition and hemostasis', 'रक्त संरचना और रक्तस्राव रोकथाम', 'Blood',
+          'Blood distributes oxygen and nutrients, supports immunity, regulates temperature, and prevents blood loss through a coordinated vascular, platelet, and coagulation response.',
+          ['Plasma is mainly water and carries proteins, nutrients, hormones, and waste.', 'Hemostasis: vasoconstriction, platelet plug formation, then fibrin clot formation.', 'Red blood cells transport oxygen; white blood cells provide defense.'],
+          'Remember the sequence of primary and secondary hemostasis, and the role of vitamin K and calcium.',
+          '', 'Abnormal bleeding or clotting can reflect platelet, vessel, or coagulation disorders.'],
+        ['Nervous system function and reflexes', 'तंत्रिका तंत्र का कार्य और प्रतिवर्ती क्रिया', 'Reflex',
+          'The nervous system senses change, integrates information, and coordinates a response. Reflex arcs allow rapid, often subconscious, protection or regulation.',
+          ['A reflex arc includes receptor, sensory neuron, integration center, motor neuron, and effector.', 'Somatic reflexes act on skeletal muscle; autonomic reflexes act on glands or smooth/cardiac muscle.', 'Tracts can be ascending (sensory) or descending (motor).'],
+          'A complete reflex exam requires comparison of afferent input, central processing, efferent output, and effector response.',
+          '', 'Reflex changes can help localize neurological lesions.']
+      ],
+      biochem: [
+        ['Nucleic acids and protein synthesis', 'न्यूक्लिक अम्ल और प्रोटीन संश्लेषण', 'Nucleic acid',
+          'DNA stores genetic information, while RNA participates in gene expression and protein synthesis. Transcription makes RNA from DNA; translation makes protein from mRNA.',
+          ['DNA bases: adenine, thymine, guanine, cytosine.', 'RNA uses uracil instead of thymine.', 'The genetic code is read from codons in triplets; ribosomes assemble amino acids.'],
+          'For exam recall, distinguish replication, transcription, and translation.',
+          '', 'The central dogma describes information flow but does not exclude regulation or exceptions.'],
+        ['Lipid metabolism and clinical interpretation', 'लिपिड चयापचय और क्लिनिकल अर्थ', 'Lipid metabolism',
+          'Lipids are stored energy, membrane components, hormones, and carriers of fat-soluble vitamins. Their abnormal handling may contribute to cardiovascular disease.',
+          ['Triacylglycerols are the main storage form of fat.', 'Lipoproteins transport cholesterol and triglycerides in plasma.', 'LDL may deliver cholesterol to tissues, while HDL participates in reverse cholesterol transport.'],
+          'Explain fasting lipid profiles in terms of triglycerides, LDL, HDL, and total cholesterol.',
+          '', 'Interpret lipid reports alongside blood pressure, glucose, diet, smoking, and family history.']
+      ],
+      pharmacy: [
+        ['HPI, quality control and dispensing records', 'HPI, गुणवत्ता नियंत्रण और डिस्पेंसिंग रिकॉर्ड', 'Homoeopathic Pharmacopoeia',
+          'The Homoeopathic Pharmacopoeia of India provides standards for raw materials, preparation, identity, purity, and documentation. A dispensed preparation should be traceable and correctly labeled.',
+          ['Check source identity, vehicle, potency, quantity, route, and label readability.', 'Record batch information, date, dispenser identity, and storage conditions.', 'Avoid unlabelled or contaminated stocks.'],
+          'In a viva, describe both the preparation requirement and the safety record needed for dispensing.',
+          '', 'Standardization protects quality but does not prove clinical efficacy.'],
+        ['Safety, storage and medication counselling', 'सुरक्षा, भंडारण और दवा सलाह', 'Drug storage',
+          'Homoeopathic preparations require clean handling, protected storage, and clear communication about dose, duration, and warning signs.',
+          ['Protect medicines from contamination, moisture, heat, sunlight, and strong odors.', 'Use child-resistant and tamper-evident containers where required.', 'Counselling should explain follow-up, adverse effects, and when to seek ordinary medical care.'],
+          'Good counselling gives a clear dose, follow-up plan, and safety net.',
+          '', 'Never delay urgent medical care while relying on a homoeopathic preparation.']
+      ],
+      pathology: [
+        ['Hemodynamic disorders: edema and thrombosis', 'रक्तगतिकीय विकार: शोफ और थ्रॉम्बोसिस', 'Hemodynamics',
+          'Fluid and thrombotic disorders arise from disturbed pressure, vascular permeability, or coagulation balance. Edema, thrombosis, embolism, and infarction are linked but distinct events.',
+          ['Edema is excess fluid in tissue or body cavities.', 'Thrombosis is an intravascular clot formed in a living vessel.', 'An embolus is a detached intravascular mass that travels and can occlude a vessel.'],
+          'Compare the terms thrombosis, embolism, ischemia, and infarction using a single mechanism.',
+          '', 'An embolic event can cause sudden organ ischemia and requires urgent assessment.'],
+        ['Immune responses and hypersensitivity', 'प्रतिरक्षा प्रतिक्रियाएँ और अतिसंवेदनशीलता', 'Hypersensitivity',
+          'Hypersensitivity describes immune responses that damage host tissue or produce excessive symptoms. The four classic types differ in mechanism and timing.',
+          ['Type I: IgE-mediated immediate reaction.', 'Type II: antibody-mediated cell or receptor injury.', 'Type III: immune-complex deposition.', 'Type IV: T-cell-mediated delayed reaction.'],
+          'Build a table of trigger, effector, timing, and one example for each type.',
+          '', 'Anaphylaxis is an emergency and must be treated according to current protocols.']
+      ],
+      micro: [
+        ['Microbiological specimen collection and diagnosis', 'सूक्ष्मजैविक नमूना संग्रह और निदान', 'Microbiological culture',
+          'Accurate diagnosis begins with the right specimen, collected at the right time, using aseptic technique and prompt transport.',
+          ['Avoid contamination from normal flora and the environment.', 'Choose transport media appropriate for the suspected organism.', 'Label the specimen and include clinical details, antibiotic exposure, and collection time.'],
+          'State how specimen quality affects culture, microscopy, and molecular testing results.',
+          '', 'A poor specimen can produce misleading negative or positive results.'],
+        ['Antimicrobial resistance and stewardship', 'प्रतिजैविक प्रतिरोध और दवा-उपयोग प्रबंधन', 'Antimicrobial resistance',
+          'Antimicrobial resistance occurs when microbes survive exposure to drugs that previously inhibited or killed them. Responsible selection and duration reduce its spread.',
+          ['Use culture/sensitivity where possible and local antibiograms.', 'Choose the narrowest effective agent, correct dose, and shortest appropriate course.', 'Do not use antibiotics for uncomplicated viral illness.'],
+          'Antibiotic stewardship asks: Is it needed, is the agent appropriate, and can it be narrowed or stopped?',
+          '', 'Preserving antibiotic effectiveness is a population-level public health priority.']
+      ],
+      practice: [
+        ['Approach to fever and common infections', 'बुखार और सामान्य संक्रमण का अध्ययन', 'Fever',
+          'Fever is a regulated rise in body temperature and may accompany infection or other inflammatory states. The history, examination, and exposure context guide priority investigations.',
+          ['Assess duration, pattern, localizing symptoms, exposure, vaccination, and immune status.', 'Red flags include altered consciousness, stiff neck, breathing difficulty, hypotension, or rash.', 'Use fever without overreacting to every temperature value.'],
+          'Begin with the patient risk profile, then build a short differential and a clear reassessment plan.',
+          '', 'Some severe infections can present without a high recorded temperature.'],
+        ['Hypertension and diabetes: long-term follow-up', 'उच्च रक्तचाप और मधुमेह: दीर्घकालीन अनुवर्ती', 'Hypertension',
+          'Hypertension and diabetes require repeated measurements, risk-factor assessment, lifestyle counselling, medication adherence, and complication screening.',
+          ['Confirm elevated values with correct technique and appropriate repeat testing.', 'Screen for kidney, eye, vascular, and neuropathic complications as clinically indicated.', 'Set realistic targets and monitor response, adverse effects, and adherence.'],
+          'A treatment plan is complete only when it includes follow-up, self-management, and complication surveillance.',
+          '', 'Routine screening is useful, but abnormal results require appropriate confirmation and clinician review.']
+      ]
+    };
+
+    Object.entries(CORE_TOPIC_EXPANSIONS).forEach(([subjectId, addedTopics]) => {
+      const subject = SUBJECTS.find(item => item.id === subjectId);
+      if (subject) subject.topics.push(...addedTopics);
+    });
+
     // BHMS 1ST YEAR SYLLABUS (NCH Competency-Based Dynamic Curriculum)
     const FIRST_YEAR_SYLLABUS = [
       {
@@ -2653,7 +2759,10 @@
           descHi: 'डेसिमल, सेंटेसिमल और 50-मिलेसिमल (LM) स्केल तथा ट्राइचुरेशन, सक्कशन और मदर टिंचर निर्माण।', indices: [2, 3] },
         { en: 'Dispensing Standards & Quality Control', hi: 'डिस्पेंसिंग मानक और गुणवत्ता नियंत्रण',
           descEn: 'Covers prescription formats, labeling, pharmacopoeial standards (HPI), and safe laboratory storage.',
-          descHi: 'प्रिस्क्रिप्शन प्रारूप, लेबलिंग, होम्योपैथिक फार्माकोपिया (HPI) मानक और सुरक्षित भंडारण।', indices: [4] }
+          descHi: 'प्रिस्क्रिप्शन प्रारूप, लेबलिंग, होम्योपैथिक फार्माकोपिया (HPI) मानक और सुरक्षित भंडारण।', indices: [4] },
+        { en: 'Quality Records & Safe Storage', hi: 'गुणवत्ता रिकॉर्ड और सुरक्षित भंडारण',
+          descEn: 'Expands dispensing traceability, label checks, storage controls, and patient safety counselling.',
+          descHi: 'डिस्पेंसिंग का रिकॉर्ड, लेबल जाँच, भंडारण नियंत्रण और रोगी-सुरक्षा सलाह।', indices: [5, 6] }
       ],
       anatomy: [
         { en: 'Cellular Units & Musculoskeletal System', hi: 'कोशिकीय इकाई और अस्थि-मांसपेशी तंत्र',
@@ -2664,7 +2773,10 @@
           descHi: 'हृदय के कक्ष, प्रमुख रक्त वाहिकाएँ, श्वसन मार्ग, फेफड़े और प्लूरल गुहा की संरचना।', indices: [2, 3] },
         { en: 'Nervous System & Visceral Integration', hi: 'तंत्रिका तंत्र और आंतरांग समन्वय',
           descEn: 'Connects central and peripheral neuroanatomy with abdominal organ relations for clinical orientation.',
-          descHi: 'केंद्रीय व परिधीय तंत्रिका तंत्र तथा उदरीय अंगों के पारस्परिक संबंधों का क्लिनिकल अध्ययन।', indices: [4] }
+          descHi: 'केंद्रीय व परिधीय तंत्रिका तंत्र तथा उदरीय अंगों के पारस्परिक संबंधों का क्लिनिकल अध्ययन।', indices: [4] },
+        { en: 'Surface Anatomy & Embryology', hi: 'सतही रचना और भ्रूण विज्ञान',
+          descEn: 'Adds applied regional landmarks and germ-layer development for bedside and developmental understanding.',
+          descHi: 'बिस्तर-परीक्षण के क्षेत्रीय चिह्न और जनन परतों के विकास की लागू समझ।', indices: [5, 6] }
       ],
       physiology: [
         { en: 'Homeostasis & Membrane Physiology', hi: 'होमियोस्टैसिस और कोशिका झिल्ली कार्यिकी',
@@ -2675,7 +2787,10 @@
           descHi: 'हृदय निकास, गैस विनिमय, अम्ल-क्षार संतुलन और नेफ्रॉन निस्यंदन की कार्यप्रणाली।', indices: [2, 3] },
         { en: 'Endocrine & Neural Regulation', hi: 'अंतःस्रावी और तंत्रिका नियमन',
           descEn: 'Integrates hormonal signaling and reflex pathways that coordinate whole-body responses.',
-          descHi: 'हॉर्मोनल संकेतन और प्रतिवर्ती पथों द्वारा संपूर्ण शरीर के समन्वय की समझ।', indices: [4] }
+          descHi: 'हॉर्मोनल संकेतन और प्रतिवर्ती पथों द्वारा संपूर्ण शरीर के समन्वय की समझ।', indices: [4] },
+        { en: 'Blood, Hemostasis & Reflex Function', hi: 'रक्त, रक्तस्राव रोकथाम और प्रतिवर्ती क्रियाएँ',
+          descEn: 'Expands applied physiology for blood, clotting, nervous integration, and reflex testing.',
+          descHi: 'रक्त, थक्का बनाने की प्रक्रिया, तंत्रिका समन्वय और प्रतिवर्ती परीक्षण की विस्तृत समझ।', indices: [5, 6] }
       ],
       biochem: [
         { en: 'Biomolecules & Enzyme Kinetics', hi: 'जैव-अणु और एंजाइम गतिकी',
@@ -2686,7 +2801,10 @@
           descHi: 'ग्लाइकोलाइसिस, क्रेब्स चक्र, ऑक्सीडेटिव फॉस्फोरिलेशन और ATP उत्पादन मार्ग।', indices: [2, 3] },
         { en: 'Nutrition & Clinical Diagnostics', hi: 'पोषण और क्लिनिकल जैव-रसायन',
           descEn: 'Links vitamins, minerals, and laboratory biomarkers to everyday clinical interpretation.',
-          descHi: 'विटामिन, खनिज और प्रमुख प्रयोगशाला जांचों (बायोमार्कर्स) का क्लिनिकल महत्व।', indices: [4] }
+          descHi: 'विटामिन, खनिज और प्रमुख प्रयोगशाला जांचों (बायोमार्कर्स) का क्लिनिकल महत्व।', indices: [4] },
+        { en: 'Nucleic Acids & Lipid Metabolism', hi: 'न्यूक्लिक अम्ल और लिपिड चयापचय',
+          descEn: 'Adds gene-expression basics, protein synthesis, lipid transport, and cardiovascular interpretation.',
+          descHi: 'जीन अभिव्यक्ति, प्रोटीन संश्लेषण, लिपिड परिवहन और हृदय संबंधी जैव-रसायन।', indices: [5, 6] }
       ],
       pathology: [
         { en: 'Cell Injury, Adaptation & Inflammation', hi: 'कोशिका क्षति, अनुकूलन और शोथ',
@@ -2697,7 +2815,10 @@
           descHi: 'घाव भरना, थ्रॉम्बोसिस, शोफ, शॉक तथा सौम्य व घातक ट्यूमर का तुलनात्मक अध्ययन।', indices: [2, 3] },
         { en: 'Systemic Pathology & Diagnostic Reading', hi: 'प्रणालीगत विकृति विज्ञान और जांच अध्ययन',
           descEn: 'Connects microscopic tissue changes to gross organ pathology and exam case correlations.',
-          descHi: 'सूक्ष्म ऊतक परिवर्तनों का अंग-स्तरीय विकृति और परीक्षा केस प्रश्नों से संबंध।', indices: [4] }
+          descHi: 'सूक्ष्म ऊतक परिवर्तनों का अंग-स्तरीय विकृति और परीक्षा केस प्रश्नों से संबंध।', indices: [4] },
+        { en: 'Hemodynamics & Immune Injury', hi: 'रक्तगतिकी और प्रतिरक्षा-जनित क्षति',
+          descEn: 'Adds edema, thrombosis, embolism, infarction, and hypersensitivity mechanisms.',
+          descHi: 'शोफ, थ्रॉम्बोसिस, एम्बोलिज़्म, इंफार्क्शन और अतिसंवेदनशीलता की तंत्रात्मक समझ।', indices: [5, 6] }
       ],
       micro: [
         { en: 'Bacterial & Viral Biology', hi: 'जीवाणु और विषाणु जीवविज्ञान',
@@ -2708,7 +2829,10 @@
           descHi: 'जन्मजात व उपार्जित प्रतिरक्षा, एंटीबॉडी, टीकाकरण और अतिसंवेदनशीलता प्रतिक्रियाएँ।', indices: [2, 3] },
         { en: 'Sterilization & Infection Control', hi: 'विसंक्रमण और संक्रमण नियंत्रण',
           descEn: 'Details autoclaving, disinfectants, hospital biosafety, and antimicrobial stewardship.',
-          descHi: 'ऑटोक्लेविंग, कीटाणुनाशक, बायोसेफ्टी और रोगाणुरोधी प्रतिरोध नियंत्रण।', indices: [4] }
+          descHi: 'ऑटोक्लेविंग, कीटाणुनाशक, बायोसेफ्टी और रोगाणुरोधी प्रतिरोध नियंत्रण।', indices: [4] },
+        { en: 'Diagnosis, Specimens & Stewardship', hi: 'निदान, नमूना संग्रह और दवा-जिम्मेदारी',
+          descEn: 'Expands specimen quality, laboratory diagnosis, antimicrobial resistance, and responsible drug use.',
+          descHi: 'नमूना गुणवत्ता, प्रयोगशाला निदान, प्रतिरोध और जिम्मेदार दवा उपयोग की विस्तृत समझ।', indices: [5, 6] }
       ],
       fmt: [
         { en: 'Medical Ethics, Consent & Laws', hi: 'चिकित्सा नैतिकता, सहमति और कानून',
@@ -2730,7 +2854,10 @@
           descHi: 'लक्षणों और जांच परिणामों के आधार पर संभावित रोगों की तर्कसंगत प्राथमिकता तय करना।', indices: [2, 3] },
         { en: 'Evidence-Based Care & Referral', hi: 'साक्ष्य-आधारित उपचार और रेफरल',
           descEn: 'Integrates guideline-based management, red-flag escalation, and patient counseling.',
-          descHi: 'मानक दिशानिर्देशों के अनुरूप प्रबंधन, गंभीर संकेतों पर रेफरल और रोगी परामर्श।', indices: [4] }
+          descHi: 'मानक दिशानिर्देशों के अनुरूप प्रबंधन, गंभीर संकेतों पर रेफरल और रोगी परामर्श।', indices: [4] },
+        { en: 'Fever, Diabetes & Hypertension', hi: 'बुखार, मधुमेह और उच्च रक्तचाप',
+          descEn: 'Adds focused clinical approaches for fever risk, chronic follow-up, and long-term complication prevention.',
+          descHi: 'बुखार के जोखिम, दीर्घकालीन अनुवर्ती और जटिलताओं की रोकथाम पर केंद्रित क्लिनिकल दृष्टिकोण।', indices: [5, 6] }
       ],
       surgery: [
         { en: 'Asepsis, Wounds & Healing', hi: 'रोगाणुहीनता, घाव और उपचार',
@@ -3058,12 +3185,12 @@
       if (si) si.placeholder = t('Search name, designation, or department...', 'नाम, पद या विभाग खोजें...');
       document.getElementById('lblHub').textContent = t('Notes & Doubts', 'नोट्स और डाउट्स');
       document.getElementById('heroTitle').innerHTML = t(
-        'Your future in <span class="accent-text">BHMS learning</span>.',
-        'BHMS अध्ययन का <span class="accent-text">आपका आधुनिक केंद्र</span>।'
+        'Study <span class="accent-text">BHMS concepts</span> with clarity.',
+        'BHMS अवधारणाओं का <span class="accent-text">स्पष्ट अध्ययन</span> करें।'
       );
       document.getElementById('heroIntro').textContent = t(
-        'Elaborated bilingual study notes across 15 subjects including Homoeopathic Pharmacy, official NCH 1st Year BHMS Syllabus, recommended textbooks with Internet Archive links, and your personal saved Notes & Doubts.',
-        'होम्योपैथिक फार्मेसी सहित 15 विषयों के विस्तृत द्विभाषी नोट्स, आधिकारिक NCH प्रथम वर्ष पाठ्यक्रम, Internet Archive लिंक वाली पुस्तकें और आपके निजी नोट्स व डाउट्स।'
+        'Use bilingual subject guides, the first-professional syllabus overview, selected textbooks, and personal notes to plan focused revision. Always compare each topic with your college-prescribed curriculum and current editions.',
+        'द्विभाषी विषय गाइड, प्रथम पेशेवर पाठ्यक्रम की रूपरेखा, चुनी हुई पाठ्यपुस्तकें और निजी नोट्स का उपयोग करके केंद्रित पुनरावृत्ति करें। हर विषय को अपने कॉलेज द्वारा निर्धारित पाठ्यक्रम और नवीनतम संस्करण से अवश्य मिलाएँ।'
       );
       document.getElementById('heroSyllabusBtn').textContent = t('BHMS 1st Year Syllabus', 'प्रथम वर्ष पाठ्यक्रम');
       document.getElementById('heroBooksBtn').textContent = t('Recommended Books', 'अध्ययन पुस्तकें');
@@ -3075,7 +3202,7 @@
       document.getElementById('showcaseHeading').textContent = t('Explore Disciplines', 'विषय श्रेणियाँ देखें');
       document.getElementById('showcaseSub').textContent = t('Click any illustrated gallery card to focus', 'फ़िल्टर करने के लिए किसी भी चित्र कार्ड पर क्लिक करें');
       document.getElementById('sylHeading').textContent = t('BHMS 1st Year (First Professional) Syllabus', 'BHMS प्रथम वर्ष पाठ्यक्रम (NCH CBDC)');
-      document.getElementById('booksHeading').textContent = t('Recommended Books & Archive Links', 'प्रमुख पुस्तकें और आर्काइव लिंक');
+      document.getElementById('booksHeading').textContent = t('Selected Books & Archive Links', 'चुनी हुई पुस्तकें और आर्काइव लिंक');
       document.getElementById('searchInput').placeholder = t('Search subjects, concepts, or pharmacy...', 'विषय, अवधारणा या फार्मेसी खोजें...');
       updateWorkspaceUI();
       updateLastVisitedHint();
@@ -3390,7 +3517,7 @@
     function renderReaderContent() {
       const subj = SUBJECTS[state.activeSubjectIdx];
       const tp = subj.topics[state.activeTopicIdx];
-      const [enTitle, hiTitle, wikiTitle, overview, keyPoints, examTakeaway, hiSummary, editorialNote] = tp;
+      const [enTitle, hiTitle, wikiTitle, overview, keyPoints, examTakeaway, , editorialNote] = tp;
       const pane = document.getElementById('lessonPane');
       const topicNotes = state.notes.filter(n => n.subjectId === subj.id && n.topicIdx === state.activeTopicIdx);
       const topicDoubts = state.doubts.filter(d => d.subjectId === subj.id && d.topicIdx === state.activeTopicIdx);
@@ -3446,7 +3573,7 @@
             <span class="meta-pill">${esc(t(currentChapter.numEn, currentChapter.numHi))}</span>
             <span class="meta-pill">${keyPoints.length} ${t('Subtopics', 'उप-विषय')}</span>
             <span class="meta-pill">~${Math.max(2, Math.round((overview + ' ' + keyPoints.join(' ') + ' ' + examTakeaway).split(/\s+/).length / 65))} ${t('min read', 'मिनट पठन')}</span>
-            <span class="meta-pill">EN / HI</span>
+            <span class="meta-pill">${t('English + Key Points', 'अंग्रेज़ी + महत्वपूर्ण बिंदु')}</span>
           </div>
           <div class="chapter-overview-box">
             <strong>${esc(t(currentChapter.numEn, currentChapter.numHi))} — ${esc(t(currentChapter.en, currentChapter.hi))}:</strong>
@@ -3573,8 +3700,17 @@
             </div>
           </div>
           <div class="study-block">
-            <div class="med-section-head" style="margin-top:0;"><span class="med-section-num">04</span><h4>${t('Hindi Quick Revision (हिंदी त्वरित पुनरावृत्ति)', 'हिंदी त्वरित पुनरावृत्ति')}</h4></div>
-            <p>${esc(hiSummary)}</p>
+            <div class="med-section-head" style="margin-top:0;"><span class="med-section-num">04</span><h4>${t('Important Points & Fast Recall', 'महत्वपूर्ण बिंदु और त्वरित स्मरण')}</h4></div>
+            <div class="viva-grid">
+              <div class="viva-pill">
+                <strong>${t('Important points', 'महत्वपूर्ण बिंदु')}</strong>
+                ${keyPoints.map(point => `<div>• ${esc(point)}</div>`).join('')}
+              </div>
+              <div class="viva-pill">
+                <strong>${t('Do you know?', 'क्या आप जानते हैं?')}</strong>
+                ${esc(examTakeaway)}
+              </div>
+            </div>
           </div>
           ${relatedBooks.length ? `
             <div class="study-block">

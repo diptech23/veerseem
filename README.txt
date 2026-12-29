@@ -10,5 +10,5 @@ Create and confirm the owner's account, sign in once, then promote that profile 
 update public.profiles set role = 'admin' where email = 'owner@example.com';
 Replace the example email with the exact owner email. The admin view lists registered visitors and the latest 100 signed-in page visits and doubts, and allows replies and announcement updates. Anonymous visitors are not tracked and IP addresses are not collected. Do not request sensitive medical or personal details in doubts.
 Without an initialized Supabase project, data remains browser-local and is not an online account. Signed-in cloud users can access their notes and doubts across devices after setup. Back up important material.
-Study units and YouTube search links are not verified textbook chapter mappings or vetted lectures. Confirm editions, curriculum, and links before publishing as prescribed material.
+Study units and YouTube search links are not verified textbook chapter mappings or vetted lectures. Confirm editions, curriculum, and links before presenting any resource as prescribed or chapter-aligned material.
 Before public release, review all medical educational content for accuracy and clinical currency.
