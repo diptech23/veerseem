@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://diptech23.github.io/veerseem/sitemap.xml

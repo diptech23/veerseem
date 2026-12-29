@@ -6,6 +6,11 @@
   <meta name="theme-color" content="#042026" />
   <meta name="description" content="VeerSeem is a bilingual BHMS study hub for subject revision, first-professional syllabus planning, books, notes, and study questions." />
   <title>VeerSeem — BHMS First-Professional Study Hub</title>
+  <link rel="canonical" href="https://diptech23.github.io/veerseem/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="VeerSeem — BHMS Study Hub" />
+  <meta property="og:description" content="Bilingual BHMS subject guides, syllabus planning, books, and focused revision tools." />
+  <meta property="og:url" content="https://diptech23.github.io/veerseem/" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1330,7 +1335,7 @@
       <div class="tools-top">
         <div class="search-box">
           <span id="icoSearch"></span>
-          <input type="search" id="searchInput" placeholder="Search subjects, concepts, or pharmacy..." autocomplete="off" />
+          <input type="search" id="searchInput" placeholder="Search subjects, concepts, or pharmacy..." aria-label="Search subjects and topics" autocomplete="off" />
           <button class="search-clear" id="searchClear" type="button" aria-label="Clear search"></button>
         </div>
         <div class="chips" id="chipBar"></div>
@@ -1395,43 +1400,44 @@
           </p>
         </div>
         <div class="college-banner-actions">
-          <span class="staff-total-badge" id="staffTotalBadge">62 Total Staff</span>
+          <span class="staff-total-badge" id="staffTotalBadge">62 listed entries</span>
           <a class="btn btn-sm" href="https://www.shmcg.ac.in/" target="_blank" rel="noopener">Official Website ↗</a>
           <a class="btn btn-sm btn-ghost" href="https://www.shmcg.ac.in/Home/Page/staff" target="_blank" rel="noopener">Staff Source ↗</a>
         </div>
       </div>
 
+      <p class="college-freshness-note" id="collegeFreshnessNotice">Directory and notice information is a convenience snapshot. Verify current staff, dates, and requirements with the official college portal.</p>
       <div class="college-tabs" id="collegeTabs" role="tablist" aria-label="College sections">
-        <button class="college-tab active" data-ctab="overview" type="button" role="tab" aria-selected="true">🏛️ Overview &amp; Campus</button>
-        <button class="college-tab" data-ctab="staff" type="button" role="tab" aria-selected="false">👥 Faculty &amp; Staff (62)</button>
-        <button class="college-tab" data-ctab="notices" type="button" role="tab" aria-selected="false">📢 Notices &amp; Updates (9)</button>
-        <button class="college-tab" data-ctab="contact" type="button" role="tab" aria-selected="false">☎️ Contact &amp; Links</button>
+        <button class="college-tab active" id="collegeTabOverview" data-ctab="overview" type="button" role="tab" aria-controls="cpane-overview" aria-selected="true" tabindex="0">🏛️ Overview &amp; Campus</button>
+        <button class="college-tab" id="collegeTabStaff" data-ctab="staff" type="button" role="tab" aria-controls="cpane-staff" aria-selected="false" tabindex="-1">👥 Faculty &amp; Staff (62)</button>
+        <button class="college-tab" id="collegeTabNotices" data-ctab="notices" type="button" role="tab" aria-controls="cpane-notices" aria-selected="false" tabindex="-1">📚 Archived notices (9)</button>
+        <button class="college-tab" id="collegeTabContact" data-ctab="contact" type="button" role="tab" aria-controls="cpane-contact" aria-selected="false" tabindex="-1">☎️ Contact &amp; Links</button>
       </div>
 
-      <div class="college-pane active" id="cpane-overview" role="tabpanel">
+      <div class="college-pane active" id="cpane-overview" role="tabpanel" aria-labelledby="collegeTabOverview">
         <div id="collegeOverviewContainer"></div>
       </div>
 
-      <div class="college-pane" id="cpane-staff" role="tabpanel">
+      <div class="college-pane" id="cpane-staff" role="tabpanel" aria-labelledby="collegeTabStaff">
         <div class="staff-controls">
-          <div class="staff-chips" id="staffChips" role="tablist" aria-label="Filter staff category"></div>
+          <div class="staff-chips" id="staffChips" role="group" aria-label="Filter staff category"></div>
           <input class="staff-search" id="staffSearchInput" type="search" placeholder="Search name, designation, or department..." aria-label="Search faculty and staff">
         </div>
         <div id="staffContainer"></div>
       </div>
 
-      <div class="college-pane" id="cpane-notices" role="tabpanel">
+      <div class="college-pane" id="cpane-notices" role="tabpanel" aria-labelledby="collegeTabNotices">
         <div id="collegeNoticesContainer"></div>
       </div>
 
-      <div class="college-pane" id="cpane-contact" role="tabpanel">
+      <div class="college-pane" id="cpane-contact" role="tabpanel" aria-labelledby="collegeTabContact">
         <div id="collegeContactContainer"></div>
       </div>
     </section>
   </main>
 
   <footer>
-    <div class="wrap">© VeerSeem · BHMS Study Hub · Crafted &amp; Curated by <strong>DIP.</strong> · Guest data stays in this browser; online sync needs a configured signed-in account</div>
+    <div class="wrap">© VeerSeem · BHMS Study Hub · Crafted &amp; Curated by <strong>DIP.</strong> · Guest data stays in this browser; online sync needs a configured signed-in account · <a href="privacy.html">Privacy &amp; data</a></div>
   </footer>
 
   <!-- TOPIC READER MODAL -->
@@ -1809,7 +1815,7 @@
           ['Inflammation and healing', 'सूजन और घाव भरना', 'Inflammation',
             'Inflammation is a protective vascular and cellular response designed to eliminate injurious agents and clear necrotic debris so tissue repair can begin.',
             ['Five cardinal signs: Rubor (redness), Calor (heat), Tumor (swelling), Dolor (pain), Functio laesa (loss of function).', 'Acute inflammation: rapid, neutrophil-predominant. Chronic inflammation: prolonged, macrophages/lymphocytes, fibrosis.', 'Repair occurs via regeneration (labile/stable tissues) or scar formation/fibrosis (permanent tissues like myocardium).'],
-            'Learn the 5 cardinal signs in both Latin and English—guaranteed short-answer question!',
+            'Learn the five cardinal signs in Latin and English; they are commonly used to structure short-answer revision.',
             'सूजन के 5 प्रमुख चिह्न: लालिमा, गर्मी, सूजन, दर्द और कार्य की हानि। तीव्र सूजन में न्यूट्रोफिल और पुरानी में मैक्रोफेज/लिम्फोसाइट मुख्य होते हैं।'],
           ['Neoplasia fundamentals', 'नियोप्लासिया के मूल सिद्धांत', 'Neoplasm',
             'Neoplasia ("new growth") results from uncontrolled, clonal cellular proliferation driven by accumulated genetic and epigenetic mutations.',
@@ -3136,6 +3142,7 @@
       btn.innerHTML = SoundFX.enabled ? ICONS.volOn : ICONS.volOff;
       btn.classList.toggle('muted', !SoundFX.enabled);
       btn.title = SoundFX.enabled ? 'Sound ON — click to mute' : 'Sound OFF — click to unmute';
+      btn.setAttribute('aria-label', SoundFX.enabled ? 'Mute sound effects' : 'Enable sound effects');
       btn.setAttribute('aria-pressed', String(SoundFX.enabled));
     }
 
@@ -3160,6 +3167,7 @@
       const btn = document.getElementById('themeBtn');
       btn.innerHTML = state.theme === 'light' ? ICONS.moon : ICONS.sun;
       btn.title = state.theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode';
+      btn.setAttribute('aria-label', btn.title);
     }
 
     function applyReaderFontSize() {
@@ -3177,12 +3185,20 @@
       document.getElementById('navBooksBtn').textContent = t('Books', 'पुस्तकें');
       const ns = document.getElementById('navStaffBtn');
       if (ns) ns.textContent = t('College & Staff', 'महाविद्यालय एवं स्टाफ');
+      const freshnessNote = document.getElementById('collegeFreshnessNotice');
+      if (freshnessNote) freshnessNote.textContent = t(
+        'Directory and notice information is a convenience snapshot. Verify current staff, dates, and requirements with the official college portal.',
+        'स्टाफ और सूचनाओं की सूची केवल सुविधा के लिए है। वर्तमान स्टाफ, तिथियों और आवश्यकताओं की पुष्टि आधिकारिक कॉलेज पोर्टल से करें।'
+      );
       const sh = document.getElementById('staffHeading');
       if (sh) sh.textContent = t('SHMCG College Portal & Staff Directory', 'SHMCG महाविद्यालय पोर्टल एवं स्टाफ निर्देशिका');
       const ss = document.getElementById('staffSub');
       if (ss) ss.textContent = t('Shaheed Raja Hari Prasad Mal Government Homeopathic Medical College & Hospital, Gorakhpur', 'शहीद राजा हरि प्रसाद मल्ल राजकीय होम्योपैथिक मेडिकल कॉलेज एवं अस्पताल, गोरखपुर');
       const si = document.getElementById('staffSearchInput');
-      if (si) si.placeholder = t('Search name, designation, or department...', 'नाम, पद या विभाग खोजें...');
+      if (si) {
+        si.placeholder = t('Search name, designation, or department...', 'नाम, पद या विभाग खोजें...');
+        si.setAttribute('aria-label', t('Search faculty and staff', 'शिक्षक और स्टाफ खोजें'));
+      }
       document.getElementById('lblHub').textContent = t('Notes & Doubts', 'नोट्स और डाउट्स');
       document.getElementById('heroTitle').innerHTML = t(
         'Study <span class="accent-text">BHMS concepts</span> with clarity.',
@@ -3204,6 +3220,7 @@
       document.getElementById('sylHeading').textContent = t('BHMS 1st Year (First Professional) Syllabus', 'BHMS प्रथम वर्ष पाठ्यक्रम (NCH CBDC)');
       document.getElementById('booksHeading').textContent = t('Selected Books & Archive Links', 'चुनी हुई पुस्तकें और आर्काइव लिंक');
       document.getElementById('searchInput').placeholder = t('Search subjects, concepts, or pharmacy...', 'विषय, अवधारणा या फार्मेसी खोजें...');
+      document.getElementById('searchInput').setAttribute('aria-label', t('Search subjects and topics', 'विषय और पाठ खोजें'));
       updateWorkspaceUI();
       updateLastVisitedHint();
     }
@@ -3583,13 +3600,13 @@
           </div>
           ${editorialNote ? `<div class="editorial-note"><strong>${t('Historical & Evidence Context:', 'ऐतिहासिक व साक्ष्य संदर्भ:')}</strong> ${esc(editorialNote)}</div>` : ''}
           <div class="reader-tabs" role="tablist">
-            <button class="reader-tab ${state.readerTab === 'study' ? 'active' : ''}" data-rtab="study" type="button">${ICONS.book} ${t('In-Depth Study', 'विस्तृत अध्ययन')}</button>
-            <button class="reader-tab ${state.readerTab === 'notes' ? 'active' : ''}" data-rtab="notes" type="button">${ICONS.note} ${t('My Notes', 'मेरे नोट्स')} (${topicNotes.length})</button>
-            <button class="reader-tab ${state.readerTab === 'doubts' ? 'active' : ''}" data-rtab="doubts" type="button">${ICONS.help} ${t('My Doubts', 'मेरे डाउट्स')} (${topicDoubts.length})</button>
-            <button class="reader-tab ${state.readerTab === 'wiki' ? 'active' : ''}" data-rtab="wiki" type="button">${ICONS.ext} ${t('Wikipedia Ref', 'विकिपीडिया')}</button>
-            <button class="reader-tab ${state.readerTab === 'journals' ? 'active' : ''}" data-rtab="journals" type="button">${ICONS.layers} ${t('Journals (PubMed/PMC)', 'जर्नल लेख')}</button>
+            <button class="reader-tab ${state.readerTab === 'study' ? 'active' : ''}" id="readerTabStudy" aria-controls="readerTabBody" aria-selected="${state.readerTab === 'study'}" tabindex="${state.readerTab === 'study' ? '0' : '-1'}" data-rtab="study" type="button" role="tab">${ICONS.book} ${t('In-Depth Study', 'विस्तृत अध्ययन')}</button>
+            <button class="reader-tab ${state.readerTab === 'notes' ? 'active' : ''}" id="readerTabNotes" aria-controls="readerTabBody" aria-selected="${state.readerTab === 'notes'}" tabindex="${state.readerTab === 'notes' ? '0' : '-1'}" data-rtab="notes" type="button" role="tab">${ICONS.note} ${t('My Notes', 'मेरे नोट्स')} (${topicNotes.length})</button>
+            <button class="reader-tab ${state.readerTab === 'doubts' ? 'active' : ''}" id="readerTabDoubts" aria-controls="readerTabBody" aria-selected="${state.readerTab === 'doubts'}" tabindex="${state.readerTab === 'doubts' ? '0' : '-1'}" data-rtab="doubts" type="button" role="tab">${ICONS.help} ${t('My Doubts', 'मेरे डाउट्स')} (${topicDoubts.length})</button>
+            <button class="reader-tab ${state.readerTab === 'wiki' ? 'active' : ''}" id="readerTabWiki" aria-controls="readerTabBody" aria-selected="${state.readerTab === 'wiki'}" tabindex="${state.readerTab === 'wiki' ? '0' : '-1'}" data-rtab="wiki" type="button" role="tab">${ICONS.ext} ${t('Background Reference', 'पृष्ठभूमि संदर्भ')}</button>
+            <button class="reader-tab ${state.readerTab === 'journals' ? 'active' : ''}" id="readerTabJournals" aria-controls="readerTabBody" aria-selected="${state.readerTab === 'journals'}" tabindex="${state.readerTab === 'journals' ? '0' : '-1'}" data-rtab="journals" type="button" role="tab">${ICONS.layers} ${t('Literature Search', 'शोध साहित्य खोज')}</button>
           </div>
-          <div id="readerTabBody"></div>
+          <div id="readerTabBody" role="tabpanel" aria-labelledby="readerTab${state.readerTab[0].toUpperCase() + state.readerTab.slice(1)}" tabindex="0"></div>
           <div class="lesson-actions">
             <button class="btn btn-sm" id="prevTopicBtn" type="button">← ${t('Previous', 'पिछला पाठ')}</button>
             <button class="btn btn-primary btn-sm" id="nextTopicBtn" type="button">${t('Next Lesson', 'अगला पाठ')} ${ICONS.arrow}</button>
@@ -3634,14 +3651,28 @@
           }
         });
       });
-      pane.querySelectorAll('.reader-tab').forEach(tab => {
-        tab.addEventListener('click', () => {
-          if (state.readerTab === tab.dataset.rtab) return;
-          state.readerTab = tab.dataset.rtab;
+      const readerTabs = [...pane.querySelectorAll('.reader-tab')];
+      readerTabs.forEach((tab, index) => {
+        const activateTab = nextTab => {
+          if (state.readerTab === nextTab.dataset.rtab) return;
+          state.readerTab = nextTab.dataset.rtab;
           SoundFX.tab();
           renderReaderContent();
-          const b = pane.querySelector('#readerTabBody');
-          if (b) { b.classList.remove('tab-swap'); void b.offsetWidth; b.classList.add('tab-swap'); }
+          pane.querySelector(`[data-rtab="${state.readerTab}"]`)?.focus();
+          const tabBody = pane.querySelector('#readerTabBody');
+          if (tabBody) { tabBody.classList.remove('tab-swap'); void tabBody.offsetWidth; tabBody.classList.add('tab-swap'); }
+        };
+        tab.addEventListener('click', () => activateTab(tab));
+        tab.addEventListener('keydown', event => {
+          let nextIndex = index;
+          if (event.key === 'ArrowRight') nextIndex = (index + 1) % readerTabs.length;
+          else if (event.key === 'ArrowLeft') nextIndex = (index - 1 + readerTabs.length) % readerTabs.length;
+          else if (event.key === 'Home') nextIndex = 0;
+          else if (event.key === 'End') nextIndex = readerTabs.length - 1;
+          else return;
+          event.preventDefault();
+          activateTab(readerTabs[nextIndex]);
+          requestAnimationFrame(() => pane.querySelector(`[data-rtab="${readerTabs[nextIndex].dataset.rtab}"]`)?.focus());
         });
       });
 
@@ -3783,10 +3814,10 @@
         });
         bindDoubtCardActions(body);
       } else if (state.readerTab === 'wiki') {
-        body.innerHTML = `<div class="study-block" id="wikiBox"><p style="color:var(--mut);">${t('Loading Wikipedia reference summary...', 'विकिपीडिया संदर्भ लोड हो रहा है...')}</p></div>`;
+        body.innerHTML = `<div class="study-block" id="wikiBox"><p style="color:var(--mut);">${t('Loading an encyclopedia background summary...', 'विश्वकोशीय पृष्ठभूमि सारांश लोड हो रहा है...')}</p></div>`;
         loadWikipediaSummary(wikiTitle, enTitle, body.querySelector('#wikiBox'));
       } else if (state.readerTab === 'journals') {
-        body.innerHTML = `<div class="study-block" id="journalsBox"><p style="color:var(--mut);">${t('Searching peer-reviewed journal articles via Europe PMC / PubMed...', 'यूरोप PMC / PubMed से जर्नल लेख खोजे जा रहे हैं...')}</p></div>`;
+        body.innerHTML = `<div class="study-block" id="journalsBox"><p style="color:var(--mut);">${t('Searching literature records via Europe PMC / PubMed...', 'Europe PMC / PubMed में शोध साहित्य खोजा जा रहा है...')}</p></div>`;
         loadJournalArticles(enTitle + ' ' + subj.en, body.querySelector('#journalsBox'));
       }
     }
@@ -3801,7 +3832,8 @@
         const items = data.resultList?.result || [];
         if (!items.length) throw new Error('No articles');
         container.innerHTML = `
-          <h4>${ICONS.layers} ${t('Peer-Reviewed Journal Articles (Europe PMC / PubMed)', 'जर्नल शोध लेख (Europe PMC / PubMed)')}</h4>
+          <h4>${ICONS.layers} ${t('Literature search results (Europe PMC / PubMed)', 'शोध साहित्य खोज परिणाम (Europe PMC / PubMed)')}</h4>
+          <p class="study-unit-note">${t('Search results are not a quality assessment. Check the publication type, date, methods, and corrections before citing or applying any finding.', 'खोज परिणाम गुणवत्ता का मूल्यांकन नहीं हैं। किसी निष्कर्ष को उद्धृत या लागू करने से पहले प्रकाशन प्रकार, तारीख, विधि और सुधार सूचनाएँ जाँचें।')}</p>
           ${items.map(it => {
             const title = it.title || 'Untitled article';
             const author = it.authorString || 'Multiple authors';
@@ -3820,8 +3852,8 @@
       } catch {
         if (!container || !container.isConnected) return;
         container.innerHTML = `
-          <h4>${ICONS.layers} ${t('Peer-Reviewed Journals & Databases', 'जर्नल एवं शोध डेटाबेस')}</h4>
-          <p style="color:var(--mut); margin-bottom:10px;">${t('Live journal preview is temporarily unreachable. Browse peer-reviewed papers directly using the links below:', 'लाइव जर्नल प्रीव्यू अभी उपलब्ध नहीं है। नीचे दिए लिंक से सीधे शोध पत्र देखें:')}</p>
+          <h4>${ICONS.layers} ${t('Literature databases', 'शोध साहित्य डेटाबेस')}</h4>
+          <p style="color:var(--mut); margin-bottom:10px;">${t('Live literature preview is temporarily unreachable. Search publication records directly using the links below, then check each source before citing it:', 'लाइव साहित्य पूर्वावलोकन अभी उपलब्ध नहीं है। नीचे दिए लिंक से प्रकाशन खोजें और उद्धृत करने से पहले प्रत्येक स्रोत जाँचें:')}</p>
           <div style="display:flex; flex-wrap:wrap; gap:8px;">
             <a class="btn btn-primary btn-sm" href="https://pubmed.ncbi.nlm.nih.gov/?term=${encodeURIComponent(query)}" target="_blank" rel="noopener">PubMed Search ${ICONS.ext}</a>
             <a class="btn btn-sm" href="https://europepmc.org/search?query=${encodeURIComponent(query)}" target="_blank" rel="noopener">Europe PMC ${ICONS.ext}</a>
@@ -3867,6 +3899,7 @@
             <h5>🖼️ ${esc(data.title || displayTitle)} — ${t('Reference Figure', 'संदर्भ चित्र')}</h5>
             <span style="font-size:0.76rem; color:var(--mut);">${t('Source: Wikipedia / Wikimedia', 'स्रोत: विकिपीडिया / विकिमीडिया')}</span>
           </div>
+          <p class="study-unit-note">${t('Use this encyclopedia entry for orientation only. Verify important claims using prescribed textbooks, current guidelines, or primary research.', 'इस विश्वकोशीय प्रविष्टि का उपयोग केवल परिचय के लिए करें। महत्वपूर्ण दावों को निर्धारित पाठ्यपुस्तकों, नवीनतम दिशानिर्देशों या मूल शोध से सत्यापित करें।')}</p>
           ${imgHTML}
           ${data.description ? `<div class="topic-figure-caption"><strong>${t('Figure context:', 'चित्र विवरण:')}</strong> ${esc(data.description)}</div>` : ''}
           ${extractHTML}
@@ -3905,6 +3938,7 @@
         if (!container || !container.isConnected) return;
         container.innerHTML = `
           <p style="color:var(--mut); margin-bottom:8px;">${t('Live Wikipedia preview could not load right now. Open Wikipedia directly below:', 'लाइव विकिपीडिया अभी लोड नहीं हो सका। नीचे लिंक से सीधे देखें:')}</p>
+          <p class="study-unit-note">${t('Use encyclopedia material for orientation; verify important claims against authoritative sources.', 'विश्वकोशीय सामग्री का उपयोग परिचय के लिए करें; महत्वपूर्ण दावों को प्रामाणिक स्रोतों से सत्यापित करें।')}</p>
           <a class="wiki-source-btn" href="https://en.wikipedia.org/wiki/${encodeURIComponent(wikiTitle.replace(/ /g, '_'))}" target="_blank" rel="noopener">Wikipedia: ${esc(displayTitle)} ${ICONS.ext}</a>
         `;
       }
@@ -3919,6 +3953,7 @@
           <div>
             <h4 style="margin:0 0 6px; color:var(--fg); text-transform:none; letter-spacing:0;">${esc(data.title || '')}</h4>
             <p style="margin:0 0 6px; color:var(--mut); font-size:0.93rem;">${esc(data.extract || '')}</p>
+            <p class="study-unit-note">${t('This is a background summary, not a critical appraisal or substitute for primary and guideline sources.', 'यह पृष्ठभूमि सारांश है, आलोचनात्मक समीक्षा या मूल व दिशानिर्देश स्रोतों का विकल्प नहीं।')}</p>
             <a class="wiki-source-btn" href="${esc(pageUrl)}" target="_blank" rel="noopener">Source: Wikipedia (CC BY-SA): ${esc(data.title || '')} ${ICONS.ext}</a>
           </div>
         </div>
@@ -4441,7 +4476,24 @@
       document.addEventListener('keydown', e => {
       const vsDlg = document.getElementById('vs');
       const rm = document.getElementById('readerModal');
-      if (rm && rm.classList.contains('open') && !(vsDlg && vsDlg.open) && !e.ctrlKey && !e.metaKey && !e.altKey && !['INPUT', 'TEXTAREA', 'SELECT'].includes((document.activeElement || {}).tagName)) {
+      const activeModal = [...document.querySelectorAll('.modal-backdrop.open')].at(-1);
+      if (e.key === 'Tab' && activeModal && !(vsDlg && vsDlg.open)) {
+        const focusable = [...activeModal.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), textarea:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])')]
+          .filter(element => element.getClientRects().length > 0);
+        const first = focusable[0];
+        const last = focusable.at(-1);
+        if (!first) {
+          e.preventDefault();
+          activeModal.querySelector('.modal-sheet')?.focus();
+        } else if (e.shiftKey && (document.activeElement === first || !activeModal.contains(document.activeElement))) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && (document.activeElement === last || !activeModal.contains(document.activeElement))) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+      if (rm && rm.classList.contains('open') && !(vsDlg && vsDlg.open) && !e.defaultPrevented && !e.ctrlKey && !e.metaKey && !e.altKey && !['INPUT', 'TEXTAREA', 'SELECT'].includes((document.activeElement || {}).tagName)) {
         const subj = SUBJECTS[state.activeSubjectIdx];
         if (!subj || !subj.topics || !subj.topics.length) {
           if (e.key === 'Escape') ['readerModal', 'authModal', 'hubModal'].forEach(closeModal);
@@ -4621,13 +4673,13 @@
       if (!chipsEl || !cont) return;
 
       const totalCount = STAFF_DIRECTORY.reduce((sum, g) => sum + g.members.length, 0);
-      if (badge) badge.textContent = `${totalCount} ${t('Total Staff', 'कुल स्टाफ')}`;
+      if (badge) badge.textContent = `${totalCount} ${t('listed entries', 'सूची प्रविष्टियाँ')}`;
 
       const chips = [{ id: 'all', en: 'All', hi: 'सभी', count: totalCount }].concat(
         STAFF_DIRECTORY.map(g => ({ id: g.id, en: g.en, hi: g.hi, count: g.members.length }))
       );
       chipsEl.innerHTML = chips.map(c =>
-        `<button class="staff-chip ${activeStaffCat === c.id ? 'active' : ''}" data-staff-cat="${c.id}" type="button">${esc(t(c.en, c.hi))} (${c.count})</button>`
+        `<button class="staff-chip ${activeStaffCat === c.id ? 'active' : ''}" data-staff-cat="${c.id}" type="button" aria-pressed="${activeStaffCat === c.id}">${esc(t(c.en, c.hi))} (${c.count})</button>`
       ).join('');
       chipsEl.querySelectorAll('.staff-chip').forEach(btn => {
         btn.addEventListener('click', () => { activeStaffCat = btn.dataset.staffCat; if (window.SoundFX) SoundFX.tab(); renderStaff(); });
@@ -4726,10 +4778,11 @@
 
     function renderCollegePortal() {
       // Update tab button labels for EN/HI
+      const staffCount = STAFF_DIRECTORY.reduce((sum, group) => sum + group.members.length, 0);
       const tabLabels = {
         overview: t('🏛️ Overview & Campus', '🏛️ परिचय एवं परिसर'),
-        staff: t('👥 Faculty & Staff (62)', '👥 शिक्षक एवं स्टाफ (62)'),
-        notices: t('📢 Notices & Updates (9)', '📢 सूचनाएं एवं अपडेट (9)'),
+        staff: t(`👥 Staff directory (${staffCount})`, `👥 स्टाफ सूची (${staffCount})`),
+        notices: t(`📚 Archived notices (${SHMCG_NOTICES.length})`, `📚 पुरानी सूचनाएँ (${SHMCG_NOTICES.length})`),
         contact: t('☎️ Contact & Links', '☎️ संपर्क एवं लिंक')
       };
       document.querySelectorAll('.college-tab').forEach(btn => {
@@ -4738,9 +4791,12 @@
         const isActive = key === activeCollegeTab;
         btn.classList.toggle('active', isActive);
         btn.setAttribute('aria-selected', String(isActive));
+        btn.tabIndex = isActive ? 0 : -1;
       });
       document.querySelectorAll('.college-pane').forEach(pane => {
-        pane.classList.toggle('active', pane.id === 'cpane-' + activeCollegeTab);
+        const isActive = pane.id === 'cpane-' + activeCollegeTab;
+        pane.classList.toggle('active', isActive);
+        pane.hidden = !isActive;
       });
 
       const ov = document.getElementById('collegeOverviewContainer');
@@ -4859,6 +4915,20 @@
           activeCollegeTab = btn.dataset.ctab;
           if (window.SoundFX) SoundFX.tab();
           renderCollegePortal();
+        });
+        btn.addEventListener('keydown', event => {
+          const tabs = [...document.querySelectorAll('.college-tab')];
+          const index = tabs.indexOf(btn);
+          let nextIndex = index;
+          if (event.key === 'ArrowRight') nextIndex = (index + 1) % tabs.length;
+          else if (event.key === 'ArrowLeft') nextIndex = (index - 1 + tabs.length) % tabs.length;
+          else if (event.key === 'Home') nextIndex = 0;
+          else if (event.key === 'End') nextIndex = tabs.length - 1;
+          else return;
+          event.preventDefault();
+          activeCollegeTab = tabs[nextIndex].dataset.ctab;
+          renderCollegePortal();
+          requestAnimationFrame(() => tabs[nextIndex].focus());
         });
       });
       renderCollegePortal();

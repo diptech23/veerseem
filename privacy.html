@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#042026">
+  <meta name="description" content="Learn what VeerSeem stores in your browser and, when enabled, in its Supabase account service.">
+  <title>Privacy &amp; Data — VeerSeem</title>
+  <link rel="canonical" href="https://diptech23.github.io/veerseem/privacy.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Privacy &amp; Data — VeerSeem">
+  <meta property="og:description" content="Plain-language information about browser storage, accounts, notes, doubts, and signed-in page visits.">
+  <meta property="og:url" content="https://diptech23.github.io/veerseem/privacy.html">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Mukta:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="page-shell">
+  <a class="skip-link" href="#mainContent">Skip to main content</a>
+  <header class="site-pages-header">
+    <nav class="site-pages-nav" aria-label="Main navigation">
+      <a class="site-pages-brand" href="index.html"><i aria-hidden="true">✚</i> VeerSeem</a>
+      <div class="site-pages-links">
+        <a href="index.html">Study Hub</a>
+        <a href="subjects.html">Subjects</a>
+        <a href="syllabus.html">Syllabus</a>
+        <a href="resources.html">Resources</a>
+        <a href="about.html">About</a>
+        <a class="active" href="privacy.html" aria-current="page">Privacy</a>
+      </div>
+    </nav>
+  </header>
+  <main class="page-wrap" id="mainContent" tabindex="-1">
+    <p class="page-kicker">Privacy &amp; data</p>
+    <h1 class="page-title">Know where your study data goes.</h1>
+    <p class="page-lede">Last reviewed: 29 December 2026. This page describes the current website implementation; it is not legal advice or a claim of compliance with every privacy law.</p>
+
+    <div class="page-note">
+      <strong>Please do not enter patient-identifiable, confidential, or other sensitive health information.</strong>
+      VeerSeem is a student study tool. Notes and doubts may be visible to anyone with access to your device, or to site administrators when cloud accounts are enabled.
+    </div>
+
+    <div class="page-grid">
+      <article class="page-card">
+        <span>01</span>
+        <h2>Guest use</h2>
+        <p>Guest notes, doubts, and preferences are stored in this browser using local storage. They are not automatically backed up and may be lost if browser data is cleared. Other people using the same browser profile may be able to access them.</p>
+      </article>
+      <article class="page-card">
+        <span>02</span>
+        <h2>Signed-in accounts</h2>
+        <p>When Supabase is configured, account email and display name are used for sign-in and the profile. The browser stores an authentication session. Notes and doubts are synced to Supabase so you can access them on another device.</p>
+      </article>
+      <article class="page-card">
+        <span>03</span>
+        <h2>Administrator access</h2>
+        <p>Site administrators can see registered account emails, the latest 100 signed-in page-visit records, and submitted doubts and replies. The database policy restricts personal notes to their owner; administrators are not given access to those notes through the app.</p>
+      </article>
+    </div>
+
+    <section aria-labelledby="thirdPartyHeading">
+      <h2 id="thirdPartyHeading" class="page-section-heading">Services and storage</h2>
+      <div class="page-note">
+        <p><strong>Page visits:</strong> the site records page paths only for signed-in accounts. Anonymous page views are not recorded by the site application. The site does not intentionally collect IP addresses; GitHub Pages, Supabase, and other service providers may process connection data under their own policies.</p>
+        <p><strong>External services:</strong> account data is handled by the configured Supabase project. Google Fonts may load fonts from Google. Some study references and images load from or link to Wikipedia/Wikimedia, PubMed, Internet Archive, and other external sites. Those services have their own privacy practices; opening an external link shares your visit with that provider.</p>
+        <p><strong>Retention and deletion:</strong> you can remove notes and doubts through the app. There is currently no self-service account or visit-history deletion control. Cloud data is stored in the site owner's Supabase project and requires the project owner to manage account or visit-record removal.</p>
+        <p><strong>Security:</strong> use a private device account and sign out on shared devices. The app does not promise encrypted local storage, account recovery, or a managed backup service. Use a unique password and do not save sensitive information here.</p>
+      </div>
+    </section>
+
+    <div class="page-note">
+      <strong>Questions or corrections?</strong> The <a href="https://github.com/diptech23/veerseem" target="_blank" rel="noopener noreferrer">project repository</a> is public. Do not post account details, private notes, or health information in a public issue.
+    </div>
+  </main>
+  <footer class="site-pages-footer">© VeerSeem · BHMS Study Hub · Crafted &amp; Curated by DIP. · <a href="privacy.html">Privacy &amp; data</a></footer>
+  <script src="supabase-config.js"></script>
+  <script src="supabase-client.js"></script>
+  <script src="site-cloud.js"></script>
+</body>
+</html>
